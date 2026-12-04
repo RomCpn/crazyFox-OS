@@ -1,0 +1,767 @@
+crazyfox (0.2.33) trixie; urgency=medium
+
+  * Utilitaire torrent : un fichier déjà envoyé n'est plus proposé de nouveau quand il a été renommé ou
+    rangé dans un autre dossier sur l'ordinateur de destination (par « Noms pour Jellyfin » ou un autre
+    outil). L'utilitaire garde la liste de ce qu'il a déjà envoyé. Un fichier envoyé avant cette version
+    puis renommé là-bas est reconnu à sa taille : il est signalé « sans doute déjà là-bas », décoché, la
+    copie automatique ne l'envoie pas, et le bouton « Déjà là-bas, ne plus proposer » le retire de la
+    liste pour de bon (un bouton fait de même pour tous les fichiers reconnus d'un coup).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Wed, 02 Dec 2026 09:27:00 +0100
+
+crazyfox (0.2.32) trixie; urgency=medium
+
+  * Utilitaire torrent : nouvelle carte « Noms pour Jellyfin ». Elle vérifie les noms de tout le dossier
+    de l'ordinateur de destination, pas seulement des torrents envoyés : étiquettes de site, étiquette
+    d'équipe (« [LapouX] ») ou définition d'image (« 1280x720 - ») en tête du nom, caractères refusés
+    par Windows, épisode numéroté sans saison (« Monster 01 » devient « Monster S01E01 »), sous-titres
+    de langue connue qui ne portent pas le nom de leur vidéo. Ces corrections sont proposées avec une
+    case à cocher, rien n'est coché d'avance, et rien n'est renommé sans votre accord, ni jamais
+    supprimé. Le reste est signalé pour être revu à la main : film sans année, dossier de série sans
+    numéro de saison (« Monster 01-34 »), épisode sans numéro ou hors d'un dossier de série, saison dans
+    le nom de la série, téléchargement inachevé. Le genre de chaque
+    bibliothèque (films, séries, autre) est deviné d'après son nom et se change d'un clic.
+  * Utilitaire torrent : pour lister et renommer, l'ordinateur de destination a besoin d'une petite
+    commande en plus. Si vous l'aviez déjà réglé, l'utilitaire affiche les trois commandes à lancer
+    là-bas ; l'envoi des torrents continue de marcher comme avant en attendant.
+  * Portables à deux cartes graphiques (Intel ou AMD, plus NVIDIA) : l'ordinateur ne se fige plus au
+    démarrage après la mise à jour du noyau de novembre 2026 (message « nouveau: timer: stalled »).
+    La carte NVIDIA secondaire, qui n'affiche rien, reste éteinte et sans pilote ; l'écran, la prise HDMI
+    et l'autonomie ne changent pas. Si votre ordinateur est déjà bloqué, la page Aide explique comment
+    redémarrer sur l'ancien noyau pour installer cette mise à jour.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Wed, 25 Nov 2026 14:05:41 +0100
+
+crazyfox (0.2.31) trixie; urgency=medium
+
+  * Assistant : il peut lire ses réponses à voix haute, avec la voix choisie dans Réglages >
+    Accessibilité (option à activer dans les Réglages de l'assistant). La lecture commence dès la
+    première phrase, pendant que la suite s'écrit. Un bouton « Arrêter la lecture », ou la touche Échap,
+    coupe la voix. Quand le lecteur d'écran est actif, c'est lui qui lit les réponses, comme avant. La
+    synthèse vocale s'arrête d'elle-même peu après la lecture.
+  * Raccourcis personnels sur le bureau : dans Réglages > Raccourcis (ou par un clic droit sur le
+    bureau), donnez un nom et une adresse (un serveur de films comme http://192.168.1.10:8096, un site,
+    un partage réseau, un dossier ou un fichier), et choisissez l'icône : le logo du site, trouvé tout
+    seul, une image, un pictogramme ou l'initiale. Le raccourci rejoint le menu des applications et la
+    recherche : on peut l'épingler à la barre des tâches ou le poser sur le bureau, comme une application.
+    Un clic l'ouvre dans Firefox, ou ouvre le dossier dans le gestionnaire de fichiers.
+  * Utilitaire torrent : une fois réglé, il s'ouvre directement sur la liste des fichiers à envoyer. Les
+    réglages passent dans une fenêtre Paramètres, et les options se replient au-dessus de la liste. Si
+    l'ordinateur de destination ne répond pas, le message le dit et mène aux paramètres.
+  * Utilitaire torrent : chaque fichier a sa case à cocher pour l'envoyer ou non (avec une case pour tout
+    cocher). Le nom des fichiers et dossiers peut arriver nettoyé, sans l'étiquette du site d'où vient le
+    torrent (« [ www.site.com ] Nom.du.film.mkv » arrive en « Nom.du.film.mkv ») ; ici, le fichier garde
+    son nom et le client torrent continue de le partager. Les étiquettes trouvées et vos propres
+    remplacements se règlent dans la fenêtre Remplacements.
+  * Utilitaire torrent : en copie à la fin de chaque torrent, la page montre ce qui n'est pas encore parti
+    (fichiers d'avant, copie ratée), à envoyer d'un bouton.
+  * Utilitaire torrent : les noms avec des accents s'affichent correctement dans la liste, et ces fichiers
+    sont bien supprimés après vérification quand l'option est cochée (ils restaient jusqu'ici).
+  * Le gestionnaire de fichiers (Thunar) a maintenant l'icône d'un dossier jaune dans la barre des
+    tâches et le menu : plus facile à reconnaître que sa souris.
+  * Écran de verrouillage : un bouton « Afficher le mot de passe » à côté du champ, utilisable au clavier
+    et annoncé par le lecteur d'écran (l'ancienne petite icône ne marchait qu'à la souris). Le mot de
+    passe est masqué de nouveau à chaque essai.
+  * Barre des tâches : les boutons des deux extrémités (Applications à gauche, heure et son à droite)
+    reprennent l'arrondi de la barre côté bord, et s'arrêtent net contre le trait qui les sépare des
+    applications.
+  * Nouvel agenda personnel : un clic sur l'heure de la barre des tâches ouvre le calendrier du mois et
+    les rendez-vous du jour ; l'appli Agenda (menu, Bureautique) les montre par mois ou par semaine.
+    Rendez-vous sur une journée ou à une heure, répétés chaque jour, semaine, mois ou année, avec un
+    rappel en notification, un lieu et des notes ; anniversaires avec l'âge, jours fériés de France.
+    Tout est rangé dans Documents/Agenda (fichier .ics, lisible par Thunderbird ou un téléphone, emporté
+    par la sauvegarde) ; un fichier .ics reçu s'importe, et l'agenda s'exporte.
+  * Centre de contrôle : une tuile Bluetooth pour l'allumer ou l'éteindre, et connecter d'un clic un
+    appareil déjà appairé (casque, enceinte).
+  * Centre de contrôle : le bouton « Tous les réglages » est retiré (les Réglages restent dans la barre
+    des tâches et le menu). Dans la barre, le bouton du son et du Wi-Fi a maintenant des bords droits
+    contre l'heure.
+  * Le terminal s'ouvre avec un texte plus grand (11 points au lieu de 8), qui suit aussi la taille du
+    texte choisie dans Réglages > Accessibilité. Un réglage personnel du terminal reste prioritaire.
+  * Lecteur d'écran : Orca parle enfin, avec une voix naturelle. Il manquait le lien entre le lecteur et
+    la synthèse vocale : à la place, un message enregistré en anglais était répété sans rien lire de
+    l'écran. La nouvelle voix fonctionne sans Internet, sur la clé USB comme une fois installé : Jessica
+    ou Pierre, au choix dans Réglages > Accessibilité, et Cori pour les textes en anglais. Les autres
+    langues gardent la voix de synthèse classique.
+  * Lecteur d'écran : la voix lit les phrases d'un seul tenant (elle était hachée mot par mot), et les
+    Réglages, la barre des tâches et les listes de boutons ne se rechargent plus d'eux-mêmes quand Orca
+    les lit (défaut du moteur WebKit, contourné).
+  * Nouvelles langues à ajouter, en commençant par l'espagnol : Réglages > Langue > « Ajouter une langue »,
+    ou la rubrique Langues de la logithèque. CrazyFox passe en espagnol, les dates et nombres suivent, et
+    les applications se traduisent quand l'espagnol devient la langue du système. Une voix espagnole pour
+    le lecteur d'écran s'ajoute en option (64 Mo). L'espagnol se choisit aussi dès l'accueil.
+  * Écran de démarrage : les messages s'affichent de nouveau sous le logo (vérification du disque, par
+    exemple). Il manquait le module de texte : ils restaient invisibles. Le fichier lu au démarrage est
+    aussi compressé plus efficacement (zstd au lieu de gzip) : plus petit et plus rapide à ouvrir.
+  * Accessibilité : la taille du texte à 200 % double vraiment le texte, au lieu de le quadrupler. Le
+    réglage était appliqué deux fois aux fenêtres de CrazyFox, qui devenaient illisibles tant tout était
+    gros ; les autres tailles (125 %, 150 %, 175 %) étaient elles aussi trop grandes.
+  * Écran de démarrage : le renard sort de son rond dans une animation redessinée, avec un rond qui ne
+    bouge plus d'une image à l'autre.
+  * Réglages > Accessibilité : désactiver le contraste élevé rétablit le thème d'avant (sombre, par
+    exemple), au lieu de toujours repasser en automatique.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sat, 31 Oct 2026 01:29:33 +0100
+
+crazyfox (0.2.30) trixie; urgency=medium
+
+  * Mises à jour : quand l'installation échoue, le message en donne la vraie raison (serveurs
+    injoignables, paquets du système à réparer, autre installation en cours, disque plein), au lieu de
+    toujours parler de la connexion à Internet.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Thu, 22 Oct 2026 08:35:46 +0200
+
+crazyfox (0.2.29) trixie; urgency=medium
+
+  * Environ 90 Mo de mémoire en moins pendant toute la session : le module de déverrouillage des dossiers
+    chiffrés n'est plus chargé à la connexion quand aucun compte n'est chiffré (il gardait sa mémoire
+    jusqu'à la déconnexion). Il s'active tout seul à la création d'un compte chiffré.
+  * Les fenêtres des applications de CrazyFox (Réglages, logithèque, bibliothèque, gestionnaire de
+    tâches…) rendent toute leur mémoire à leur fermeture : l'interface ne grossit plus au fil de la
+    journée.
+  * L'écran de connexion reprend le thème, la couleur d'accent et la taille du texte choisis dans les
+    Réglages (ceux du dernier compte ouvert), au lieu de rester toujours sombre et orange.
+  * Gestionnaire de tâches : un jeu lancé depuis Steam (et les fenêtres de Steam) apparaît sur la ligne de
+    Steam, au lieu d'une ligne « flatpak-portal » ; les services communs des applications Flatpak sont
+    rangés avec le système.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 19 Oct 2026 13:58:38 +0200
+
+crazyfox (0.2.28) trixie; urgency=medium
+
+  * Nouveau gestionnaire de tâches, dans le menu ou par Ctrl+Maj+Échap (et Ctrl+Alt+Suppr) : il montre
+    la mémoire et le processeur utilisés, et chaque application ouverte avec sa part de mémoire et de
+    processeur, de la plus gourmande à la moins gourmande. Une application qui ne répond plus s'arrête
+    d'un bouton, après confirmation : elle est fermée normalement, ou de force au bout de 3 secondes.
+  * Gestionnaire de tâches : les programmes qui tournent sans fenêtre (modèle de l'assistant, script
+    lancé dans un terminal…) apparaissent aussi, et peuvent être arrêtés. Le bureau et le système sont
+    regroupés sur une seule ligne, qui ne peut pas être arrêtée par erreur.
+  * Gestionnaire de tâches : quand l'ordinateur manque de mémoire et ralentit, un message le dit et
+    conseille d'arrêter une application dont vous n'avez pas besoin.
+  * Les applications ouvertes restent ouvertes si le service de CrazyFox redémarre (après un incident) :
+    avant, Firefox, LibreOffice et les autres se fermaient toutes d'un coup, sans enregistrer. Chaque
+    application tourne désormais à part, y compris le terminal et les fichiers ouverts par Super+Entrée
+    et Super+E.
+  * Mémoire saturée : quand l'ordinateur ne répond presque plus faute de mémoire, l'application qui en
+    réclame le plus est fermée au bout de 20 secondes, au lieu de laisser tout l'ordinateur figé de longues
+    minutes. Une notification dit laquelle, avec un bouton vers le gestionnaire de tâches. Le bureau, le
+    son et l'accessibilité ne sont jamais fermés. Le modèle de l'assistant peut aussi être arrêté : il se
+    relance à la question suivante.
+  * Nouvelle sauvegarde (Réglages > Sauvegarde) : une copie de votre dossier personnel sur une clé ou un
+    disque USB, à la demande ou dès que ce disque est branché. Elle n'occupe que le dossier que vous
+    choisissez : le reste du disque n'est jamais touché. Si vous le souhaitez, les fichiers modifiés ou
+    supprimés sont gardés dans un dossier « Versions » (ceux des 1, 3 ou 10 dernières sauvegardes). La
+    place libre est vérifiée avant de commencer. Ce qui se retélécharge n'est pas copié : jeux Steam et
+    Epic, Proton, cours de Kolibri, modèles de l'assistant ; les parties enregistrées des jeux, elles,
+    sont copiées.
+  * Réglages > Stockage : les clés et disques branchés s'affichent, et peuvent être formatés en trois
+    choix simples (pour tous les ordinateurs, pour les anciens appareils, pour CrazyFox et Linux), après
+    une confirmation qui rappelle leur nom et leur taille.
+  * Les photos s'ouvrent d'un double-clic dans Ristretto, une visionneuse légère, installée d'office.
+  * Sept petits outils dans le menu : calculatrice (avec conversions d'unités), chronomètre (avec tours),
+    minuteur (avec sonnerie), chiffrement de textes et de fichiers par mot de passe, code morse (son et
+    signal lumineux), générateur de mots de passe et QR code (texte, Wi-Fi, position, contact).
+  * Un bouton « Afficher le mot de passe » sur tous les champs de mot de passe (Wi-Fi, VPN, comptes,
+    écran de connexion, demande de mot de passe administrateur, accueil, installeur).
+  * Menu des applications : réorganisez-les en les faisant glisser, ou au clavier avec Alt + flèches ;
+    le clic droit propose « Mettre en premier » et « Remettre l'ordre alphabétique ».
+  * Éteindre ou redémarrer pendant une installation n'abîme plus le système : CrazyFox prévient et
+    propose d'éteindre à la fin de l'installation.
+  * Les correctifs de sécurité automatiques s'installent dès qu'ils sont trouvés, au lieu d'attendre le
+    passage quotidien du lendemain matin.
+  * Fenêtres étroites (Réglages, Logithèque, Bibliothèque) : le menu du haut défile sur le côté, à la
+    souris comme à la molette, avec des onglets lisibles, et l'onglet ouvert reste visible.
+  * Gestionnaire de fichiers (Thunar) : icônes du dossier personnel, de « Récent » et de la corbeille
+    lisibles en thème sombre ; Téléchargements puis Documents dans les emplacements ; « Public » retiré.
+    « Ordinateur » est retiré des emplacements : « Système de fichiers », dans « Périphériques », mène au
+    même endroit, à côté des clés et disques. Il n'est affiché qu'aux administrateurs (les clés et disques
+    restent dans « Périphériques » pour tous).
+  * Nouveau dossier « Partagé », commun à tous les comptes de l'ordinateur : chacun peut y déposer, ouvrir
+    et modifier les fichiers des autres, mais seul celui qui a déposé un fichier peut le supprimer ou le
+    renommer. Il apparaît dans les emplacements du gestionnaire de fichiers.
+  * « Créer un document » dans le gestionnaire de fichiers : un fichier texte, et un document texte, un
+    classeur et une présentation dès que LibreOffice est installé.
+  * Nouvel outil « Notes » dans le menu : des notes simples, enregistrées pendant la frappe et à rechercher.
+    Chaque note est un fichier texte du dossier Documents > Notes, nommé d'après sa première ligne :
+    l'éditeur de texte l'ouvre aussi, la sauvegarde l'emporte et l'assistant la trouve. Une note supprimée
+    va à la corbeille, et un fichier modifié ailleurs n'est jamais écrasé.
+  * Réglages > À propos : « Bilan de cet ordinateur ». En une vingtaine de secondes, il mesure le disque,
+    le processeur, la mémoire, le démarrage et la batterie, et donne des conseils concrets (SSD, mémoire,
+    batterie). Rien n'est envoyé.
+  * Assistant : nouvelle source « Mes documents », à cocher quand on le souhaite. Il cherche alors aussi
+    dans vos Documents, le Bureau et le dossier Partagé (textes, LibreOffice, Word, PDF), sans rien
+    envoyer, et cite les documents trouvés, qui s'ouvrent d'un clic.
+  * Bibliothèque : onglet « Cours » pour Kolibri (cours et exercices hors ligne, Khan Academy et d'autres),
+    installé depuis la logithèque et lancé seulement quand on l'ouvre. Kolibri apparaît aussi dans le menu
+    des applications, et son bouton « Ouvrir » dans la logithèque mène directement à cet onglet.
+  * Ordinateurs installés depuis la clé USB : la recherche de mises à jour et l'installation de certaines
+    applications échouaient, car le système cherchait encore des paquets sur la clé. C'est corrigé à
+    l'installation et par cette mise à jour.
+  * Écran de démarrage et d'extinction : l'animation part d'un rond vide, puis le renard en sort (au
+    démarrage) ou y rentre jusqu'à disparaître (à l'extinction).
+  * Installeur : le renard court sans à-coup (une image de trop dans l'animation).
+  * Les fichiers enregistrés par CrazyFox lui-même (QR code en image, fichier chiffré) arrivent dans
+    Téléchargements, sans jamais remplacer un fichier du même nom.
+  * Logithèque : désinstaller une application retire aussi ses réglages système et tout ce qui a été
+    installé pour elle (pilotes Vulkan d'Epic, environnements de Steam), sans toucher à vos fichiers.
+  * Logithèque : Epic Games Launcher, dans la catégorie Jeux. C'est une version d'essai du lanceur d'Epic,
+    qui fonctionne pour la première fois sous Linux ; il faut un compte Epic et au moins 4 Go de mémoire.
+  * Menu des applications : les applications trouvées restent visibles quand les résultats de la
+    Bibliothèque et la suggestion de l'assistant arrivent (elles étaient écrasées sur les petits écrans).
+  * Plus léger au repos et à l'ouverture de session : l'état du réseau est lu directement auprès de
+    NetworkManager (plus de programme lancé toutes les 30 secondes), les branchements de clés et d'écrans
+    sont détectés sans programme de surveillance, la logithèque attend la fin du démarrage pour faire ses
+    vérifications, et les réglages déjà en place ne sont plus réappliqués à chaque ouverture de session.
+    En mode léger, l'interface prend environ 50 Mo de mémoire de moins ; le centre de contrôle se charge
+    à sa première ouverture.
+  * Notifications : de vrais pluriels (« 1 fichier », « 3 fichiers » au lieu de « fichier(s) »), et
+    elles seront traduites dans toute nouvelle langue de CrazyFox, comme le reste de l'interface.
+  * Lecteur d'écran : un message (enregistré, erreur, opération terminée…) n'est plus lu deux fois de
+    suite dans la sauvegarde, le formatage des clés, le gestionnaire de tâches et l'utilitaire torrent.
+  * Assistant : la reprise d'un téléchargement de modèle n'est plus refusée « faute de place » alors que
+    la place restante suffit.
+  * Écran de connexion : le champ du mot de passe a de nouveau sa bordure, sa grande zone de clic et son
+    contour bien visible quand il a le focus.
+  * Réglages enregistrés sans risque : une coupure de courant pendant un enregistrement ne laisse plus un
+    fichier à moitié écrit (écran de connexion, clavier, langue, mises à jour, écrans, mise en veille…).
+  * Barre des tâches : l'icône du Wi-Fi montre de nouveau la force du signal (toutes ses barres
+    s'affichaient pleines).
+  * Sécurité (audit du code) :
+    - un administrateur sans mot de passe valide toujours les réglages de CrazyFox sans rien saisir, mais
+      les demandes des autres programmes affichent la fenêtre d'autorisation ; Réglages > Comptes avertit
+      quand un tel administrateur partage l'ordinateur avec d'autres comptes ;
+    - activer la connexion à distance (SSH) demande le mot de passe ;
+    - la sauvegarde refuse un disque qui imite le disque de sauvegarde, ou un dossier qui contient un
+      raccourci à la place d'un dossier ;
+    - un VPN importé n'est utilisable que par le compte qui l'a importé ; « Empêcher les fuites » protège
+      aussi les VPN WireGuard (sans elle, tout ce qui part en IPv6 contournait un tunnel IPv4) ;
+    - une application ne peut plus envoyer de notification au nom de « CrazyFox », ni fermer celles des
+      autres ;
+    - l'assistant ne lit, dans « Mes documents », que de vrais documents (jamais un raccourci ni un
+      lanceur déposé dans le dossier Partagé), et ne visite jamais une adresse du réseau local trouvée
+      sur Internet ; son modèle n'est utilisable que par lui ;
+    - un téléchargement plus gros qu'annoncé s'arrête avant de remplir le disque ;
+    - les livres et modèles partagés ne peuvent plus être modifiés ni supprimés par un autre compte ; un
+      modèle déposé par un autre compte est vérifié avant d'être chargé ;
+    - ajouter ou retirer une imprimante est réservé aux administrateurs ; chaque compte choisit son
+      imprimante par défaut ;
+    - Kolibri et la Bibliothèque de chaque compte ne sont joignables que par ce compte ;
+    - les dépôts d'éditeurs (Kolibri) et celui de Mozilla ne peuvent plus remplacer d'autres paquets que
+      les leurs.
+  * Les bulles de notification ne sont plus coupées en bas et montrent tout leur texte (il s'arrêtait
+    à deux lignes), même avec le texte agrandi.
+  * Au repos, le service de CrazyFox ne relit plus tout l'état du réseau toutes les 6 secondes (à chaque
+    mesure de la force du Wi-Fi) ni la luminosité toutes les 10 secondes : il suit les changements
+    signalés par le système et ne se réveille presque plus, ce qui ménage la batterie.
+  * Écran de verrouillage : même présentation que l'écran de connexion (carte au centre avec la photo et
+    le nom du compte, le mot de passe et sa flèche, puis « Changer d'utilisateur »). L'heure a de nouveau
+    la bonne taille et la bonne graisse, et suit la taille du texte choisie.
+  * Écran de verrouillage et écran de connexion : l'heure et la date sont en haut à gauche, exactement à
+    leur place sur le bureau.
+  * Lecteur d'écran : une application lancée depuis la barre des tâches est annoncée « occupée » jusqu'à
+    l'ouverture de sa fenêtre, comme depuis le bureau.
+  * La demande de mot de passe administrateur, l'accueil et l'installeur chargent moins de styles et
+    s'ouvrent un peu plus vite ; les champs de saisie ont partout la même bordure et le même contour
+    de focus.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sun, 18 Oct 2026 11:30:46 +0200
+
+crazyfox (0.2.27) trixie; urgency=medium
+
+  * Nouvel « Utilitaire torrent », dans le menu dès qu'un client torrent est installé : il copie vos
+    torrents terminés vers un autre ordinateur du réseau (serveur Jellyfin ou Plex, NAS, PC du salon),
+    sans terminal. Le dossier choisi est copié tel quel, avec ses sous-dossiers (FILMS, SERIES…) : chaque
+    fichier arrive dans le dossier du même nom. Ce qui existe déjà là-bas n'est jamais remplacé ni supprimé.
+  * Utilitaire torrent : les commandes à lancer sur l'autre ordinateur s'affichent remplies avec vos
+    réglages, une par ligne, avec un bouton Copier. La clé de cet ordinateur n'y permet que d'ajouter des
+    fichiers dans le dossier choisi ; l'empreinte de l'autre ordinateur est vérifiée avant toute copie.
+  * Utilitaire torrent : liste des fichiers à envoyer avant l'envoi, barre de progression avec débit et
+    temps restant, annulation possible (un fichier interrompu n'apparaît jamais incomplet là-bas : il est
+    renvoyé en entier la fois suivante), et en option la suppression ici des fichiers bien arrivés
+    (vérifiés un par un) et la copie automatique à la fin de chaque torrent.
+  * Utilitaire torrent : un bouton règle qBittorrent ou Transmission sur le dossier choisi ; les
+    téléchargements en cours restent à part, si bien que rien d'incomplet n'est copié.
+  * Logithèque : qBittorrent et Transmission installent aussi rsync et le client SSH, utilisés par
+    l'utilitaire torrent.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Wed, 14 Oct 2026 17:30:00 +0200
+
+crazyfox (0.2.26) trixie; urgency=medium
+
+  * Démarrage : l'écran reste noir moins longtemps entre l'écran de démarrage et le bureau (ou l'écran de
+    connexion) : le fond sombre s'affiche dès l'ouverture de la session, avant le bureau.
+  * Mises à jour : celles trouvées par la vérification quotidienne du système (par exemple une nouvelle
+    version de Firefox) sont annoncées aussitôt, par une notification et l'icône de la barre des tâches,
+    au lieu d'attendre la recherche suivante de CrazyFox. L'icône disparaît aussi quand les mises à jour
+    ont été installées autrement (correctifs automatiques).
+  * Barre des tâches : un cadenas s'ajoute à l'icône du réseau quand un VPN est connecté.
+  * Torrents : une notification prévient quand qBittorrent ou Transmission démarre sans VPN connecté, avec
+    un bouton vers Réglages > VPN.
+  * qBittorrent suit le thème clair ou sombre (le module qui lui donne les couleurs du thème s'installe
+    avec lui ; s'il est déjà installé, le désinstaller puis le réinstaller depuis la logithèque).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Tue, 13 Oct 2026 21:30:00 +0200
+
+crazyfox (0.2.25) trixie; urgency=medium
+
+  * Bouton d'alimentation : un appui court ouvre le menu d'extinction (Éteindre, Redémarrer, Mettre en
+    veille, Annuler) au lieu d'éteindre aussitôt l'ordinateur, ce qui arrivait quand on appuyait pour
+    rallumer l'écran. Le réglage passe à « Demander » ; un autre choix fait dans Réglages > Énergie
+    (veille, ne rien faire) est conservé. Un appui long force toujours l'extinction.
+  * Démarrage : plus de flash blanc juste avant l'affichage du bureau (et de l'écran de connexion).
+  * Captures de l'écran : Impr. écran enregistre une image de tout l'écran, Maj+Impr. écran celle d'une
+    zone tracée à la souris (dossier Images > Captures d'écran).
+  * Enregistrement vidéo de l'écran : Super+C filme tout l'écran, Super+Maj+C une zone tracée à la
+    souris, avec le son de l'ordinateur (dossier Vidéos). Un décompte 3, 2, 1 précède l'enregistrement ;
+    pour une zone, tout autour est assombri et la durée et un bouton Arrêter s'affichent au-dessus, sans
+    apparaître dans la vidéo. Un point rouge et la durée restent dans la barre des tâches (un clic arrête),
+    tout comme Super+C de nouveau. L'écran ne s'éteint pas et l'ordinateur ne se met pas en veille pendant
+    l'enregistrement. L'enregistreur s'installe depuis la logithèque au premier usage.
+  * Fichiers (Thunar) : Documents, Public et Téléchargements dans les emplacements, à gauche.
+  * Applications : cliquer de nouveau sur une application qui démarre ne la relance plus. Au premier
+    lancement de Steam, long, plusieurs clics lançaient plusieurs Steam qui se gênaient (erreur à
+    l'installation de sa mise à jour).
+  * Extinction et redémarrage : les messages techniques des applications (parfois des lignes rouges) ne
+    s'affichent plus un instant à l'écran ; ils restent dans le journal et le rapport de diagnostic.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Tue, 13 Oct 2026 12:30:00 +0200
+
+crazyfox (0.2.24) trixie; urgency=medium
+
+  * VPN : les fichiers OpenVPN accompagnés de certificats et de clés à part (ca.crt, client.crt,
+    client.key, comme chez CyberGhost) fonctionnent : on les sélectionne avec le .ovpn, ou on choisit
+    directement le .zip fourni par le service. Les fichiers manquants sont indiqués avant l'ajout.
+    Auparavant, ces VPN s'ajoutaient mais ne pouvaient jamais se connecter.
+  * VPN : notification à la connexion, en cas d'échec (avec la cause : identifiant ou mot de passe
+    refusé, serveur qui ne répond pas, fichiers incorrects) et si la connexion se coupe toute seule.
+  * VPN : bouton « Modifier » pour changer le nom, l'identifiant et le mot de passe d'un VPN enregistré.
+  * VPN : si la connexion se coupe toute seule, les logiciels de torrent ouverts (qBittorrent,
+    Transmission) sont fermés, pour que les téléchargements ne continuent pas hors du VPN.
+  * VPN : nouvelle option « Empêcher les fuites hors du VPN (désactive IPv6) », cochée par défaut :
+    IPv6 est coupé pendant la connexion et seuls les serveurs DNS du VPN sont utilisés. Sans elle, avec un VPN qui ne gère pas
+    IPv6, une partie du trafic passait en clair.
+  * VPN : un VPN dont les certificats sont introuvables l'indique dans la liste.
+  * Firefox et applications qui dessinent leur propre barre de titre : boutons « Réduire » (la fenêtre
+    reste dans la barre des tâches) et « Agrandir » à côté de « Fermer », qui était seul. Firefox déjà
+    ouvert : à fermer et rouvrir une fois.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Tue, 13 Oct 2026 11:00:00 +0200
+
+crazyfox (0.2.23) trixie; urgency=medium
+
+  * Réglages > Son : la barre de niveau indique clairement qu'elle mesure le micro (« Son capté par le
+    micro ») ; micro coupé, elle reste à zéro et l'indique.
+  * Connexion à distance : pendant l'activation ou la désactivation, l'interrupteur montre un indicateur de
+    chargement et ne bouge plus d'un état à l'autre.
+  * Connexion à distance : la carte prévient quand le compte n'a pas de mot de passe, cas où la connexion
+    est refusée (il faut en définir un).
+  * Écran de verrouillage d'un compte sans mot de passe : plus de champ de mot de passe (n'importe quelle
+    saisie y était acceptée, ce qui faisait croire à une protection) ; un bouton « Déverrouiller », comme
+    à l'écran de connexion, qui a le focus : Entrée suffit.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 19:39:16 +0200
+
+crazyfox (0.2.22) trixie; urgency=medium
+
+  * Connexion à distance (SSH) : nouvel interrupteur dans Réglages > Comptes, désactivé par défaut. Les
+    administrateurs peuvent alors se connecter à l'ordinateur depuis un autre, sur le même réseau, avec
+    leur mot de passe ; la carte donne la commande à taper et l'empreinte de l'ordinateur. Le serveur
+    s'installe à la première activation (quelques Mo, Internet nécessaire) ; jamais en session live.
+    Comptes sans mot de passe, comptes standard et root ne peuvent pas se connecter.
+  * Sécurité : pare-feu activé. Toutes les connexions entrantes sont bloquées, sauf ce dont l'ordinateur
+    a besoin (réponses à ses propres connexions, obtention d'une adresse réseau, découverte des
+    imprimantes), la connexion à distance quand elle est activée et les clients torrent installés
+    (Transmission et qBittorrent reçoivent les autres participants sur le port 51413 ; qBittorrent est
+    réglé sur ce port à son premier lancement). Rien ne change pour naviguer, imprimer, mettre à jour
+    ou se connecter à un VPN.
+  * Rapport de diagnostic : état du pare-feu et de la connexion à distance.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 17:39:03 +0200
+
+crazyfox (0.2.21) trixie; urgency=medium
+
+  * Bureau : une application lancée depuis son raccourci montre qu'elle démarre (son icône rebondit,
+    comme dans la barre des tâches) jusqu'à l'ouverture de sa fenêtre ; avec « Réduire les animations »,
+    l'icône est simplement atténuée.
+  * Bureau : raccourcis des applications CrazyFox sans cadre gris, comme dans la barre et le menu.
+  * Application désinstallée : elle quitte aussitôt le menu des applications, et son raccourci du
+    bureau et son épingle dans la barre des tâches sont retirés (avant, elle pouvait rester dans le
+    menu jusqu'à la session suivante).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 16:57:56 +0200
+
+crazyfox (0.2.20) trixie; urgency=medium
+
+  * Mises à jour : CrazyFox les cherche et les annonce même quand les correctifs de sécurité
+    automatiques sont désactivés (l'interrupteur ne règle plus que leur installation) ; avant, la
+    recherche au démarrage et la notification étaient coupées aussi, sans rien signaler.
+  * Recherche des mises à jour à chaque démarrage sans exception, puis toutes les 6 heures si
+    l'ordinateur reste allumé ; chaque étape est notée dans le journal, pour les rapports de problème.
+  * Centre de notifications : plus de fond noir autour du panneau (coins arrondis).
+  * Barre des tâches et menu des applications : Réglages, Logithèque, Bibliothèque et Assistant sans
+    cadre gris autour de leur icône.
+  * Correctifs automatiques : seulement les correctifs de sécurité de Debian, comme le dit le réglage ;
+    les autres mises à jour de Debian attendent « Tout installer », comme Firefox et CrazyFox.
+  * Démarrage : les messages d'erreur du noyau (micrologiciel, matériel sans pilote) ne s'affichent
+    plus par-dessus l'écran de démarrage ; ils restent dans le journal et le rapport de diagnostic.
+  * Démarrage plus rapide sur les PC dont la puce de sécurité (TPM) répond mal : CrazyFox ne s'en sert
+    pas et ne l'attend plus (environ 4 secondes de moins sur un portable ASUS de 2015) ; le démarrage ne
+    cherche plus non plus de reprise après hibernation, que CrazyFox ne propose pas.
+  * Une application qui ne peut pas se lancer est notée dans le journal (rapport de diagnostic).
+  * Jeux installés par la logithèque : ils apparaissent dans le menu des applications et se lancent
+    (Debian les place dans /usr/games, que la session ne connaissait pas) ; les entrées de Doom
+    inutilisables sans données payantes (Heretic, Hexen, Strife) sont masquées.
+  * Logithèque : pack « Jeux » (Doom et Hedgewars) ; une catégorie ajoutée au catalogue s'affiche
+    désormais dans le menu même avant la mise à jour de CrazyFox qui la prévoit.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 13:48:06 +0200
+
+crazyfox (0.2.19) trixie; urgency=medium
+
+  * Logithèque : nouvelle catégorie « Jeux », avec Doom (premier épisode d'origine et Freedoom),
+    Hedgewars (batailles de hérissons dans le style de Worms) et Steam.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 13:03:50 +0200
+
+crazyfox (0.2.18) trixie; urgency=medium
+
+  * Notifications : nouvelle tuile « Notifications » dans le centre de contrôle ; elle ouvre à droite
+    toutes les notifications, les unes sous les autres, à fermer une par une ou toutes d'un coup.
+  * Les bulles de notification disparaissent seules au bout de 10 secondes ; durée au choix dans
+    Réglages > Accessibilité (5 à 30 secondes, ou jusqu'à ce qu'on les ferme).
+  * Barre des tâches : une icône signale les mises à jour disponibles (ou un redémarrage à faire) et
+    ouvre directement Réglages > Mises à jour.
+  * Mises à jour : la recherche automatique au démarrage pouvait ne jamais se faire. Les correctifs
+    automatiques, lancés au démarrage quand l'ordinateur était éteint à 6 h, la faisaient passer pour
+    déjà faite ; « Dernière vérification » affichait alors une date fausse. Elle n'attend plus non plus
+    indéfiniment un service qui ne finit pas de démarrer (10 minutes au plus).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 11:27:05 +0200
+
+crazyfox (0.2.17) trixie; urgency=medium
+
+  * Écran de démarrage : le renard animé apparaît aussi sur les systèmes mis à jour (il ne se voyait
+    qu'à l'extinction, le démarrage gardait l'ancien écran) ; l'écran de démarrage est recopié pour le
+    démarrage à chaque mise à jour qui le modifie.
+  * Le renard sort plus vite de son rond (animation de 1,7 s au lieu de 2 s).
+  * Extinction et redémarrage : plus d'attente de 90 s quand la recherche des imprimantes réseau
+    (cups-browsed) ne s'arrête pas ; elle est coupée au bout de 5 s.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 09:47:03 +0200
+
+crazyfox (0.2.16) trixie; urgency=medium
+
+  * Écran de démarrage : le renard sort de son rond et tire la langue (environ 2 s), puis reste comme
+    sur le fond du bureau ; à l'extinction et au redémarrage, il rentre dans son rond.
+  * Mises à jour : CrazyFox les recherche à chaque démarrage, 3 minutes après la fin du démarrage et
+    dès qu'une connexion est disponible (pas en session live, ni si les correctifs automatiques sont
+    désactivés) ; la notification arrive dès la fin de la recherche. Rechercher ne demande plus de mot
+    de passe, même à un compte standard ; installer reste protégé.
+  * Systèmes installés avant la 0.2.15 : les paquets du live restés en place sont retirés à la
+    prochaine mise à jour depuis les Réglages ; l'initramfs passe d'environ 39 Mo à 15 Mo.
+  * Fin de l'audit du code, moins de travail en arrière-plan :
+    - stockage : le dossier personnel n'est plus parcouru deux fois pour une mesure ;
+    - bibliothèque : le catalogue (plusieurs milliers de contenus) n'est plus rechargé à chaque
+      changement, seul l'état des contenus est mis à jour ;
+    - catalogues signés (sélections de la bibliothèque, modèles de l'Assistant) vérifiés une fois,
+      puis seulement quand ils changent.
+  * Nettoyage du code (audit) : les commandes lancées par CrazyFox (son, écrans, réseau, imprimantes,
+    bibliothèque) sont arrêtées au bout de 15 secondes si elles ne répondent plus, au lieu de figer la
+    section concernée ; même couleur pour un livre dans le catalogue et dans la bibliothèque ;
+    notifications datées en jours au-delà de deux jours (« avant-hier »).
+  * Rapport de diagnostic : paquets du live encore installés.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Mon, 12 Oct 2026 01:00:00 +0200
+
+crazyfox (0.2.15) trixie; urgency=medium
+
+  * Renard : une image fixe au lieu des animations au quotidien (accueil, À propos, Assistant) ; le
+    renard du bureau et l'option « Afficher le renard » sont retirés. L'animation permanente faisait
+    travailler le processeur et la carte graphique au repos (environ 13 % d'un cœur sur un i3).
+    L'installeur garde son renard animé (il court pendant la copie, saute à la fin).
+  * Démarrage : l'initramfs ne contient plus que les pilotes de l'ordinateur (MODULES=dep), environ
+    15 Mo au lieu de 100 Mo, lus bien plus vite par GRUB sur un disque dur ; appliqué à l'installation
+    et, une fois, à la mise à jour d'un système installé (jamais au live, qui garde tous les pilotes).
+  * Installation par l'installeur Debian (menu de démarrage) : les paquets du live (live-boot,
+    live-config) sont maintenant retirés, comme avec l'installeur de la session live ; ils ajoutaient
+    à l'initramfs tous les pilotes réseau (37 Mo au lieu de 13 Mo).
+  * Rapport de diagnostic : chaîne critique du démarrage, type de disque (disque dur ou SSD) et
+    taille de l'initramfs.
+  * Moins de travail en arrière-plan (audit du code) :
+    - WebKit en mode « document » : ni cache de pages ni grand cache mémoire pour l'interface ;
+    - plantages répétés du processus web : rechargement de plus en plus espacé, plus de boucle ;
+    - flou derrière la barre, le lanceur et le centre de contrôle retiré (fonds déjà presque opaques) ;
+    - son et écrans suivis par événements (pactl subscribe, udev) au lieu d'une commande toutes les 2 ou
+      3 s : un volume changé ailleurs s'affiche en 0,3 s ; luminosité, applications installées et touches
+      rémanentes vérifiées moins souvent ; pilote de la clé Wi-Fi vérifié une fois au lieu de toutes les
+      10 s (paquet pulseaudio-utils ajouté, pour pactl) ;
+    - liste des mises à jour (apt) gardée tant que rien ne change, pour la logithèque et les mises à jour ;
+      dossiers d'images lus une fois pour toute la grille des fonds d'écran ;
+    - logithèque : le téléchargement du catalogue ne bloque plus l'affichage ;
+    - recherches (logithèque, bibliothèque, lanceur) : filtrage après la frappe, mêmes résultats partout ;
+      réponse de l'Assistant remise en forme au plus 10 fois par seconde.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sun, 11 Oct 2026 11:24:07 +0200
+
+crazyfox (0.2.14) trixie; urgency=medium
+
+  * Stockage : la réserve du disque (5 % gardés par le système de fichiers, ~25 Go sur un disque de
+    500 Go) est affichée à part ; elle était comptée dans « Système et applications ».
+  * Stockage : le dossier personnel est séparé en « Vos fichiers » et « Données des applications »
+    (dossiers cachés : réglages, historique, caches) ; « Caches des applications » remplace
+    « Miniatures » et vide tout ~/.cache, sauf celui de l'interface.
+  * Logithèque : plusieurs installations ou désinstallations peuvent être demandées à la suite ;
+    elles attendent leur tour dans une file (« En attente », bouton « Annuler »), au lieu d'échouer.
+  * Bibliothèque : une sélection ou une mise à jour en téléchargement s'affiche « En attente »
+    (et plus « Dans la bibliothèque »).
+  * Journal : plus d'erreurs « Theme parser error » (feuille GTK4 d'adw-gtk3 non installée, trop
+    récente pour GTK 4.18) ; rtkit installé, pour un son sans coupure quand l'ordinateur est chargé.
+  * Fermer la session ramène à l'écran de connexion même avec un seul compte sans mot de passe
+    (la session se rouvrait aussitôt) : « Se connecter », Entrée ou un clic sur le nom la rouvre.
+  * Sécurité (audit du code) :
+    - un mot de passe contenant un saut de ligne est refusé (il pouvait modifier un autre compte) ;
+    - installer ou désinstaller une application et gérer les comptes demandent le mot de passe d'un
+      administrateur, même à un administrateur (un programme lancé dans la session ne peut plus le
+      faire seul) ; rien n'est demandé à un administrateur sans mot de passe, ni dans la session live ; les réglages du système
+      et les mises à jour restent sans mot de passe pour un administrateur ;
+    - les comptes ne reçoivent plus le groupe input (lecture des frappes de toutes les sessions), retiré
+      aussi des comptes existants ;
+    - les téléchargements partagés (bibliothèque, modèles de l'assistant) refusent les liens symboliques ;
+    - paquets compilés avec Go 1.27 (trixie-backports) au lieu de Go 1.24, qui n'a plus de correctifs ;
+    - une notification d'application ne peut plus ouvrir une fenêtre du système.
+    - accessibilité de l'écran de connexion et du clavier, journal du diagnostic : toujours sans mot
+      de passe, mais seulement depuis une session ouverte sur l'ordinateur (plus en SSH ni depuis une
+      session en arrière-plan) ;
+    - seuls les signaux du helper sont pris en compte pour la progression et la fin des tâches.
+  * Photo de compte et profil VPN de plus de 64 Ko de nouveau enregistrés.
+  * Après un changement de langue, un clic n'est plus traité deux fois (installation, téléchargement,
+    redémarrage).
+  * Mises à jour et Logithèque : le journal reste ouvert pendant l'opération ; apt attend la fin des
+    mises à jour automatiques au lieu d'échouer, et une commande bloquée ne bloque plus tout.
+  * Corrections de concurrence (dernier administrateur, progression de la Logithèque et de l'Assistant,
+    fin de l'installation du système confondue avec celle d'une mise à jour).
+  * Petites corrections : espace libre et mémoire exacts dans la Logithèque (Mio) ; « Français » au
+    lieu de « FranÃ§ais » dans l'affichage du clavier ; photo à l'écran de connexion pour un compte
+    dont le nom contient un point ; un import depuis une clé USB n'est plus copié deux fois ; plus de
+    plantage de l'interface en fermant une fenêtre après un redémarrage de foxshell ; le rapport de
+    diagnostic ne masque plus les services systemd (user@1000.service) comme des courriels.
+  * Rapport de diagnostic : rubrique « Performances » (temps de démarrage, services les plus lents,
+    mémoire par programme, processeur sur 5 secondes) ; les mêmes mesures sur une autre distribution
+    avec le script outils/mesure-performances.sh du site.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sat, 10 Oct 2026 20:30:00 +0200
+
+crazyfox (0.2.13) trixie; urgency=medium
+
+  * Installeur de CrazyFox : depuis la session live, dans l'interface de CrazyFox, en quatre étapes
+    (présentation, choix du disque, confirmation, installation avec sa progression), sans redémarrer
+    ni passer par les écrans de Debian ; langue, clavier et réseaux Wi-Fi de l'essai conservés.
+    L'installeur Debian reste proposé en secours.
+  * Fenêtres : la barre de titre fonctionne de nouveau (fermer, réduire, agrandir, déplacer), cassée
+    en 0.2.12 pour toutes les applications sauf Firefox.
+  * Micro coupé à la première session d'un compte ; son des notifications désactivé par défaut.
+  * Comptes : « Changer la photo… » dans la fenêtre de modification, crayon sur la photo.
+  * Lecteur d'écran : une seule relance de l'interface à l'activation, une fois Orca prêt (avant, elle
+    pouvait se relancer trop tôt et rester muette, avec un double clignotement).
+    Signalé comme instable dans les Réglages : un défaut de WebKit peut encore recharger certaines
+    pages quand Orca les lit (correction attendue de WebKit).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sat, 10 Oct 2026 17:34:00 +0200
+
+crazyfox (0.2.12) trixie; urgency=medium
+
+  * Réglages : applications par défaut, stockage (place utilisée, corbeille, miniatures, paquets de
+    mise à jour) et rapport de diagnostic anonymisé (À propos).
+  * Mode avion, et portail captif détecté (hôtel, gare) : la page de connexion s'ouvre.
+  * Accessibilité : loupe d'écran (Super+Alt+8), touches rémanentes, touches lentes, anti-rebond et
+    clavier visuel ; avec le lecteur d'écran, la Logithèque et l'Assistant ne plantent plus, le focus
+    n'est plus perdu quand un écran se met à jour et Tab ne sort plus de la fenêtre.
+  * VPN (OpenVPN, WireGuard) : import du fichier du service, connexion depuis le centre de contrôle.
+  * Plusieurs dispositions de clavier, bascule par Super+Espace (annoncée à l'écran).
+  * Son : vu-mètre du micro et son des notifications ; pourcentage du signal Wi-Fi affiché.
+  * Logithèque : qBittorrent et Transmission. Le choix du thème quitte les réglages rapides.
+  * Comptes : avatars proposés et images du dossier Images pour la photo ; écran de connexion avec le
+    logo ; écran de verrouillage avec le nom et la photo du compte, et « Changer d'utilisateur ».
+  * Menu de démarrage de la clé aux couleurs de CrazyFox.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sat, 10 Oct 2026 15:57:03 +0200
+
+crazyfox (0.2.11) trixie; urgency=medium
+
+  * Lecteur d'écran : le menu des applications ne fige plus Orca ; tous les messages sont lus (volume,
+    erreurs, bulles de notification, nombre de résultats) ; l'écran de connexion parle (Super+Alt+S,
+    ou d'office si un compte utilise le lecteur) ; installeur avec synthèse vocale (touche « s » du menu
+    de démarrage) et session live avec lecteur d'écran (touche « r »).
+  * Apparence : sixième couleur d'accent (violet), densité de l'interface (compacte, normale, aérée),
+    grand curseur, thème adw-gtk3 pour les applications GTK3 (Thunar…).
+  * Comptes : photo choisie et recadrée, affichée aussi à l'écran de connexion.
+  * Écran externe : dupliquer, étendre, ou un seul écran ; choix mémorisé et réappliqué au branchement.
+  * Batterie : notification à 15 %, puis à 5 % et mise en veille une minute plus tard.
+  * Fuseau horaire détecté en ligne (sur demande), aperçu complet du clavier, paquets de langue des
+    applications installés au changement de langue, pilotes d'imprimante dans la logithèque.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sat, 10 Oct 2026 14:15:07 +0200
+
+crazyfox (0.2.10) trixie; urgency=medium
+
+  * Comptes standard : le mot de passe d'un administrateur est demandé dans un écran CrazyFox
+    (agent polkit) pour installer un logiciel, faire une mise à jour ou changer un réglage du système.
+  * Session live : bouton « Installer CrazyFox » sur le bureau et dans le menu ; l'installeur démarre
+    directement, sans repasser par le menu de démarrage.
+  * Tiret simple dans l'interface.
+  * Accessibilité (audit RGAA, docs/audit-rgaa.md) : le lecteur d'écran lit enfin le contenu des pages
+    (il ne lisait que le nom des fenêtres) ; titres de page et de niveau 1, liens « Aller au contenu »,
+    focus bien visible sur les champs, texte à 200 % sans débordement, champs en erreur signalés.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Sat, 10 Oct 2026 01:15:54 +0200
+
+crazyfox (0.2.9) trixie; urgency=medium
+
+  * Mise à l'heure par Internet (systemd-timesyncd) : sur un PC à l'horloge fausse, les dépôts HTTPS
+    (CrazyFox, Mozilla) étaient refusés (« certificate verify failed ») et aucune mise à jour CrazyFox
+    ni Firefox n'arrivait.
+  * Autorités de certification conservées à l'installation (l'installeur les retirait : mêmes refus
+    HTTPS sur tout système installé depuis l'ISO).
+  * Après une mise à jour de CrazyFox : « redémarrage nécessaire » dans Réglages > Mises à jour, et la
+    version installée dans Réglages > À propos tant que l'ancienne tourne encore.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 23:56:02 +0200
+
+crazyfox (0.2.8) trixie; urgency=medium
+
+  * Plus de compte à taper dans l'installeur (qui ne connaît que le QWERTY) : un compte provisoire
+    s'ouvre seul au premier démarrage, et l'accueil fait choisir le nom et le mot de passe en AZERTY.
+  * Clavier AZERTY par défaut sur un système installé en français.
+  * Vidéo dans Firefox (Jellyfin, sites de vidéo en H.264/AAC) : décodeurs FFmpeg et accélération
+    matérielle (VA-API : Intel de 2008 à aujourd'hui, AMD, Nouveau).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 23:01:12 +0200
+
+crazyfox (0.2.7) trixie; urgency=medium
+
+  * Installeur sans réseau : il ne réclame plus de firmware (« Détection du matériel réseau »)
+    sur les PC à carte Wi-Fi Realtek ou Atheros ; tout est copié depuis le live.
+  * Installeur en français et en AZERTY dès le démarrage (plus de questions langue et clavier).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 19:36:36 +0200
+
+crazyfox (0.2.6) trixie; urgency=medium
+
+  * Écran de verrouillage : gtklock (heure, champ de mot de passe, bouton Déverrouiller, en français)
+    aux couleurs du thème, à la place de swaylock (cercle sans champ).
+  * Bibliothèque : « Le meilleur de Wikipédia », « Voyage » et « WikiMed » en sélections séparées.
+  * Thème sombre par défaut, dès l'écran de démarrage (fond sombre, sans saut vers le bureau).
+  * Menu des applications, bulles, OSD : plus de fond opaque autour du contenu en mode normal.
+  * Application installée ou retirée : menu, recherche et barre mis à jour aussitôt.
+  * Raccourcis sur le bureau (glisser depuis le menu, déposés à l'endroit visé, déplaçables à la
+    souris, place mémorisée) ; menu contextuel des applications (ouvrir, épingler à la barre,
+    ajouter au bureau ou l'en retirer). Les icônes de la barre se glissent aussi sur le bureau.
+  * Une image glissée et lâchée ne remplace plus la page d'une surface du shell (bureau bloqué).
+  * « Quitter » ferme vraiment la session (identifiant de session absent du service foxd) ;
+    masqué en live, comme « Verrouiller ».
+  * Mises à jour : dépôt CrazyFox à l'adresse du site (crazyfox-os), source APT toujours ajoutée à
+    l'installation (même si le dépôt n'est pas encore en ligne) ; un dépôt
+    CrazyFox injoignable ne bloque plus les mises à jour Debian.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 17:05:44 +0200
+
+crazyfox (0.2.5) trixie; urgency=medium
+
+  * Session live : plus de verrouillage (mot de passe du compte live inconnu), bouton masqué.
+  * Barre des tâches : apps CrazyFox en pictogramme cerné, sans fond d’accent.
+  * Logo de démarrage et fonds d’écran par défaut (clair, sombre) générés depuis les sources graphiques.
+  * Outils de diagnostic : lsusb, lspci.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 16:44:11 +0200
+
+crazyfox (0.2.4) trixie; urgency=medium
+
+  * Événements temps réel relayés par foxshell (une connexion) : ils arrivaient en retard aux pages
+    (accent, accueil, volume, notifications…).
+  * Fond d'écran : couleurs unies réellement appliquées, couleurs proposées selon le thème.
+  * Accueil : une étape lente ne s'affiche plus par-dessus la suivante ; état de la logithèque en cache.
+  * Mode normal : menu des applications centré, centre de contrôle aligné sur la barre.
+  * Dossiers personnels (Images, Téléchargements…) créés à l'ouverture de session.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 16:15:19 +0200
+
+crazyfox (0.2.3) trixie; urgency=medium
+
+  * Pilote Wi-Fi AIC8800 (BrosTrend AX900/AX300, Tenda U2/U11) : inclus dans l'image pour le noyau
+    du live, et version DKMS dans la logithèque (catégorie Pilotes).
+  * Détection du matériel branché sans pilote : notification et ouverture de la logithèque.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 15:10:03 +0200
+
+crazyfox (0.2.2) trixie; urgency=medium
+
+  * Écran de démarrage CrazyFox (Plymouth) et menu GRUB masqué.
+  * Fond d'écran : couleurs unies ou image du dossier Images ; dégradé orange retiré.
+  * Écran d'extinction en plein écran.
+  * Menu des applications fermé au clic ailleurs ou à l'ouverture d'une fenêtre.
+  * Liens externes (bibliothèque, assistant) ouverts par foxd dans le navigateur.
+  * Renard du bureau : séquence animée au clic.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 11:56:08 +0200
+
+crazyfox (0.2.1) trixie; urgency=medium
+
+  * Éditeur de texte (Mousepad) par défaut pour les fichiers texte.
+  * Icône Bluetooth dans la barre des tâches.
+  * Accueil : étape Applications qui n'attend plus le catalogue en ligne, renard fixe.
+  * Changement de couleur d'accent sans recharger labwc ni redessiner le dock.
+  * Firefox : écran des conditions d'utilisation ignoré, moins de processus (petites mémoires).
+  * Mémoire compressée : systemd-zram-generator, 60 % de la RAM (au lieu de 512 Mo).
+  * xdg-utils (ouverture des fichiers depuis les applications).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 10:59:39 +0200
+
+crazyfox (0.2.0) trixie; urgency=medium
+
+  * Logithèque : catalogue signé, packs, installation apt, Flatpak et .deb vérifié.
+  * Bibliothèque hors ligne (ZIM) : sélections, catalogue Kiwix, téléchargements, clé USB.
+  * Assistant local (llama.cpp) avec sources hors ligne, Wikipédia et SearXNG.
+  * Clavier : variante « latin9 » de l'installeur ignorée (labwc ne démarrait pas).
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 06:37:18 +0200
+
+crazyfox (0.1.5) trixie; urgency=medium
+
+  * Script de fin d'installation et clé du dépôt fournis par crazyfox-session.
+  * Image ISO live avec installeur.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 05:17:15 +0200
+
+crazyfox (0.1.4) trixie; urgency=medium
+
+  * Le service d'actions système n'est plus redémarré par l'installation des paquets.
+  * foxd détecte un helper interrompu pendant une mise à jour et vérifie l'état de dpkg.
+  * Accueil du premier démarrage.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 05:40:00 +0200
+
+crazyfox (0.1.3) trixie; urgency=medium
+
+  * Une mise à jour n'interrompt plus jamais apt : le helper n'est plus arrêté
+    par le script d'installation et s'arrête seul une fois son travail fini.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 05:25:00 +0200
+
+crazyfox (0.1.2) trixie; urgency=medium
+
+  * Version de test du parcours de mise à jour.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 05:15:00 +0200
+
+crazyfox (0.1.1) trixie; urgency=medium
+
+  * Mises à jour depuis l'interface (Réglages > Mises à jour), canal stable ou bêta.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 05:10:00 +0200
+
+crazyfox (0.1.0) trixie; urgency=medium
+
+  * Première version : shell web, foxd, foxshell, écran de connexion,
+    réglages complets, chiffrement du dossier personnel.
+
+ -- Équipe CrazyFox <paquets@crazyfox.invalid>  Fri, 09 Oct 2026 05:00:00 +0200

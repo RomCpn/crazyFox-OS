@@ -1,0 +1,4 @@
+# CrazyFox : pas de reprise après hibernation (non proposée : seulement la veille). L'initramfs ne
+# cherche plus d'image d'hibernation sur la partition d'échange au démarrage (0,3 à 0,5 s de moins).
+# « zz- » : lu après « resume », écrit par l'installeur Debian.
+RESUME=none

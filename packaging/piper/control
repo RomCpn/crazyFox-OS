@@ -1,0 +1,13 @@
+Package: crazyfox-piper
+Version: @VERSION@
+Architecture: amd64
+Maintainer: Équipe CrazyFox <paquets@crazyfox.invalid>
+Section: sound
+Priority: optional
+Installed-Size: @SIZE@
+Depends: libc6, libstdc++6, libgcc-s1
+Homepage: https://github.com/rhasspy/piper
+Description: CrazyFox - voix naturelles du lecteur d'écran (Piper)
+ Piper (synthèse vocale par réseau de neurones, hors ligne) et ses voix
+ française (upmc : Jessica et Pierre) et anglaise (Cori), utilisées par le
+ module crazyfox de speech-dispatcher, donc par Orca.

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Écran de verrouillage CrazyFox (gtklock), au graphisme de l'écran de connexion (shell/apps/greeter) :
+     heure et date en haut à gauche, à la place de celles du bureau ; au centre de l'écran, une carte avec la
+     photo et le nom du compte (module userinfo, ajoutés dans info-box), le champ de mot de passe, le
+     bouton « Afficher le mot de passe » et le bouton rond « Déverrouiller », puis « Changer d'utilisateur » (module crazyfox-switch). Les identifiants sont ceux attendus par gtklock.
+     Style : généré par foxd (gtklock.css, couleurs du thème, tailles de l'écran de connexion).
+     Licence : GPL-3.0-or-later. -->
+<interface>
+	<object class="GtkBox" id="window-box">
+		<property name="name">window-box</property>
+		<property name="orientation">vertical</property>
+		<child>
+			<object class="GtkOverlay">
+				<property name="hexpand">1</property>
+				<property name="vexpand">1</property>
+				<child type="overlay">
+					<!-- Heure et date en haut à gauche, à la place de celles du bureau (marges dans gtklock.css). -->
+					<object class="GtkBox" id="time-box">
+						<property name="name">time-box</property>
+						<property name="halign">start</property>
+						<property name="valign">start</property>
+						<property name="orientation">vertical</property>
+						<child>
+							<object class="GtkLabel" id="clock-label">
+								<property name="name">clock-label</property>
+								<property name="halign">start</property>
+								<property name="xalign">0</property>
+							</object>
+						</child>
+						<child>
+							<object class="GtkLabel" id="date-label">
+								<property name="name">date-label</property>
+								<property name="halign">start</property>
+								<property name="xalign">0</property>
+							</object>
+						</child>
+					</object>
+				</child>
+				<child>
+					<object class="GtkBox" id="card">
+						<property name="name">card</property>
+						<property name="halign">center</property>
+						<property name="valign">center</property>
+						<property name="vexpand">1</property>
+						<property name="orientation">vertical</property>
+						<child>
+							<object class="GtkBox" id="info-box">
+								<property name="name">info-box</property>
+								<property name="halign">center</property>
+								<property name="orientation">vertical</property>
+							</object>
+						</child>
+						<child>
+							<object class="GtkRevealer" id="body-revealer">
+								<property name="transition-type">none</property>
+								<property name="reveal-child">0</property>
+								<child>
+									<object class="GtkGrid" id="body-grid">
+										<property name="name">body-grid</property>
+										<property name="row-spacing">12</property>
+										<child>
+											<!-- Libellé du champ, non affiché (l'écran de connexion n'en montre pas) : le nom
+											     accessible du champ est donné plus bas, pour Orca. -->
+											<object class="GtkLabel" id="input-label">
+												<property name="name">input-label</property>
+												<property name="label" translatable="yes">Password</property>
+												<property name="visible">0</property>
+												<property name="no-show-all">1</property>
+												<property name="mnemonic-widget">input-field</property>
+											</object>
+											<packing>
+												<property name="left-attach">0</property>
+												<property name="top-attach">0</property>
+											</packing>
+										</child>
+										<child>
+											<object class="GtkBox" id="pass-box">
+												<property name="name">pass-box</property>
+												<property name="spacing">8</property>
+												<child>
+													<object class="GtkEntry" id="input-field">
+														<property name="name">input-field</property>
+														<property name="hexpand">1</property>
+														<property name="visibility">0</property>
+														<property name="caps-lock-warning">0</property>
+														<property name="input-purpose">password</property>
+														<property name="placeholder-text" translatable="yes">Password</property>
+														<signal name="activate" handler="window_pw_check"/>
+														<child internal-child="accessible">
+															<object class="AtkObject" id="input-field-a11y">
+																<property name="AtkObject::accessible-name" translatable="yes">Password</property>
+															</object>
+														</child>
+													</object>
+												</child>
+												<child>
+													<!-- « Afficher le mot de passe » : vrai bouton à bascule, atteint au clavier et nommé pour
+													     Orca (l'icône d'un champ GTK ne prend pas le focus) ; montré et relié au champ par le
+													     module crazyfox-switch, qui le laisse caché pour un compte sans mot de passe. -->
+													<object class="GtkToggleButton" id="reveal-button">
+														<property name="name">reveal-button</property>
+														<property name="tooltip-text" translatable="yes">Show password</property>
+														<property name="valign">center</property>
+														<property name="no-show-all">1</property>
+														<child>
+															<object class="GtkImage" id="reveal-icon">
+																<property name="name">reveal-icon</property>
+																<property name="icon-name">view-reveal-symbolic</property>
+																<property name="visible">1</property>
+															</object>
+														</child>
+														<child internal-child="accessible">
+															<object class="AtkObject" id="reveal-button-a11y">
+																<property name="AtkObject::accessible-name" translatable="yes">Show password</property>
+															</object>
+														</child>
+													</object>
+												</child>
+												<child>
+													<object class="GtkButton" id="unlock-button">
+														<property name="name">unlock-button</property>
+														<property name="tooltip-text" translatable="yes">Unlock</property>
+														<property name="valign">center</property>
+														<signal name="clicked" handler="window_pw_check"/>
+														<child>
+															<!-- Flèche ; sans mot de passe (crazyfox-nopass.ui, voir le Makefile), le libellé
+															     « Déverrouiller » la remplace et le bouton prend toute la largeur. Propriétés
+															     avant « name » : celles ajoutées après par le Makefile l'emportent. -->
+															<object class="GtkBox">
+																<property name="halign">center</property>
+																<child>
+																	<object class="GtkImage" id="unlock-icon">
+																		<property name="name">unlock-icon</property>
+																		<property name="icon-name">go-next-symbolic</property>
+																	</object>
+																</child>
+																<child>
+																	<object class="GtkLabel" id="unlock-label">
+																		<property name="visible">0</property>
+																		<property name="no-show-all">1</property>
+																		<property name="name">unlock-label</property>
+																		<property name="label" translatable="yes">Unlock</property>
+																	</object>
+																</child>
+															</object>
+														</child>
+														<child internal-child="accessible">
+															<object class="AtkObject" id="unlock-button-a11y">
+																<property name="AtkObject::accessible-name" translatable="yes">Unlock</property>
+															</object>
+														</child>
+													</object>
+												</child>
+											</object>
+											<packing>
+												<property name="left-attach">0</property>
+												<property name="top-attach">1</property>
+											</packing>
+										</child>
+										<child>
+											<object class="GtkRevealer" id="message-revealer">
+												<property name="transition-type">none</property>
+												<property name="no-show-all">1</property>
+												<child>
+													<object class="GtkScrolledWindow" id="message-scrolled-window">
+														<property name="hscrollbar-policy">never</property>
+														<property name="max-content-height">256</property>
+														<property name="propagate-natural-height">1</property>
+														<child>
+															<object class="GtkViewport">
+																<child>
+																	<object class="GtkBox" id="message-box">
+																		<property name="orientation">vertical</property>
+																		<property name="homogeneous">1</property>
+																	</object>
+																</child>
+															</object>
+														</child>
+													</object>
+												</child>
+											</object>
+											<packing>
+												<property name="left-attach">0</property>
+												<property name="top-attach">2</property>
+											</packing>
+										</child>
+									</object>
+								</child>
+							</object>
+						</child>
+						<child>
+							<object class="GtkButton" id="switch-button">
+								<property name="name">switch-button</property>
+								<property name="label" translatable="yes">Switch user</property>
+								<property name="halign">center</property>
+								<property name="no-show-all">1</property>
+								<property name="tooltip-text" translatable="yes">Closes this session to open another account</property>
+							</object>
+						</child>
+						<child>
+							<object class="GtkLabel" id="switch-confirm">
+								<property name="name">switch-confirm</property>
+								<property name="label" translatable="yes">Close the session? Click again</property>
+								<property name="no-show-all">1</property>
+							</object>
+						</child>
+						<child>
+							<!-- Messages sous les boutons, comme sur l'écran de connexion (mot de passe incorrect,
+							     majuscules verrouillées). -->
+							<object class="GtkBox" id="message-labels">
+								<property name="name">message-labels</property>
+								<property name="orientation">vertical</property>
+								<property name="halign">center</property>
+								<child>
+									<object class="GtkLabel" id="error-label">
+										<property name="name">error-label</property>
+										<property name="justify">center</property>
+										<property name="wrap">1</property>
+									</object>
+								</child>
+								<child>
+									<object class="GtkLabel" id="warning-label">
+										<property name="name">warning-label</property>
+										<property name="justify">center</property>
+										<property name="wrap">1</property>
+									</object>
+								</child>
+							</object>
+						</child>
+					</object>
+				</child>
+			</object>
+		</child>
+	</object>
+</interface>

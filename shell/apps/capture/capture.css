@@ -1,0 +1,36 @@
+@layer apps {
+  html[data-surface="capture"], html[data-surface="capture"] body { background: transparent; }
+  html[data-surface="capture"] body { display: block; min-block-size: 100vh; overflow: hidden; }
+  .capture { position: fixed; inset: 0; pointer-events: none; }
+  .capture__veil, .capture__mask { position: absolute; background: rgb(0 0 0 / .55); }
+  .capture__veil { inset: 0; background: rgb(0 0 0 / .35); }
+  /* Contour dessiné hors de la zone : il n'est pas filmé. */
+  .capture__frame { position: absolute; outline: 2px solid var(--danger); outline-offset: 2px; border-radius: 2px; }
+  .capture__count {
+    position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%;
+    display: grid; justify-items: center; gap: var(--space-2); color: #fff; text-shadow: 0 2px 12px rgb(0 0 0 / .6);
+  }
+  .capture__num {
+    display: grid; place-items: center; inline-size: 9rem; block-size: 9rem; border-radius: 50%;
+    font-size: 5rem; font-weight: 750; background: rgb(0 0 0 / .45); border: 3px solid #fff;
+    animation: capture-pop var(--dur) var(--ease);
+  }
+  .capture__hint { font-weight: 600; background: rgb(0 0 0 / .45); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); }
+  .capture__place { position: absolute; }
+  .capture__bar {
+    display: inline-flex; align-items: center; gap: var(--space-3); pointer-events: auto;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); min-block-size: 3.5rem;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full); box-shadow: var(--shadow-2); font-weight: 650; font-variant-numeric: tabular-nums;
+  }
+  .capture__dot { inline-size: .75rem; block-size: .75rem; border-radius: 50%; background: var(--danger); }
+  .capture__stop { min-block-size: 2.75rem; gap: var(--space-2); }
+  /* Mode léger : la surface est une barre en haut de l'écran, opaque. */
+  .capture--soft { position: static; display: grid; place-items: center; min-block-size: 100vh; background: var(--surface); }
+  .capture--soft .capture__bar { box-shadow: none; border: 0; }
+  .capture--soft .capture__count { position: static; translate: none; grid-auto-flow: column; color: var(--text); text-shadow: none; }
+  .capture--soft .capture__num { inline-size: 2.5rem; block-size: 2.5rem; font-size: 1.5rem; background: none; border-width: 2px; border-color: currentColor; }
+  .capture--soft .capture__hint { background: none; }
+  @keyframes capture-pop { from { opacity: 0; transform: scale(.8); } }
+  @media (prefers-reduced-motion: reduce) { .capture__num { animation: none; } }
+}

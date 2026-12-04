@@ -1,0 +1,1298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>e09ad7e0-bb01-3c2f-6a08-739111e9b035</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?lang=fra&amp;count=1000"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (lang=fra&amp;count=1000)</title>
+  <updated>2026-10-09T03:23:18Z</updated>
+  <totalResults>517</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>517</itemsPerPage>
+    <entry>
+    <id>urn:uuid:97815ef8-9c92-e0d2-5492-f687ca678d59</id>
+    <title>Poképédia</title>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>L&apos;encyclopédie Pokémon</summary>
+    <language>fra</language>
+    <name>pokepedia_fr_all</name>
+    <flavour>maxi</flavour>
+    <category></category>
+    <tags>pokepedia;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>71888</articleCount>
+    <mediaCount>201541</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/97815ef8-9c92-e0d2-5492-f687ca678d59/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/pokepedia_fr_all_maxi_2026-04" />
+    <author>
+      <name>Pokepedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-04-06T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/pokepedia_fr_all_maxi_2026-04.zim.meta4" length="2482182144" />
+  </entry>
+  <entry>
+    <id>urn:uuid:191952b0-1533-295e-8b0c-9edcd81e9b60</id>
+    <title>Poképédia</title>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>L&apos;encyclopédie Pokémon</summary>
+    <language>fra</language>
+    <name>pokepedia_fr_all</name>
+    <flavour>nopic</flavour>
+    <category></category>
+    <tags>pokepedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>71888</articleCount>
+    <mediaCount>10</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/191952b0-1533-295e-8b0c-9edcd81e9b60/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/pokepedia_fr_all_nopic_2026-04" />
+    <author>
+      <name>Pokepedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-04-06T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/pokepedia_fr_all_nopic_2026-04.zim.meta4" length="170874880" />
+  </entry>
+  <entry>
+    <id>urn:uuid:d2587312-c24f-d89f-f46d-54a4a480e3ef</id>
+    <title>Wikipédia</title>
+    <updated>2026-05-18T00:00:00Z</updated>
+    <summary>L&apos;encyclopédie libre</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_all</name>
+    <flavour>maxi</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>4587563</articleCount>
+    <mediaCount>4408540</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/d2587312-c24f-d89f-f46d-54a4a480e3ef/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_all_maxi_2026-05" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-18T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim.meta4" length="55438794752" />
+  </entry>
+  <entry>
+    <id>urn:uuid:8c8b99c5-b74d-0394-e2e5-ece60123b369</id>
+    <title>Wikipédia</title>
+    <updated>2026-05-18T00:00:00Z</updated>
+    <summary>L&apos;encyclopédie libre</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_all</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>4587621</articleCount>
+    <mediaCount>227460</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/8c8b99c5-b74d-0394-e2e5-ece60123b369/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_all_nopic_2026-05" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-18T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_all_nopic_2026-05.zim.meta4" length="12912823296" />
+  </entry>
+  <entry>
+    <id>urn:uuid:5c4bb5b0-828d-6aa0-30e0-73914b0a00fc</id>
+    <title>TED career</title>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <summary>A collection of TED videos about career</summary>
+    <language>eng,spa,heb,vie,ara,zho,fra</language>
+    <name>ted_mul_career</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>9</articleCount>
+    <mediaCount>28</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/5c4bb5b0-828d-6aa0-30e0-73914b0a00fc/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_career_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_career_2026-09.zim.meta4" length="175177728" />
+  </entry>
+  <entry>
+    <id>urn:uuid:da49eac2-a750-3c57-752c-9a956b1769c3</id>
+    <title>TED wildlife</title>
+    <updated>2026-09-13T00:00:00Z</updated>
+    <summary>A collection of TED videos about wildlife</summary>
+    <language>eng,ara,spa,zho,fra,heb,vie</language>
+    <name>ted_mul_wildlife</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>9</articleCount>
+    <mediaCount>28</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/da49eac2-a750-3c57-752c-9a956b1769c3/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_wildlife_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-13T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_wildlife_2026-09.zim.meta4" length="105168896" />
+  </entry>
+  <entry>
+    <id>urn:uuid:37832d6a-4ef4-ad2f-74a1-d03ea4f424a8</id>
+    <title>TED inclusion</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about inclusion</summary>
+    <language>eng,spa,ara,zho,vie,ita,fra</language>
+    <name>ted_mul_inclusion</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>54</articleCount>
+    <mediaCount>156</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/37832d6a-4ef4-ad2f-74a1-d03ea4f424a8/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_inclusion_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_inclusion_2026-09.zim.meta4" length="627381248" />
+  </entry>
+  <entry>
+    <id>urn:uuid:80ac8d06-eaa3-2071-c02f-cf6bb0012d5d</id>
+    <title>TED life</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about life</summary>
+    <language>eng,spa,ara,zho,vie,fra,tur</language>
+    <name>ted_mul_life</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>41</articleCount>
+    <mediaCount>110</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/80ac8d06-eaa3-2071-c02f-cf6bb0012d5d/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_life_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_life_2026-09.zim.meta4" length="491184128" />
+  </entry>
+  <entry>
+    <id>urn:uuid:0158a70e-461e-ebbf-24b4-5716483533cf</id>
+    <title>TED countdown</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A collection of TED videos about countdown</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,kor</language>
+    <name>ted_mul_countdown</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>299</articleCount>
+    <mediaCount>898</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/0158a70e-461e-ebbf-24b4-5716483533cf/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_countdown_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_countdown_2026-09.zim.meta4" length="4194924544" />
+  </entry>
+  <entry>
+    <id>urn:uuid:7d123cca-dde7-0d98-ca00-a20444ac0d80</id>
+    <title>TED ai</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A collection of TED videos about ai</summary>
+    <language>eng,spa,ara,zho,fra,vie,heb,kor,ita</language>
+    <name>ted_mul_ai</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>289</articleCount>
+    <mediaCount>855</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/7d123cca-dde7-0d98-ca00-a20444ac0d80/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_ai_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_ai_2026-09.zim.meta4" length="3821489152" />
+  </entry>
+  <entry>
+    <id>urn:uuid:8cc0818d-c5d4-e230-1855-8741f7312ddd</id>
+    <title>TED metaverse</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about metaverse</summary>
+    <language>eng,ara,spa,fra,zho,vie,ita,kor,por</language>
+    <name>ted_mul_metaverse</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>16</articleCount>
+    <mediaCount>49</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/8cc0818d-c5d4-e230-1855-8741f7312ddd/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_metaverse_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_metaverse_2026-09.zim.meta4" length="163488768" />
+  </entry>
+  <entry>
+    <id>urn:uuid:671edf6a-d5bf-9cab-df42-4a562b065ae9</id>
+    <title>Vikidia</title>
+    <updated>2026-09-03T00:00:00Z</updated>
+    <summary>L’encyclopédie des 8-13 ans</summary>
+    <language>fra</language>
+    <name>vikidia_fr_all</name>
+    <flavour>maxi</flavour>
+    <category>vikidia</category>
+    <tags>vikidia;_category:vikidia;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>87727</articleCount>
+    <mediaCount>76854</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/671edf6a-d5bf-9cab-df42-4a562b065ae9/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/vikidia_fr_all_maxi_2026-09" />
+    <author>
+      <name>Vikidia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-03T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/vikidia/vikidia_fr_all_maxi_2026-09.zim.meta4" length="1434988544" />
+  </entry>
+  <entry>
+    <id>urn:uuid:d41e04c8-30e3-94c4-dab3-573d6ac30be9</id>
+    <title>Vikidia</title>
+    <updated>2026-09-03T00:00:00Z</updated>
+    <summary>L’encyclopédie des 8-13 ans</summary>
+    <language>fra</language>
+    <name>vikidia_fr_all</name>
+    <flavour>nopic</flavour>
+    <category>vikidia</category>
+    <tags>vikidia;_category:vikidia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>87727</articleCount>
+    <mediaCount>22</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/d41e04c8-30e3-94c4-dab3-573d6ac30be9/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/vikidia_fr_all_nopic_2026-09" />
+    <author>
+      <name>Vikidia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-03T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/vikidia/vikidia_fr_all_nopic_2026-09.zim.meta4" length="102704128" />
+  </entry>
+  <entry>
+    <id>urn:uuid:01ff9446-c812-f63f-1de7-39f9842f5d1e</id>
+    <title>Breizh partitions</title>
+    <updated>2026-02-11T00:00:00Z</updated>
+    <summary>Partitions gratuites et libres</summary>
+    <language>fra</language>
+    <name>breizhpartitions_fr_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_category:other;_ftindex:yes;music;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>11500</articleCount>
+    <mediaCount>15139</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/01ff9446-c812-f63f-1de7-39f9842f5d1e/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/breizhpartitions_fr_all_2026-02" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-02-11T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/breizhpartitions_fr_all_2026-02.zim.meta4" length="5655988224" />
+  </entry>
+  <entry>
+    <id>urn:uuid:21847888-7cfd-5138-d942-30f95c21f32f</id>
+    <title>TED tv</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A collection of TED videos about tv</summary>
+    <language>eng,ara,spa,vie,zho,fra,heb,ita,tur,ind</language>
+    <name>ted_mul_tv</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>6</articleCount>
+    <mediaCount>19</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/21847888-7cfd-5138-d942-30f95c21f32f/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_tv_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_tv_2026-09.zim.meta4" length="87986176" />
+  </entry>
+  <entry>
+    <id>urn:uuid:997d615e-870c-0515-a6e0-f309f40056a3</id>
+    <title>TED capitalism</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A collection of TED videos about capitalism</summary>
+    <language>eng,ara,spa,zho,fra,vie,ita,por,kor,tur</language>
+    <name>ted_mul_capitalism</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>48</articleCount>
+    <mediaCount>140</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/997d615e-870c-0515-a6e0-f309f40056a3/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_capitalism_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_capitalism_2026-09.zim.meta4" length="669175808" />
+  </entry>
+  <entry>
+    <id>urn:uuid:9bbca391-4ddd-ad3d-4045-3a56f1e1d4a8</id>
+    <title>TED diversity</title>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>A collection of TED videos about diversity</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,tur,kor,por</language>
+    <name>ted_mul_diversity</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>53</articleCount>
+    <mediaCount>156</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/9bbca391-4ddd-ad3d-4045-3a56f1e1d4a8/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_diversity_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-11T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_diversity_2026-09.zim.meta4" length="680070144" />
+  </entry>
+  <entry>
+    <id>urn:uuid:80e1a225-6627-dca4-30f6-d671fd958cea</id>
+    <title>TED music</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about music</summary>
+    <language>eng,spa,fra,ara,zho,por,ita,vie,tur,kor</language>
+    <name>ted_mul_music</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>310</articleCount>
+    <mediaCount>907</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/80e1a225-6627-dca4-30f6-d671fd958cea/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_music_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_music_2026-09.zim.meta4" length="4161687552" />
+  </entry>
+  <entry>
+    <id>urn:uuid:2ecb82e2-fb92-3979-da97-b21a931e9390</id>
+    <title>TED nfts</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about nfts</summary>
+    <language>eng,ara,spa,fra,vie,zho,ita,kor,por,tur</language>
+    <name>ted_mul_nfts</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>9</articleCount>
+    <mediaCount>28</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/2ecb82e2-fb92-3979-da97-b21a931e9390/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_nfts_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_nfts_2026-09.zim.meta4" length="128299008" />
+  </entry>
+  <entry>
+    <id>urn:uuid:e991a0e1-bee8-72db-2d54-3dd340706467</id>
+    <title>TED work</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about work</summary>
+    <language>eng,spa,ara,zho,vie,fra,por,kor,ita,tur</language>
+    <name>ted_mul_work</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>383</articleCount>
+    <mediaCount>1124</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/e991a0e1-bee8-72db-2d54-3dd340706467/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_work_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_work_2026-09.zim.meta4" length="4928653312" />
+  </entry>
+  <entry>
+    <id>urn:uuid:77a915bb-4b47-a430-9dcd-3ec6b6e7d8fd</id>
+    <title>TED pandemic</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about pandemic</summary>
+    <language>eng,ara,spa,zho,ita,kor,por,fra,rus,vie</language>
+    <name>ted_mul_pandemic</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>80</articleCount>
+    <mediaCount>232</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/77a915bb-4b47-a430-9dcd-3ec6b6e7d8fd/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_pandemic_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_pandemic_2026-09.zim.meta4" length="1120460800" />
+  </entry>
+  <entry>
+    <id>urn:uuid:06e040c5-9188-a3dc-01ec-bc2bcf3fba85</id>
+    <title>TED tech</title>
+    <updated>2025-10-19T00:00:00Z</updated>
+    <summary>A collection of TED videos about tech</summary>
+    <language>eng,ara,spa,zho,fra,tur,vie,ita,zho,kor,rus</language>
+    <name>ted_mul_tech</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>10</articleCount>
+    <mediaCount>33</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/06e040c5-9188-a3dc-01ec-bc2bcf3fba85/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_tech_2025-10" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2025-10-19T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_tech_2025-10.zim.meta4" length="118937600" />
+  </entry>
+  <entry>
+    <id>urn:uuid:c666d825-3ac4-7915-7075-ac1e3447891a</id>
+    <title>TED conservation</title>
+    <updated>2026-09-10T00:00:00Z</updated>
+    <summary>A collection of TED videos about conservation</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,por,kor,tur,rus</language>
+    <name>ted_mul_conservation</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>92</articleCount>
+    <mediaCount>262</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/c666d825-3ac4-7915-7075-ac1e3447891a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_conservation_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-10T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_conservation_2026-09.zim.meta4" length="985436160" />
+  </entry>
+  <entry>
+    <id>urn:uuid:5b0c8018-bdae-7dda-a095-1dd10877b75d</id>
+    <title>TED emotions</title>
+    <updated>2026-09-12T00:00:00Z</updated>
+    <summary>A collection of TED videos about emotions</summary>
+    <language>eng,spa,ara,vie,zho,fra,ita,tur,kor,heb,por</language>
+    <name>ted_mul_emotions</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>193</articleCount>
+    <mediaCount>547</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/5b0c8018-bdae-7dda-a095-1dd10877b75d/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_emotions_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-12T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_emotions_2026-09.zim.meta4" length="2482298880" />
+  </entry>
+  <entry>
+    <id>urn:uuid:969c0ae1-9778-2f1d-8d2a-f91b9c92335a</id>
+    <title>TED lgbtqia+</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about lgbtqia+</summary>
+    <language>eng,spa,ara,vie,zho,ita,fra,por,tur,kor,jpn</language>
+    <name>ted_mul_lgbtqia</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>48</articleCount>
+    <mediaCount>133</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/969c0ae1-9778-2f1d-8d2a-f91b9c92335a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_lgbtqia_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_lgbtqia_2026-09.zim.meta4" length="663101440" />
+  </entry>
+  <entry>
+    <id>urn:uuid:b888ebb4-67ef-3187-0768-a776ffc257de</id>
+    <title>TED leadership</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about leadership</summary>
+    <language>eng,spa,ara,zho,ita,vie,fra,por,tur,kor,rus</language>
+    <name>ted_mul_leadership</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>294</articleCount>
+    <mediaCount>864</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/b888ebb4-67ef-3187-0768-a776ffc257de/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_leadership_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_leadership_2026-09.zim.meta4" length="4073208832" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f916b0ad-ffe2-569f-d139-1ee7d3a8425a</id>
+    <title>TED performance</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A collection of TED videos about performance</summary>
+    <language>eng,spa,fra,ara,zho,por,ita,vie,kor,tur,rus,jpn</language>
+    <name>ted_mul_performance</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>335</articleCount>
+    <mediaCount>999</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f916b0ad-ffe2-569f-d139-1ee7d3a8425a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_performance_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_performance_2026-09.zim.meta4" length="4676468736" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f919d5d2-3a2a-2753-12a4-87cbdb3f166c</id>
+    <title>TED finance</title>
+    <updated>2026-09-13T00:00:00Z</updated>
+    <summary>A collection of TED videos about finance</summary>
+    <language>eng,spa,ara,zho,fra,vie,ita,kor,por,tur,rus,heb</language>
+    <name>ted_mul_finance</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>134</articleCount>
+    <mediaCount>383</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f919d5d2-3a2a-2753-12a4-87cbdb3f166c/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_finance_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-13T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_finance_2026-09.zim.meta4" length="1589487616" />
+  </entry>
+  <entry>
+    <id>urn:uuid:64d501cc-e1c8-f9c0-9779-92e607979a7f</id>
+    <title>TED family</title>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>A collection of TED videos about family</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,por,kor,tur,rus,jpn</language>
+    <name>ted_mul_family</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>184</articleCount>
+    <mediaCount>537</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/64d501cc-e1c8-f9c0-9779-92e607979a7f/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_family_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_family_2026-09.zim.meta4" length="2956476416" />
+  </entry>
+  <entry>
+    <id>urn:uuid:3aa1271a-2acf-46f3-8ec4-836816653903</id>
+    <title>TED farming</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about farming</summary>
+    <language>eng,fra,ara,spa,zho,vie,ita,kor,por,tur,heb,rus</language>
+    <name>ted_mul_farming</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>79</articleCount>
+    <mediaCount>222</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/3aa1271a-2acf-46f3-8ec4-836816653903/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_farming_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_farming_2026-09.zim.meta4" length="828163072" />
+  </entry>
+  <entry>
+    <id>urn:uuid:ba2d0654-49cf-36c0-807b-a3c8bf3d83cb</id>
+    <title>TED trust</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about trust</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,por,kor,tur,heb,hun</language>
+    <name>ted_mul_trust</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>41</articleCount>
+    <mediaCount>123</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/ba2d0654-49cf-36c0-807b-a3c8bf3d83cb/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_trust_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_trust_2026-09.zim.meta4" length="621984768" />
+  </entry>
+  <entry>
+    <id>urn:uuid:ce15624f-e924-19ea-7918-27da4d018064</id>
+    <title>TED NASA</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about NASA</summary>
+    <language>eng,ara,spa,ita,zho,fra,kor,rus,por,vie,jpn,tur</language>
+    <name>ted_mul_nasa</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>14</articleCount>
+    <mediaCount>40</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/ce15624f-e924-19ea-7918-27da4d018064/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_nasa_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_nasa_2026-09.zim.meta4" length="146726912" />
+  </entry>
+  <entry>
+    <id>urn:uuid:da690ed4-f104-2c6d-ed34-36526ef2a04f</id>
+    <title>TED blockchain</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A collection of TED videos about blockchain</summary>
+    <language>eng,ara,spa,fra,kor,zho,ita,vie,jpn,por,tur,fas,rus</language>
+    <name>ted_mul_blockchain</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>17</articleCount>
+    <mediaCount>52</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/da690ed4-f104-2c6d-ed34-36526ef2a04f/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_blockchain_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_blockchain_2026-09.zim.meta4" length="173374464" />
+  </entry>
+  <entry>
+    <id>urn:uuid:e92cefd3-6c14-dd9d-2287-3399c47dc636</id>
+    <title>TED dance</title>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>A collection of TED videos about dance</summary>
+    <language>eng,fra,ara,spa,zho,por,vie,ita,kor,tur,rus,jpn,heb</language>
+    <name>ted_mul_dance</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>64</articleCount>
+    <mediaCount>187</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/e92cefd3-6c14-dd9d-2287-3399c47dc636/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_dance_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-11T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_dance_2026-09.zim.meta4" length="832817152" />
+  </entry>
+  <entry>
+    <id>urn:uuid:38f9c731-b545-0c4b-6b71-f4420170f823</id>
+    <title>TED environment</title>
+    <updated>2026-09-12T00:00:00Z</updated>
+    <summary>A collection of TED videos about environment</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,por,kor,tur,rus,heb,jpn</language>
+    <name>ted_mul_environment</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>511</articleCount>
+    <mediaCount>1498</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/38f9c731-b545-0c4b-6b71-f4420170f823/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_environment_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-12T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_environment_2026-09.zim.meta4" length="6244186112" />
+  </entry>
+  <entry>
+    <id>urn:uuid:fe405e4d-f4d6-5719-18bd-8ab3b30af5ea</id>
+    <title>TED microbes</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about microbes</summary>
+    <language>eng,ara,spa,fra,kor,vie,ind,ita,por,zho,rus,tur,mya</language>
+    <name>ted_mul_microbes</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>10</articleCount>
+    <mediaCount>31</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/fe405e4d-f4d6-5719-18bd-8ab3b30af5ea/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_microbes_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_microbes_2026-09.zim.meta4" length="76422144" />
+  </entry>
+  <entry>
+    <id>urn:uuid:45b12478-b61c-d6c5-3954-5c04e71d6573</id>
+    <title>TED sustainability</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about sustainability</summary>
+    <language>eng,spa,ara,zho,fra,ita,vie,kor,por,tur,rus,heb,jpn</language>
+    <name>ted_mul_sustainability</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>423</articleCount>
+    <mediaCount>1220</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/45b12478-b61c-d6c5-3954-5c04e71d6573/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_sustainability_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_sustainability_2026-09.zim.meta4" length="5875748864" />
+  </entry>
+  <entry>
+    <id>urn:uuid:5581c3f6-03dc-3a5b-e236-92f6678b3058</id>
+    <title>TED relationships</title>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>A collection of TED videos about relationships</summary>
+    <language>eng,spa,ara,fra,zho,vie,ita,tur,kor,por,heb,rus,ron</language>
+    <name>ted_mul_relationships</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>211</articleCount>
+    <mediaCount>588</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/5581c3f6-03dc-3a5b-e236-92f6678b3058/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_relationships_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_relationships_2026-09.zim.meta4" length="2785191936" />
+  </entry>
+  <entry>
+    <id>urn:uuid:0b5a8f05-d224-68e1-7bed-6ef0604e3a9b</id>
+    <title>TED policy</title>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>A collection of TED videos about policy</summary>
+    <language>eng,spa,ara,zho,fra,vie,ita,por,kor,tur,rus,jpn,heb</language>
+    <name>ted_mul_policy</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>154</articleCount>
+    <mediaCount>456</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/0b5a8f05-d224-68e1-7bed-6ef0604e3a9b/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_policy_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_policy_2026-09.zim.meta4" length="2825067520" />
+  </entry>
+  <entry>
+    <id>urn:uuid:e16a65f3-b6e2-9370-5783-21a42c806f6e</id>
+    <title>TED race</title>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>A collection of TED videos about race</summary>
+    <language>eng,spa,ara,zho,fra,por,ita,kor,tur,vie,rus,jpn,heb</language>
+    <name>ted_mul_race</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>171</articleCount>
+    <mediaCount>475</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/e16a65f3-b6e2-9370-5783-21a42c806f6e/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_race_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_race_2026-09.zim.meta4" length="2026716160" />
+  </entry>
+  <entry>
+    <id>urn:uuid:54458555-d3e8-1840-8418-cf64de0e8e73</id>
+    <title>TED money</title>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>A collection of TED videos about money</summary>
+    <language>eng,spa,ara,zho,vie,fra,ita,kor,tur,por,heb,rus,ind</language>
+    <name>ted_mul_money</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>148</articleCount>
+    <mediaCount>414</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/54458555-d3e8-1840-8418-cf64de0e8e73/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_money_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_money_2026-09.zim.meta4" length="1648011264" />
+  </entry>
+  <entry>
+    <id>urn:uuid:71bf17a1-c97c-25f8-0946-fe530a55784e</id>
+    <title>TED interview</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about interview</summary>
+    <language>eng,ara,spa,heb,vie,zho,fra,por,ita,jpn,kor,rus,tur</language>
+    <name>ted_mul_interview</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>27</articleCount>
+    <mediaCount>81</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/71bf17a1-c97c-25f8-0946-fe530a55784e/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_interview_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_interview_2026-09.zim.meta4" length="515836928" />
+  </entry>
+  <entry>
+    <id>urn:uuid:33fae02b-f07f-c8b6-814d-714662e27dbb</id>
+    <title>TED immigration</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <summary>A collection of TED videos about immigration</summary>
+    <language>eng,spa,ara,zho,fra,por,kor,ita,tur,vie,rus,fas,hun</language>
+    <name>ted_mul_immigration</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>60</articleCount>
+    <mediaCount>172</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/33fae02b-f07f-c8b6-814d-714662e27dbb/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_immigration_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_immigration_2026-09.zim.meta4" length="782444544" />
+  </entry>
+  <entry>
+    <id>urn:uuid:b27b1400-064f-4d35-3ff4-32f60a65b131</id>
+    <title>Physique par Wikipédia</title>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Sélection d&apos;articles de Wikipédia</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_physics</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>21591</articleCount>
+    <mediaCount>50329</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/b27b1400-064f-4d35-3ff4-32f60a65b131/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_physics_nopic_2026-07" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_physics_nopic_2026-07.zim.meta4" length="110428160" />
+  </entry>
+  <entry>
+    <id>urn:uuid:21d7bd72-56f8-4245-f4b1-7c2f8c766aa6</id>
+    <title>Encyclopédie médicale WikiMed</title>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>L&apos;Encyclopédie médicale de Wikipédia</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_medicine</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>86805</articleCount>
+    <mediaCount>2064</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/21d7bd72-56f8-4245-f4b1-7c2f8c766aa6/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_medicine_nopic_2026-07" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_nopic_2026-07.zim.meta4" length="296179712" />
+  </entry>
+  <entry>
+    <id>urn:uuid:a41ed4af-1bd5-9ec7-6176-bd7269a98977</id>
+    <title>Wiktionnaire</title>
+    <updated>2026-08-20T00:00:00Z</updated>
+    <summary>Le plus grand dictionnaire en français</summary>
+    <language>fra</language>
+    <name>wiktionary_fr_all</name>
+    <flavour>nopic</flavour>
+    <category>wiktionary</category>
+    <tags>wiktionary;_category:wiktionary;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>7037978</articleCount>
+    <mediaCount>43</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/a41ed4af-1bd5-9ec7-6176-bd7269a98977/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wiktionary_fr_all_nopic_2026-08" />
+    <author>
+      <name>Wiktionary</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-08-20T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wiktionary/wiktionary_fr_all_nopic_2026-08.zim.meta4" length="4935857152" />
+  </entry>
+  <entry>
+    <id>urn:uuid:49184a96-c8cf-bc54-d48d-662e3839c5a6</id>
+    <title>Wikivoyage</title>
+    <updated>2026-07-23T00:00:00Z</updated>
+    <summary>Guide de voyage et de tourisme collaboratif</summary>
+    <language>fra</language>
+    <name>wikivoyage_fr_all</name>
+    <flavour>maxi</flavour>
+    <category>wikivoyage</category>
+    <tags>wikivoyage;_category:wikivoyage;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>14135</articleCount>
+    <mediaCount>25964</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/49184a96-c8cf-bc54-d48d-662e3839c5a6/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikivoyage_fr_all_maxi_2026-07c" />
+    <author>
+      <name>Wikivoyage</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-23T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_fr_all_maxi_2026-07c.zim.meta4" length="249457664" />
+  </entry>
+  <entry>
+    <id>urn:uuid:62aefa01-cbb7-a464-20ab-d510dd277500</id>
+    <title>Wikivoyage</title>
+    <updated>2026-07-23T00:00:00Z</updated>
+    <summary>Guide de voyage et de tourisme collaboratif</summary>
+    <language>fra</language>
+    <name>wikivoyage_fr_all</name>
+    <flavour>nopic</flavour>
+    <category>wikivoyage</category>
+    <tags>wikivoyage;_category:wikivoyage;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>14136</articleCount>
+    <mediaCount>150</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/62aefa01-cbb7-a464-20ab-d510dd277500/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikivoyage_fr_all_nopic_2026-07c" />
+    <author>
+      <name>Wikivoyage</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-23T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_fr_all_nopic_2026-07c.zim.meta4" length="67461120" />
+  </entry>
+  <entry>
+    <id>urn:uuid:c99938ab-7237-0df3-0f37-f5254895d329</id>
+    <title>Chimie par Wikipédia</title>
+    <updated>2026-07-17T00:00:00Z</updated>
+    <summary>Une sélection d&apos;articles de Wikipédia sur la chimie</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_chemistry</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>11431</articleCount>
+    <mediaCount>9107</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/c99938ab-7237-0df3-0f37-f5254895d329/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_chemistry_nopic_2026-07" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-17T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_chemistry_nopic_2026-07.zim.meta4" length="41705472" />
+  </entry>
+  <entry>
+    <id>urn:uuid:a54066f8-a569-a05d-df1f-cb4b815b0a3e</id>
+    <title>Mathématiques par Wikipédia</title>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Une sélection de Wikipédia articles sur les mathématiques</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_mathematics</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>20269</articleCount>
+    <mediaCount>109308</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/a54066f8-a569-a05d-df1f-cb4b815b0a3e/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_mathematics_nopic_2026-07" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_mathematics_nopic_2026-07.zim.meta4" length="129861632" />
+  </entry>
+  <entry>
+    <id>urn:uuid:6a84efd8-94b3-29e7-8ae4-7180ec87f99b</id>
+    <title>Le meilleur de Wikipédia</title>
+    <updated>2026-10-07T00:00:00Z</updated>
+    <summary>Une sélection des 50 000 meilleurs articles de Wikipédia en français</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_top</name>
+    <flavour>mini</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:no;_ftindex:yes</tags>
+    <articleCount>227707</articleCount>
+    <mediaCount>2041</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/6a84efd8-94b3-29e7-8ae4-7180ec87f99b/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_fr_top_mini_2026-10" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-07T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_top_mini_2026-10.zim.meta4" length="153150464" />
+  </entry>
+</feed>

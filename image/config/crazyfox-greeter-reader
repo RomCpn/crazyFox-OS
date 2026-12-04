@@ -1,0 +1,36 @@
+#!/bin/sh
+# Lecteur d'écran (Orca) de l'écran de connexion, sous _greetd.
+#   crazyfox-greeter-reader start    démarre Orca s'il ne tourne pas (au lancement de l'écran de connexion)
+#   crazyfox-greeter-reader toggle   Super+Alt+S : coupe Orca, ou le démarre
+#   crazyfox-greeter-reader stop     session ouverte : Orca de l'écran de connexion arrêté
+# WebKit ne rend les pages accessibles que si Orca écoute déjà quand le drapeau ScreenReaderEnabled passe à
+# vrai : on attend donc son inscription auprès du registre AT-SPI avant de lever le drapeau (foxshell se
+# relance alors, voir a11y_watch dans foxshell.c).
+
+flag() { busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status ScreenReaderEnabled b "$1" 2>/dev/null; }
+
+listening() {
+  addr=$(busctl --user call org.a11y.Bus /org/a11y/bus org.a11y.Bus GetAddress 2>/dev/null | cut -d'"' -f2)
+  [ -n "$addr" ] && busctl --address="$addr" call org.a11y.atspi.Registry /org/a11y/atspi/registry \
+    org.a11y.atspi.Registry GetRegisteredEvents 2>/dev/null | grep -qi 'object:state-\{0,1\}changed:focused'
+}
+
+start() {
+  pgrep -u "$(id -u)" -x orca >/dev/null && return
+  flag false
+  setsid orca --replace >/dev/null 2>&1 &
+  i=0
+  while [ $i -lt 60 ] && ! listening; do sleep 0.3; i=$((i + 1)); done
+  flag true
+}
+
+stop() {
+  pkill -u "$(id -u)" -x orca
+  flag false
+}
+
+case "$1" in
+  start) start ;;
+  stop) stop ;;
+  toggle) if pgrep -u "$(id -u)" -x orca >/dev/null; then stop; else start; fi ;;
+esac

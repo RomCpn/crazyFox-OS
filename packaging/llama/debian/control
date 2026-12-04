@@ -1,0 +1,17 @@
+Source: crazyfox-llama
+Section: misc
+Priority: optional
+Maintainer: Équipe CrazyFox <paquets@crazyfox.invalid>
+Build-Depends: debhelper-compat (= 13), cmake, g++, pkg-config
+Standards-Version: 4.7.0
+Homepage: https://github.com/ggml-org/llama.cpp
+Rules-Requires-Root: no
+
+Package: crazyfox-llama
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: CrazyFox - moteur de l'assistant local (llama.cpp)
+ llama-server de llama.cpp, compilé pour tous les processeurs x86-64 :
+ la variante la plus rapide (SSE4.2, AVX, AVX2, AVX-512…) est choisie au
+ démarrage selon le processeur. Utilisé par l'assistant de CrazyFox,
+ entièrement hors ligne.

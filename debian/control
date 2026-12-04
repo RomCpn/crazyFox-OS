@@ -1,0 +1,75 @@
+Source: crazyfox
+Section: x11
+Priority: optional
+Maintainer: Équipe CrazyFox <paquets@crazyfox.invalid>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.23), meson, ninja-build, pkg-config,
+ libgtk-4-dev, libwebkitgtk-6.0-dev, libgtk4-layer-shell-dev, libsoup-3.0-dev,
+ libwayland-dev, libwayland-bin, libegl-dev, libgles-dev, gettext, libgtk-3-dev
+Standards-Version: 4.7.0
+Homepage: https://crazyfox.alchimiedupixel.fr/crazyfox-os/
+Rules-Requires-Root: no
+
+Package: crazyfox-shell
+Architecture: all
+Depends: ${misc:Depends}
+Recommends: crazyfox-mascot
+Description: CrazyFox — interface web du bureau
+ Bureau, dock, lanceur, centre de contrôle, réglages, notifications et écran
+ de connexion de CrazyFox, en HTML, CSS et JavaScript.
+
+Package: crazyfox-mascot
+Architecture: all
+Depends: ${misc:Depends}, plymouth, plymouth-label
+Description: CrazyFox — mascotte (renard)
+ Image du renard de CrazyFox. Illustration sous licence
+ propre (tous droits réservés, redistribution au sein de CrazyFox).
+
+Package: crazyfox-daemon
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, dbus-user-session, polkitd, network-manager, wpasupplicant,
+ pipewire-bin, wireplumber, upower, power-profiles-daemon, bluez, cups-client,
+ swayidle, gtklock, gtklock-userinfo-module, accountsservice, wlopm, wlr-randr, locales, xkb-data, e2fsprogs, fscrypt, libpam-fscrypt,
+ libglib2.0-bin, gsettings-desktop-schemas, dconf-gsettings-backend
+Description: CrazyFox — démon de session et actions système
+ foxd relie l'interface au système (réseau, son, énergie, Bluetooth,
+ imprimantes, notifications, comptes…). foxd-helper exécute une liste fermée
+ d'actions privilégiées après autorisation polkit.
+
+Package: crazyfox-host
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, crazyfox-shell (= ${source:Version})
+Description: CrazyFox — hôte des surfaces web (foxshell)
+ Affiche l'interface web dans des surfaces Wayland (WebKitGTK, layer-shell)
+ et détecte l'accélération graphique (mode léger).
+
+Package: crazyfox-session
+Architecture: all
+Depends: ${misc:Depends}, nftables, crazyfox-host (>= ${source:Version}), crazyfox-daemon (>= ${source:Version}),
+ labwc, swaybg, xwayland, greetd, fonts-inter, fonts-noto-core, fonts-noto-color-emoji, adwaita-icon-theme,
+ libgl1-mesa-dri, libegl-mesa0, at-spi2-core
+Description: CrazyFox — session et écran de connexion
+ Démarrage de la session (labwc), écran de connexion web (greetd) et
+ configuration par défaut.
+
+Package: crazyfox-desktop
+Architecture: all
+Depends: ${misc:Depends}, crazyfox-session (= ${source:Version}), crazyfox-mascot (= ${source:Version}),
+ foot, thunar, thunar-volman, mousepad, ristretto, rsync, exfatprogs, dosfstools, xdg-utils, xdg-user-dirs, usbutils, pciutils, gvfs, gvfs-backends, tumbler, udisks2, file-roller,
+ pipewire, pipewire-pulse, pulseaudio-utils, libspa-0.2-bluetooth, rtkit, systemd-zram-generator, systemd-oomd, plymouth, unattended-upgrades, kiwix-tools,
+ libavcodec61, i965-va-driver, intel-media-va-driver, mesa-va-drivers, systemd-timesyncd,
+ network-manager-config-connectivity-debian, wvkbd, network-manager-openvpn, grim, slurp, speech-dispatcher-espeak-ng, crazyfox-piper, zstd
+Recommends: cups, cups-browsed, ipp-usb, orca, speech-dispatcher, espeak-ng, crazyfox-llama
+Conflicts: zram-tools
+Description: CrazyFox — bureau complet (méta-paquet)
+ Installe tout CrazyFox : session, interface, mascotte et applications de base
+ (fichiers, terminal). Les autres logiciels s'installent depuis la logithèque.
+
+Package: crazyfox-l10n-es
+Architecture: all
+Depends: ${misc:Depends}, crazyfox-shell (= ${source:Version}), locales
+Suggests: crazyfox-voice-es
+Description: CrazyFox - langue espagnole
+ Ajoute l'espagnol à CrazyFox (Réglages > Langue, logithèque : lang-es) :
+ langue du système es_ES.UTF-8 (dates, nombres, applications). Les
+ traductions des applications installées suivent quand l'espagnol devient
+ la langue du système.

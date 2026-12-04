@@ -1,0 +1,9 @@
+@layer apps {
+  .toasts { inline-size: min(24rem, 100vw); }
+  .notif--toast { box-shadow: var(--shadow-2); cursor: default; }
+  html[data-surface="notifications"] body { min-block-size: 0; }
+  html[data-surface="notifications"] .toasts { inline-size: 100%; }
+  html[data-surface="notifications"] .notif--toast { box-shadow: none; align-content: start; border-radius: var(--radius-m); }
+  /* Rendu logiciel : surface opaque, la bulle la remplit. */
+  html[data-render="soft"][data-surface="notifications"] .notif--toast { border-radius: 0; min-block-size: 100vh; }
+}

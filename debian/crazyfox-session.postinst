@@ -1,0 +1,52 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # greetd : écran de connexion CrazyFox ; la configuration d'origine est conservée à côté.
+  if [ -f /etc/greetd/config.toml ] && ! grep -q crazyfox-greeter /etc/greetd/config.toml; then
+    cp /etc/greetd/config.toml /etc/greetd/config.toml.avant-crazyfox
+    cp /usr/share/crazyfox/greetd/config.toml /etc/greetd/config.toml
+  fi
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  systemctl enable greetd.service >/dev/null 2>&1 || true
+  # Pare-feu (0.2.22) : actif tout de suite, sans attendre le redémarrage ; à chaque mise à jour, règles
+  # rechargées d'un bloc (reload). Système en marche seulement (pas dans la construction de l'image).
+  if [ -d /run/systemd/system ]; then
+    systemctl reload crazyfox-firewall.service >/dev/null 2>&1 \
+      || systemctl start crazyfox-firewall.service >/dev/null 2>&1 || true
+  fi
+  # 0.2.28 : dépôt de la clé USB resté dans sources.list d'un système installé (recopié du live) : apt
+  # échouait à chaque rafraîchissement. Désactivé, jamais dans une session live (où il sert).
+  if [ ! -d /run/live ] && [ -f /etc/apt/sources.list ] && grep -qE '^deb .*file:/run/live/medium' /etc/apt/sources.list; then
+    sed -i -E 's|^(deb .*file:/run/live/medium.*)$|# \1|' /etc/apt/sources.list
+  fi
+  # 0.2.28 : systemd-oomd ne lit la surveillance du groupe de l'utilisateur (90-crazyfox-oomd.conf) qu'à
+  # son démarrage : relancé pour qu'elle vaille dès cette session.
+  if [ -d /run/systemd/system ]; then
+    systemctl try-restart systemd-oomd.service >/dev/null 2>&1 || true
+  fi
+  # 0.2.20 : options du noyau (/etc/default/grub.d/crazyfox.cfg : erreurs masquées, TPM ignoré) et
+  # initramfs sans reprise d'hibernation (RESUME=none) ; une fois, sur un système installé (le live a ses
+  # propres options, l'installation lance update-grub et update-initramfs elle-même).
+  if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.2.20 && [ ! -d /run/live ]; then
+    command -v update-grub >/dev/null 2>&1 && { update-grub >/dev/null 2>&1 || true; }
+    dpkg-trigger update-initramfs 2>/dev/null || update-initramfs -u >/dev/null 2>&1 || true
+  fi
+  # 0.2.32 : carte NVIDIA secondaire sans pilote « nouveau » (/usr/lib/modprobe.d/crazyfox-nvidia.conf) :
+  # l'initramfs est refait une fois pour porter ce réglage, s'il contient le pilote. Système installé
+  # seulement (l'image du live est construite après l'installation des paquets).
+  if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.2.32 && [ ! -d /run/live ]; then
+    dpkg-trigger update-initramfs 2>/dev/null || update-initramfs -u >/dev/null 2>&1 || true
+  fi
+  # 0.2.25 : bouton d'alimentation, « Demander » par défaut (menu d'extinction) au lieu d'« Éteindre »,
+  # qui éteignait l'ordinateur quand on appuyait pour rallumer l'écran. Une fois : l'ancien réglage
+  # « Éteindre » était celui par défaut, écrit avec ceux du capot ; un autre choix est conservé.
+  CONF=/etc/systemd/logind.conf.d/50-crazyfox.conf
+  if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.2.25 && [ -f "$CONF" ] \
+    && grep -q '^HandlePowerKey=poweroff$' "$CONF" && ! grep -q 'crazyfox-power-key=ask' "$CONF"; then
+    sed -i -e 's/^HandlePowerKey=poweroff$/HandlePowerKey=ignore/' -e 's/^\[Login\]$/# crazyfox-power-key=ask\n[Login]/' "$CONF"
+  fi
+  if [ -d /run/systemd/system ]; then
+    systemctl reload systemd-logind >/dev/null 2>&1 || true
+  fi
+fi
+#DEBHELPER#

@@ -1,0 +1,5 @@
+# Boutons des fenêtres que les applications dessinent elles-mêmes (Firefox, applications GTK) : réduire,
+# agrandir, fermer, comme sur les barres de titre de labwc. Valeur de GNOME (« appmenu:close ») : fermer seul.
+# Debian recompile les schémas à l'installation (déclencheur de libglib2.0). Chacun peut la changer (gsettings).
+[org.gnome.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'

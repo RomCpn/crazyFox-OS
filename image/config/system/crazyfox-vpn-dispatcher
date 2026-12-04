@@ -1,0 +1,36 @@
+#!/bin/sh
+# Protection contre les fuites des VPN, OpenVPN et WireGuard (script de NetworkManager, lancé en root à chaque connexion ou
+# déconnexion) : tant qu'un VPN dont IPv6 est désactivé est actif (Réglages > VPN, « Empêcher les fuites »,
+# réglé par foxd), IPv6 est bloqué en sortie, sauf le trafic local et le lien local (fe80::/10, multidiffusion).
+# Sans cela, un VPN qui ne gère qu'IPv4 laisse passer en clair, hors du tunnel, tout ce qui part en IPv6
+# (sites, DNS de la box). Le rejet est immédiat : les applications repassent aussitôt en IPv4.
+# Table séparée « inet crazyfox_vpn » : le pare-feu (crazyfox-firewall) ne la touche pas.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+case "$2" in
+  vpn-up|vpn-down|up|down) ;;
+  *) exit 0 ;;
+esac
+
+block=""
+for uuid in $(nmcli -g UUID,TYPE connection show --active | sed -n 's/:\(vpn\|wireguard\)$//p'); do
+  if [ "$(nmcli -g ipv6.method connection show uuid "$uuid" 2>/dev/null)" = disabled ]; then
+    block=1
+  fi
+done
+
+if [ -z "$block" ]; then
+  nft delete table inet crazyfox_vpn 2>/dev/null || true
+  exit 0
+fi
+# « table … ; delete table … » : remplacée d'un bloc, comme le pare-feu.
+nft -f - <<'RULES'
+table inet crazyfox_vpn
+delete table inet crazyfox_vpn
+table inet crazyfox_vpn {
+	chain output {
+		type filter hook output priority filter; policy accept;
+		meta nfproto ipv6 oif != lo ip6 daddr != { fe80::/10, ff00::/8 } reject with icmpv6 admin-prohibited comment "VPN : IPv6 hors du tunnel"
+	}
+}
+RULES

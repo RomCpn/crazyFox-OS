@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.crazyfox.Helper
+Exec=/usr/libexec/crazyfox/foxd-helper
+User=root
+SystemdService=crazyfox-helper.service

@@ -1,0 +1,171 @@
+/* Éléments communs aux outils : grille de cartes (deux colonnes si la place le permet), champs, actions. */
+@layer apps {
+  .tools__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4); align-items: start; }
+  /* Fenêtre étroite et texte à 200 % : un mot trop long se coupe plutôt que de faire défiler la page. */
+  .tools__grid { overflow-wrap: anywhere; }
+  .tools__grid .btn { min-inline-size: 0; }
+  .tools__stack { display: grid; gap: var(--space-3); align-content: start; min-inline-size: 0; }
+  .tools__grid > .card, .tools__stack > .card { margin: 0; min-inline-size: 0; }
+  .tools__h2 { font-size: var(--text-l); margin-block-end: var(--space-2); }
+  /* Choix segmenté : les options passent l'une sous l'autre quand la place manque (texte agrandi). */
+  .tools__stack .segmented { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+  .tools__stack > .tools__h2 { margin: 0; }
+  .tools__label { display: block; font-weight: 600; padding: 0; margin-block-end: var(--space-1); }
+  .tools__field { display: grid; align-content: start; min-inline-size: 0; }
+  .tools__fields { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+  .tools__fields .tools__field { flex: 1 1 8rem; }
+  .tools__fields .tools__field--grow { flex: 2 1 12rem; }
+  .tools__fields .field { max-inline-size: none; }
+  .field.tools__wide { max-inline-size: none; } /* .field (components.css) est plafonné à 18rem */
+  .tools__area { padding-block: var(--space-2); resize: vertical; line-height: 1.4; }
+  .tools__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2); }
+  .tools__actions--center { justify-content: center; }
+  .tools__check { display: flex; align-items: center; gap: var(--space-2); min-block-size: var(--target); cursor: pointer; }
+  .tools__check input { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+  .tools__checks { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); column-gap: var(--space-3); }
+  .tools__checks legend { grid-column: 1 / -1; }
+  .tools__text { margin-block-end: var(--space-3); }
+  .tools__result { font-size: var(--text-l); font-weight: 650; min-block-size: 1.5em; margin-block: var(--space-2); }
+  .tools__eyebrow { font-size: var(--text-s); font-weight: 650; color: var(--text-muted); }
+  .tools__about { margin-block-start: var(--space-4); }
+  .tools__num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tools__big {
+    font-size: clamp(2.25rem, 9vw, var(--text-2xl)); font-weight: 700; line-height: 1.1; text-align: center;
+    font-variant-numeric: tabular-nums; letter-spacing: .02em; overflow-wrap: anywhere; margin-block: var(--space-2);
+  }
+  .tools__table th, .tools__table td { padding: var(--space-1) var(--space-2); }
+  .tools__table .tools__num { text-align: end; }
+  .tools__table tbody th { font-weight: 600; }
+}
+
+/* Calculatrice */
+@layer apps {
+  .calc__input { font-size: var(--text-l); font-variant-numeric: tabular-nums; }
+  .calc__screen {
+    margin-block: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-m);
+    background: var(--surface-2); text-align: end; font-size: var(--text-xl); font-weight: 650;
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-block-size: 1.5em;
+  }
+  .calc__pending { color: var(--text-muted); }
+  .calc__keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+  .calc__key { padding-inline: var(--space-1); border-radius: var(--radius-m); background: var(--surface-2); font-size: var(--text-l); min-inline-size: 0; }
+  .calc__key:hover { background: var(--border); }
+  .calc__key--digit { background: var(--surface); }
+  .calc__key.btn--accent { background: var(--accent); color: var(--on-accent); }
+  .calc__conv { font-size: var(--text-l); font-weight: 650; margin-block-start: var(--space-3); overflow-wrap: anywhere; }
+  .calc__history { display: grid; gap: var(--space-1); }
+  .calc__past { inline-size: 100%; justify-content: space-between; flex-wrap: wrap; text-align: start; border-radius: var(--radius-m); font-variant-numeric: tabular-nums; }
+  .calc__past span { overflow-wrap: anywhere; min-inline-size: 0; }
+}
+
+/* Chronomètre et minuteur */
+@layer apps {
+  .chrono__laps-wrap { max-block-size: 18rem; overflow-y: auto; margin-block-start: var(--space-3); }
+  .timer { text-align: center; }
+  .timer__label { font-weight: 650; color: var(--text-muted); min-block-size: 1.5em; }
+  .timer__bar { block-size: .5rem; border-radius: var(--radius-full); background: var(--surface-2); border: 1px solid var(--border-strong); overflow: hidden; }
+  .timer__bar i { display: block; block-size: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+  [dir="rtl"] .timer__bar i { transform-origin: right center; }
+  .timer__inputs { border: 0; padding: 0; margin-block: var(--space-4) var(--space-2); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  .timer__inputs legend { inline-size: 100%; text-align: center; }
+  .timer__inputs .tools__field { flex: 0 1 6rem; }
+  .timer__num { font-size: var(--text-l); text-align: center; font-variant-numeric: tabular-nums; }
+  .timer__stop { inline-size: 100%; margin-block-start: var(--space-2); font-size: var(--text-l); }
+  .timer__presets { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .timer__preset { inline-size: 100%; justify-content: space-between; flex-wrap: wrap; text-align: start; border-radius: var(--radius-m); }
+}
+
+/* Chiffrement */
+@layer apps {
+  .enc__drop {
+    display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-4);
+    border: 2px dashed var(--border-strong); border-radius: var(--radius-m); text-align: center;
+  }
+  .enc__drop--over { border-color: var(--accent-strong); background: var(--surface-2); }
+  .enc__drop .btn:focus-within { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+  .enc__files { display: grid; gap: var(--space-1); }
+  .enc__files:empty { display: none; }
+  .enc__file { display: flex; justify-content: space-between; gap: var(--space-3); overflow-wrap: anywhere; }
+  .enc__busy { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+}
+
+/* Morse */
+@layer apps {
+  .morse__out {
+    min-block-size: 3rem; padding: var(--space-3); border-radius: var(--radius-m); background: var(--surface-2);
+    font-size: var(--text-l); font-weight: 700; line-height: 1.6; letter-spacing: .12em; overflow-wrap: anywhere;
+  }
+  .morse__table { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.5rem), 1fr)); gap: var(--space-1); margin-block-start: var(--space-3); }
+  .morse__key {
+    display: grid; justify-items: center; align-content: center; min-block-size: var(--target); padding: var(--space-1);
+    border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); line-height: 1.2;
+  }
+  .morse__key:hover { background: var(--surface-2); }
+  .morse__key span { font-weight: 700; color: var(--text-muted); letter-spacing: .04em; overflow-wrap: anywhere; }
+  .morse__key--wide { grid-column: span 2; }
+  /* Signal lumineux : tout l'écran, noir ou blanc (valeurs fixes voulues : c'est la lumière émise). */
+  .morse__flash { inset: 0; inline-size: 100vw; block-size: 100vh; max-inline-size: none; max-block-size: none; margin: 0; padding: var(--space-8); border: 0; background: #000; }
+  .morse__flash[open] { display: grid; place-items: end center; }
+  .morse__flash::backdrop { background: #000; }
+  .morse__flash--lit { background: #fff; }
+}
+
+/* Mots de passe */
+@layer apps {
+  .pw__out {
+    min-block-size: 3.5rem; padding: var(--space-3); border-radius: var(--radius-m); background: var(--surface-2);
+    font-family: ui-monospace, monospace; font-size: var(--text-l); font-weight: 600; overflow-wrap: anywhere; user-select: all;
+  }
+  .pw__meter { block-size: .5rem; border-radius: var(--radius-full); background: var(--surface-2); border: 1px solid var(--border-strong); overflow: hidden; }
+  .pw__meter i { display: block; block-size: 100%; transform-origin: left center; transform: scaleX(0); transition: transform var(--dur) var(--ease); }
+  [dir="rtl"] .pw__meter i { transform-origin: right center; }
+  .pw__level--weak { background: var(--danger); }
+  .pw__level--medium { background: var(--warning); }
+  .pw__level--strong { background: var(--success); }
+  .pw__tips { display: grid; gap: var(--space-2); padding-inline-start: var(--space-5); }
+}
+
+/* QR code */
+@layer apps {
+  .qr__box { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-2); }
+  .qr__canvas { inline-size: min(100%, 17rem); block-size: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: var(--radius-s); }
+  .qr__raw summary { padding-block: .625rem; cursor: pointer; font-weight: 600; }
+  .qr__raw pre, .qr__read-out { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-s); margin: 0; }
+  .qr__read-out:empty { display: none; }
+}
+
+@layer apps {
+  /* Titre de la fenêtre : un nom long se coupe à 320 px avec le texte à 200 %. */
+  .tools .app-page__title { overflow-wrap: anywhere; min-inline-size: 0; }
+}
+
+/* Notes : liste et éditeur côte à côte quand la place le permet, l'un sous l'autre sinon (texte à 200 %). */
+@layer apps {
+  .notes { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: start; overflow-wrap: anywhere; }
+  .notes > .card { margin: 0; min-inline-size: 0; }
+  .notes .btn { min-inline-size: 0; }
+  .notes__side { flex: 1 1 15rem; display: grid; gap: var(--space-3); align-content: start; }
+  .notes__editor { flex: 999 1 22rem; display: grid; gap: var(--space-2); align-content: start; }
+  .notes__side > .tools__h2, .notes__side > .row__hint { margin: 0; }
+  .notes__new { inline-size: 100%; }
+  /* Boutons d'action : toute la largeur quand la place manque (texte agrandi), plutôt qu'un mot par ligne. */
+  .notes__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .notes__list { display: grid; gap: var(--space-1); max-block-size: 28rem; overflow-y: auto; margin: 0; }
+  .notes__item {
+    display: grid; gap: var(--space-1); inline-size: 100%; min-block-size: var(--target); text-align: start;
+    padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-m);
+    background: transparent; color: var(--text); cursor: pointer;
+  }
+  .notes__item:hover { background: var(--surface-2); }
+  /* Note ouverte : fond, bordure et trait de début de ligne (pas seulement la couleur). */
+  .notes__item[aria-current="true"] {
+    background: var(--surface-2); border-color: var(--border-strong);
+    box-shadow: inset 4px 0 0 var(--accent-strong);
+  }
+  [dir="rtl"] .notes__item[aria-current="true"] { box-shadow: inset -4px 0 0 var(--accent-strong); }
+  .notes__item[aria-current="true"] .notes__item-title { font-weight: 700; }
+  .notes__item-title { font-weight: 600; }
+  .notes__item-date { font-size: var(--text-s); color: var(--text-muted); }
+  .notes__area { min-block-size: 16rem; font-size: var(--text-m); }
+  .notes__state { margin: 0; min-block-size: 1.5em; font-size: var(--text-s); font-weight: 600; color: var(--text-muted); }
+}

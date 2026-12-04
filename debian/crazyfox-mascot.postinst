@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+# Écran de démarrage CrazyFox (copié dans l'initramfs par plymouth-set-default-theme -R).
+# Au démarrage, Plymouth lit la copie de l'initramfs, que Debian ne refait pas quand un thème change :
+# si le thème a changé depuis la dernière copie, l'initramfs est refait (déclencheur, une fois par mise à jour).
+# Le module de texte (plymouth-label : messages, vérification du disque) et zstd (compression, gzip sans lui)
+# comptent aussi : leur installation ne refait pas l'initramfs.
+THEME=/usr/share/plymouth/themes/crazyfox
+SUM=/var/lib/crazyfox/plymouth-theme.sum
+if [ "$1" = configure ] && command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  sum=$({ cat "$THEME"/*; ls /usr/lib/*/plymouth/label-*.so 2>/dev/null; command -v zstd; } | md5sum | cut -d' ' -f1)
+  if [ "$(plymouth-set-default-theme 2>/dev/null)" != crazyfox ]; then
+    plymouth-set-default-theme -R crazyfox || true
+  elif [ ! -d /run/live ] && [ "$(cat "$SUM" 2>/dev/null)" != "$sum" ]; then
+    dpkg-trigger update-initramfs 2>/dev/null || update-initramfs -u || true
+  fi
+  mkdir -p "${SUM%/*}" && echo "$sum" > "$SUM"
+fi
+#DEBHELPER#
+exit 0

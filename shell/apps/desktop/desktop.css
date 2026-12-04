@@ -1,0 +1,70 @@
+@layer apps {
+  .desktop {
+    position: fixed; inset: 0; overflow: hidden;
+    background: var(--wallpaper); background-color: var(--bg);
+    display: grid; grid-template-rows: 1fr auto;
+    padding: var(--space-12) var(--space-12) calc(var(--space-12) + 4.5rem);
+  }
+  .desktop__clock { align-self: start; }
+  .desktop__time {
+    font-size: var(--text-3xl); font-weight: 250; letter-spacing: -.03em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .desktop__date { font-size: var(--text-l); font-weight: 500; margin-block-start: var(--space-2); }
+  .desktop__date::first-letter { text-transform: uppercase; }
+  .desktop__greeting { color: var(--text-muted); margin-block-start: var(--space-1); }
+  /* Fond choisi : le texte suit la couleur du fond, pas celle du thème. */
+  [data-wall-tone="dark"] .desktop { color: #f6f1ea; }
+  [data-wall-tone="dark"] .desktop__greeting { color: #d9d0c6; }
+  [data-wall-tone="light"] .desktop { color: #1f1a16; }
+  [data-wall-tone="light"] .desktop__greeting { color: #4f463e; }
+  [data-wall-tone="image"] .desktop__clock { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .7), 0 0 16px rgb(0 0 0 / .45); }
+  [data-wall-tone="image"] .desktop__greeting { color: #fff; }
+}
+
+@layer apps {
+  /* Raccourcis : grille de cases de 7rem depuis le coin haut droit ; chaque raccourci est placé
+     par desktop.js (right/top) et se déplace à la souris. */
+  .desktop__shortcuts {
+    position: absolute; inset: var(--space-8) var(--space-8) 6rem var(--space-8);
+    list-style: none; margin: 0; padding: 0; pointer-events: none;
+  }
+  .desktop__shortcut-slot { position: absolute; inline-size: 7rem; block-size: 7rem; display: grid; place-items: start center; pointer-events: auto; }
+  .desktop__shortcut-slot.is-dragging { z-index: 1; opacity: .85; }
+  .desktop__shortcut-slot.is-dragging .desktop__shortcut { cursor: grabbing; }
+  .desktop__shortcut {
+    display: grid; justify-items: center; align-content: start; gap: var(--space-1);
+    inline-size: 6.5rem; block-size: 6.75rem; padding: var(--space-2) var(--space-1); touch-action: none;
+    border: 0; border-radius: var(--radius-m); background: none; color: inherit; cursor: pointer;
+  }
+  .desktop__shortcut:hover { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+  .desktop__shortcut:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .desktop__shortcut-icon { inline-size: 3rem; block-size: 3rem; -webkit-user-drag: none; user-select: none; }
+  /* Apps CrazyFox : pictogramme seul, sans cadre (comme dans la barre et le menu), un peu plus grand. */
+  .desktop__shortcut-icon.app-icon--virtual { box-shadow: none; }
+  .desktop__shortcut-icon.app-icon--virtual .icon { inline-size: 80%; block-size: 80%; }
+  /* Lancement en cours : rebond court (transform et opacité seulement, rien à redessiner ailleurs), arrêté à
+     l'arrivée de la fenêtre ; « Réduire les animations » : icône simplement atténuée. */
+  .desktop__shortcut.is-launching { cursor: progress; }
+  .desktop__shortcut.is-launching .desktop__shortcut-icon { animation: desktop-launch 900ms var(--ease) infinite; }
+  [data-reduce-motion] .desktop__shortcut.is-launching .desktop__shortcut-icon { opacity: .55; }
+  @keyframes desktop-launch { 50% { transform: translateY(-6px); opacity: .7; } }
+  .desktop__shortcut-name {
+    max-inline-size: 100%; padding: 0 var(--space-1); border-radius: var(--radius-s);
+    font-size: var(--text-s); line-height: 1.25; text-align: center;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+  }
+  .desktop.is-drop { outline: 3px dashed var(--accent); outline-offset: -12px; }
+}
+
+@layer apps {
+  /* Session live : invitation à installer, en bas à droite (au-dessus de la barre). */
+  .desktop__install {
+    position: absolute; right: var(--space-8); bottom: calc(var(--space-8) + 4.5rem);
+    display: grid; justify-items: end; gap: var(--space-2); max-inline-size: 22rem; text-align: end;
+  }
+  .desktop__install p { margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .desktop__install .btn { font-size: var(--text-l); padding: var(--space-3) var(--space-5); }
+}

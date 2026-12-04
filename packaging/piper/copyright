@@ -1,0 +1,36 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: piper
+Source: https://github.com/rhasspy/piper/releases/tag/2023.11.14-2
+
+Files: usr/lib/crazyfox/piper/piper usr/lib/crazyfox/piper/libpiper_phonemize.so*
+Copyright: 2022-2023 Michael Hansen
+License: MIT
+ Sources : https://github.com/rhasspy/piper et https://github.com/rhasspy/piper-phonemize
+
+Files: usr/lib/crazyfox/piper/libonnxruntime.so*
+Copyright: Microsoft Corporation
+License: MIT
+ Sources : https://github.com/microsoft/onnxruntime (version 1.14.1)
+
+Files: usr/lib/crazyfox/piper/libespeak-ng.so* usr/lib/crazyfox/piper/espeak-ng-data/*
+Copyright: 1995-2014 Jonathan Duddington, 2015-2023 Reece H. Dunn et les auteurs d'espeak-ng
+License: GPL-3+
+ Version modifiée pour Piper ; sources : https://github.com/rhasspy/espeak-ng
+ Voir /usr/share/common-licenses/GPL-3.
+
+Files: usr/share/crazyfox/piper/fr_FR-upmc-medium.onnx*
+Copyright: UPMC (corpus « upmc-pierre-data », MaryTTS), modèle Piper : Michael Hansen
+License: CC-BY-SA-4.0
+ https://creativecommons.org/licenses/by-sa/4.0/ ; corpus : https://github.com/marytts/upmc-pierre-data
+ Modèle : https://huggingface.co/rhasspy/piper-voices (fr/fr_FR/upmc/medium)
+
+Files: usr/share/crazyfox/piper/en_GB-cori-medium.onnx*
+Copyright: enregistrements LibriVox (Cori Samuel), modèle Piper : Michael Hansen
+License: public-domain
+ Corpus dans le domaine public (https://librivox.org).
+ Modèle : https://huggingface.co/rhasspy/piper-voices (en/en_GB/cori/medium)
+
+Files: DEBIAN/* usr/share/doc/*
+Copyright: 2026 Équipe CrazyFox
+License: GPL-3+
+ Voir /usr/share/common-licenses/GPL-3.

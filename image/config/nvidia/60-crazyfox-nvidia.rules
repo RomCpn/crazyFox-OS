@@ -1,0 +1,4 @@
+# CrazyFox : carte NVIDIA secondaire (classe PCI 0302, sans sortie d'écran) laissée sans pilote
+# (/usr/lib/modprobe.d/crazyfox-nvidia.conf). La mise en veille automatique la met hors tension
+# (D3cold), comme le faisait « nouveau » : pas de consommation ni de chaleur en plus.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", TEST=="power/control", ATTR{power/control}="auto"

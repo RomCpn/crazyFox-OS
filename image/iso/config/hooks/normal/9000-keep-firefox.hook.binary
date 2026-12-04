@@ -1,0 +1,7 @@
+#!/bin/sh
+# Firefox vient d'un hook (dépôt Mozilla) : live-build le croit propre au live et l'installeur le retirerait.
+set -e
+for f in live/filesystem.packages-remove binary/live/filesystem.packages-remove; do
+  [ -f "$f" ] && sed -i '/^firefox/d' "$f"
+done
+true

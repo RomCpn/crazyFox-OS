@@ -1,0 +1,89 @@
+@layer apps {
+  .dock {
+    display: flex; align-items: center; gap: var(--space-1);
+    inline-size: max-content; max-inline-size: calc(100vw - 1.5rem); margin-inline: auto;
+    padding: var(--space-1); border-radius: var(--radius-full);
+    background: var(--surface-glass); border: 1px solid var(--border);
+    box-shadow: var(--shadow-2);
+  }
+  .dock__btn, .dock__status, .dock__app {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-block-size: 2.75rem; border: 0; border-radius: var(--radius-m);
+    background: transparent; color: var(--text);
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .dock__btn, .dock__app { inline-size: 2.75rem; position: relative; }
+  .dock__btn .icon { inline-size: 1.5rem; block-size: 1.5rem; }
+  /* Applications : côté bord de la barre, l'arrondi de la barre (même centre, padding compris) ; côté
+     séparateur, droit et collé au trait. */
+  .dock__launcher {
+    border-start-start-radius: var(--radius-full); border-end-start-radius: var(--radius-full);
+    border-start-end-radius: 0; border-end-end-radius: 0;
+    margin-inline-end: calc(-1 * var(--space-1));
+  }
+  .dock__launcher + .dock__apps { margin-inline-start: 0; }
+  .dock__status { padding-inline: var(--space-3); border-radius: var(--radius-full); font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* État (icônes) puis heure, deux boutons collés : bords droits entre eux, l'heure garde l'arrondi de la barre au bord. */
+  .dock__status:not(.dock__clock) { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .dock__clock { border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: calc(-1 * var(--space-1)); }
+  /* En miroir, côté droit : le premier bouton visible après le séparateur, droit et collé au trait ; la
+     zone d'état garde l'arrondi de la barre côté bord. Mode léger : pas de trait à droite. */
+  :where(html:not([data-render="soft"])) .dock__apps + .dock__rec:not([hidden]),
+  :where(html:not([data-render="soft"])) .dock__apps + .dock__rec[hidden] + .dock__update:not([hidden]),
+  :where(html:not([data-render="soft"])) .dock__apps + .dock__rec[hidden] + .dock__update[hidden] + .dock__status {
+    border-start-start-radius: 0; border-end-start-radius: 0;
+    margin-inline-start: calc(-2 * var(--space-1));
+  }
+  .dock__btn:hover, .dock__app:hover, .dock__status:hover,
+  .dock__btn[aria-expanded="true"], .dock__status[aria-expanded="true"] { background: var(--surface-2); }
+
+  .dock__apps { display: flex; gap: var(--space-1); padding-inline: var(--space-1); margin-inline: var(--space-1); border-inline: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .dock__apps:empty { display: none; }
+  .dock__app .app-icon { inline-size: 1.875rem; block-size: 1.875rem; }
+  /* Apps CrazyFox (Réglages, Logithèque, Bibliothèque…) : pictogramme seul, sans le cadre gris des autres
+     listes ; un peu plus grand pour garder le poids visuel des icônes voisines. */
+  .dock__app .app-icon--virtual { box-shadow: none; }
+  .dock__app .app-icon--virtual .icon { inline-size: 80%; block-size: 80%; }
+  .dock__app.is-active { background: var(--surface-2); }
+  .dock__app.is-launching .app-icon { animation: dock-launch 900ms var(--ease) infinite; }
+  [data-reduce-motion] .dock__app.is-launching .app-icon { opacity: .55; } /* sans animation : atténuée */
+  @keyframes dock-launch { 50% { transform: translateY(-4px); opacity: .7; } }
+  .dock__dots { position: absolute; inset-block-end: 2px; display: flex; gap: 3px; }
+  .dock__dots i { inline-size: 4px; block-size: 4px; border-radius: 50%; background: var(--text-muted); }
+  .dock__app.is-active .dock__dots i { background: var(--accent-strong); inline-size: 10px; border-radius: 2px; }
+
+  .dock__update { color: var(--accent-strong); }
+  .dock__update[hidden] { display: none; }
+  .dock__indicator { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-s); }
+  .dock__indicator[hidden] { display: none; }
+  .dock__indicator.is-low { color: var(--danger); }
+  .dock__indicator.is-connected { color: var(--accent-strong); }
+  .dock__net-vpn { position: relative; display: flex; }
+  .dock__vpn-lock.icon {
+    position: absolute; inset-block-end: -0.2rem; inset-inline-end: -0.3rem; inline-size: 0.8rem; block-size: 0.8rem;
+    padding: 1px; border-radius: var(--radius-full); background: var(--surface); color: var(--accent-strong);
+  }
+  .dock__rec { inline-size: auto; gap: var(--space-2); padding-inline: var(--space-3); font-size: var(--text-s); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .dock__rec-dot { inline-size: .625rem; block-size: .625rem; border-radius: 50%; background: var(--danger); }
+
+  /* Surface native : le dock occupe toute la hauteur de sa surface. */
+  html[data-surface="dock"] body { display: grid; place-items: center; min-block-size: 100vh; }
+  /* L'ombre doit tenir dans la hauteur de la surface (sinon elle est coupée net). */
+  html[data-surface="dock"] .dock { box-shadow: 0 2px 10px rgb(0 0 0 / .14); }
+
+  /* Mode léger : barre pleine et opaque (pas de transparence sans GPU). */
+  html[data-render="soft"][data-surface="dock"] body { background: var(--surface); place-items: stretch; }
+  html[data-render="soft"][data-surface="dock"] .dock {
+    inline-size: 100%; max-inline-size: none; margin: 0; padding-inline: var(--space-2);
+    border: 0; border-block-start: 1px solid var(--border); border-radius: 0;
+    background: var(--surface); box-shadow: none;
+  }
+  html[data-render="soft"][data-surface="dock"] .dock__apps { border-inline-end: 0; }
+  html[data-render="soft"][data-surface="dock"] .dock__status:not(.dock__clock) { margin-inline-start: auto; }
+  /* Icône des mises à jour : à droite, contre la zone d'état. */
+  html[data-render="soft"][data-surface="dock"] .dock__update:not([hidden]) { margin-inline-start: auto; }
+  html[data-render="soft"][data-surface="dock"] .dock__update:not([hidden]) + .dock__status { margin-inline-start: 0; }
+  html[data-render="soft"][data-surface="dock"] .dock__rec:not([hidden]) { margin-inline-start: auto; }
+  html[data-render="soft"][data-surface="dock"] .dock__rec:not([hidden]) ~ .dock__update,
+  html[data-render="soft"][data-surface="dock"] .dock__rec:not([hidden]) ~ .dock__status:not(.dock__clock) { margin-inline-start: 0; }
+}

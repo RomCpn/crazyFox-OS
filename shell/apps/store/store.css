@@ -1,0 +1,56 @@
+@layer apps {
+  .store { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); block-size: 100vh; background: var(--bg); }
+  .store__nav { overflow-x: hidden; }
+  .store__nav .settings__tab > span:not(.badge) { min-inline-size: 0; overflow-wrap: anywhere; }
+  /* Point en SVG (et non en ::before) : le pseudo-élément faisait planter WebKit quand Orca lisait le bouton. */
+  .store__dot { color: var(--border-strong); }
+  .store__main { overflow-y: auto; padding: var(--space-6) clamp(var(--space-4), 4vw, var(--space-8)); outline: none; }
+  .store__top { display: flex; gap: var(--space-3); margin-block-end: var(--space-4); }
+  .store__search { position: relative; flex: 1; max-inline-size: 32rem; display: flex; align-items: center; }
+  .store__search > .icon { position: absolute; inset-inline-start: var(--space-3); color: var(--text-muted); pointer-events: none; }
+  .store__search .field { max-inline-size: none; padding-inline-start: 2.5rem; border-radius: var(--radius-full); }
+  .store__h { font-size: var(--text-l); margin-block: var(--space-6) var(--space-3); }
+  .store__h:first-child { margin-block-start: 0; }
+  .store__empty { color: var(--text-muted); padding-block: var(--space-6); }
+  .store__foot { margin-block-start: var(--space-6); }
+
+  .store-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-3); }
+  .store-packs .card + .card { margin: 0; }
+  .store-pack { display: grid; gap: var(--space-2); align-content: start; }
+  .store-pack__name { font-size: var(--text-m); }
+  .store-pack__apps { font-size: var(--text-s); font-weight: 550; }
+  .store-pack .btn, .store-pack .badge { justify-self: start; }
+  .store-pack .btn { white-space: normal; text-align: center; max-inline-size: 100%; padding-block: var(--space-2); }
+  .store-pack { min-inline-size: 0; }
+
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: var(--space-2); }
+  .store-app {
+    display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); align-items: start;
+    padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface);
+  }
+  .store-app__icon { inline-size: 3rem; block-size: 3rem; font-size: 1.4rem; }
+  .store-app__text { display: grid; gap: var(--space-1); min-inline-size: 0; }
+  .store-app__name { font-size: var(--text-m); }
+  .store-app__summary { color: var(--text-muted); font-size: var(--text-s); }
+  .store-app__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-muted); }
+  .store-app__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+  .store-app__actions .btn { min-block-size: 2.5rem; }
+  .store__working { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--accent-strong); font-weight: 600; min-block-size: 2.5rem; }
+  .store__working--queued { color: var(--text-muted); }
+
+  .store-job { display: grid; gap: var(--space-2); margin-block-end: var(--space-4); }
+  .store-job__title { font-weight: 650; }
+  .store-job__msg { min-block-size: 1.2em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .store-log summary { cursor: pointer; font-weight: 550; min-block-size: var(--target); display: flex; align-items: center; }
+  .store-log pre {
+    max-block-size: 12rem; overflow: auto; padding: var(--space-3); border-radius: var(--radius-s);
+    background: var(--surface-2); font-size: var(--text-xs); white-space: pre-wrap;
+  }
+  details.card.store-log { margin-block-end: var(--space-4); padding-block: var(--space-2); }
+
+  @media (max-width: 44rem) {
+    .store { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .store__nav { border-inline-end: 0; border-block-end: 1px solid var(--border); padding-block: var(--space-3); }
+    .store__nav ul { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
+  }
+}

@@ -1,0 +1,27 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: CrazyFox
+Source: https://crazyfox.alchimiedupixel.fr/crazyfox-os/
+
+Files: *
+Copyright: Équipe CrazyFox
+License: GPL-3+
+
+Files: shell/assets/fox/*
+Copyright: L'auteur des illustrations
+License: CrazyFox-mascot
+ Tous droits réservés. Redistribution autorisée uniquement au sein du système
+ CrazyFox, sans modification. Voir shell/assets/fox/LICENSE.
+
+Files: foxshell/protocols/wlr-foreign-toplevel-management-unstable-v1.xml
+Copyright: 2018 Ilia Bozhinov
+License: MIT-wlroots
+ Permission to use, copy, modify, distribute, and sell this software and its
+ documentation for any purpose is hereby granted without fee, provided that the
+ above copyright notice appear in all copies.
+
+Files: foxd/vendor/github.com/godbus/*
+Copyright: 2013 Georg Reinke, 2016 Red Hat
+License: BSD-2-clause
+
+License: GPL-3+
+ On Debian systems, the full text is in /usr/share/common-licenses/GPL-3.

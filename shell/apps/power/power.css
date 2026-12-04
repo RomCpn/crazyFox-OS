@@ -1,0 +1,20 @@
+@layer apps {
+  html[data-surface="power"] body { background: rgb(0 0 0 / .55); }
+  html[data-render="soft"][data-surface="power"] body { background: var(--bg); }
+  .power { display: grid; place-items: center; min-block-size: 100vh; padding: var(--space-6); }
+  .power__card {
+    display: grid; justify-items: center; gap: var(--space-4); text-align: center;
+    inline-size: min(30rem, 100%); padding: var(--space-8) var(--space-6);
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: var(--radius-l); box-shadow: var(--shadow-2);
+  }
+  .power__icon { display: grid; place-items: center; inline-size: 4rem; block-size: 4rem; border-radius: 50%; background: var(--surface-2); color: var(--accent-strong); }
+  .power__icon .icon { inline-size: 2rem; block-size: 2rem; }
+  .power__card h1 { font-size: var(--text-xl); }
+  .power__card p { color: var(--text-muted); }
+  .power__main { display: flex; gap: var(--space-3); margin-block-start: var(--space-2); }
+  .power__main .btn { min-inline-size: 9rem; }
+  .power__others { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); border-block-start: 1px solid var(--border); padding-block-start: var(--space-4); inline-size: 100%; }
+  .power__pending { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3);
+    margin-block-end: var(--space-4); padding: var(--space-3); border: 1px solid var(--warning); border-radius: var(--radius-m); font-weight: 600; }
+}

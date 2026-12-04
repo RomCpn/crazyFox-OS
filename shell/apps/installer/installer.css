@@ -1,0 +1,27 @@
+@layer apps {
+  .installer__disks { gap: var(--space-2); }
+  .installer__disk { align-items: flex-start; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-m); }
+  .installer__disk input { margin-block-start: .25rem; flex: none; }
+  .installer__disk.is-off { opacity: .6; }
+  .installer__disk-text { display: grid; gap: var(--space-1); }
+  .installer__recap { display: grid; gap: var(--space-2); }
+  .installer__warn { color: var(--danger); font-weight: 650; }
+  .installer__agree { align-items: flex-start; }
+  .installer__bar { inline-size: 100%; block-size: 1rem; accent-color: var(--accent); }
+  .installer__step { font-weight: 600; }
+  .installer__log { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-s); max-block-size: 12rem; overflow: auto; }
+  .installer__classic { margin-block-start: var(--space-4); color: var(--text-muted); }
+  .installer__classic summary { cursor: pointer; }
+  .installer__classic .btn { margin-block-start: var(--space-2); }
+
+  /* Renard animé (installeur seulement) */
+  fx-fox {
+    display: inline-block; inline-size: var(--fox-size, 10rem); flex: none;
+    background-repeat: no-repeat; background-position: 0 0;
+    background-size: calc(var(--fox-frames, 1) * 100%) 100%;
+  }
+  fx-fox.is-playing {
+    animation: fox-play var(--fox-duration) steps(var(--fox-frames), jump-none) var(--fox-iterations) both;
+  }
+  @keyframes fox-play { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+}

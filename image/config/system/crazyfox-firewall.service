@@ -1,0 +1,19 @@
+[Unit]
+Description=CrazyFox - pare-feu (connexions entrantes bloquées)
+# Avant le réseau : aucune connexion entrante possible pendant le démarrage. Après nftables.service, dont la
+# configuration de Debian (/etc/nftables.conf) commence par vider toutes les règles.
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+After=local-fs.target nftables.service
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/crazyfox/crazyfox-firewall start
+ExecReload=/usr/libexec/crazyfox/crazyfox-firewall start
+ExecStop=/usr/libexec/crazyfox/crazyfox-firewall stop
+
+[Install]
+WantedBy=sysinit.target

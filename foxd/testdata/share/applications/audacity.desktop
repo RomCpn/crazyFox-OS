@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Audacity
+GenericName=Éditeur audio
+Exec=audacity
+Icon=audacity
+Categories=AudioVideo;Audio;
+MimeType=audio/mpeg;audio/flac;audio/x-wav;

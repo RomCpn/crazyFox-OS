@@ -1,0 +1,15 @@
+[Unit]
+Description=CrazyFox - actions système (activé à la demande)
+
+[Service]
+Type=dbus
+BusName=org.crazyfox.Helper
+ExecStart=/usr/libexec/crazyfox/foxd-helper
+PrivateTmp=true
+# Durcissement sans gêner apt, dpkg ni l'installeur (montages, chroot, grub) : pas de ProtectSystem ni de
+# RestrictNamespaces (Flatpak, bubblewrap), ni ProtectClock (horloge réglée par l'installation).
+ProtectKernelLogs=yes
+LockPersonality=yes
+RestrictRealtime=yes
+# Un arrêt du service ne doit jamais interrompre une mise à jour en cours (apt, dpkg).
+KillMode=process

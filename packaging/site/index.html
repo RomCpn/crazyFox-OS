@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrazyFox OS</title>
+<meta name="description" content="CrazyFox OS : un système léger et simple pour redonner vie aux vieux ordinateurs.">
+<style>
+  :root { color-scheme: light dark; --bg: #f6f3ee; --surface: #ffffff; --text: #1f1a16; --muted: #5f564e;
+    --border: #ddd4c8; --accent: #a34d00; --accent-bg: #db6f00; --on-accent: #1f1a16; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16130f; --surface: #221e19; --text: #f3eee8; --muted: #b8aea3; --border: #3d352d;
+      --accent: #ffa654; --accent-bg: #f28a1e; --on-accent: #1a1009; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+    font: 1.0625rem/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  header { text-align: center; padding-bottom: 1rem; }
+  .logo { display: block; margin: 0 auto 1rem; max-width: 45vw; height: auto; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 0 0 .25rem; line-height: 1.2; }
+  .lead { font-size: 1.2rem; color: var(--muted); margin: 0 auto 1.5rem; max-width: 36rem; }
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+  h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  a { color: var(--accent); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem 1.5rem; }
+  .btn { display: inline-block; background: var(--accent-bg); color: var(--on-accent); font-weight: 650;
+    padding: .8rem 1.4rem; border-radius: 999px; text-decoration: none; }
+  .meta { color: var(--muted); font-size: .95rem; margin: .5rem 0 0; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: .85rem; word-break: break-all; }
+  .features { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); padding: 0; list-style: none; }
+  .features li { background: var(--surface); border: 1px solid var(--border); border-radius: .875rem; padding: 1rem 1.1rem; }
+  .features strong { display: block; }
+  .release { border-left: 3px solid var(--border); padding: .25rem 0 .25rem 1rem; margin-bottom: 1.25rem; }
+  .release--latest { border-left-color: var(--accent-bg); }
+  .release ul { margin: 0; padding-left: 1.2rem; }
+  .date { color: var(--muted); font-weight: 400; font-size: .95rem; }
+  ol li, ul li { margin-bottom: .35rem; }
+  .release ul ul { margin-top: .35rem; }
+  section > p + h3 { margin-top: 1.25rem; }
+  .features p { margin: 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" src="logo.png" srcset="logo.png 1x, logo@2x.png 2x" width="164" height="120" alt="CrazyFox">
+    <h1>CrazyFox OS</h1>
+    <p class="lead">Un système léger, simple, multilingue et accessible pour redonner vie aux vieux ordinateurs.</p>
+  </header>
+
+  <section aria-labelledby="dl">
+    <h2 id="dl">Télécharger</h2>
+    <div class="card">
+      <div id="iso">
+        <p><a class="btn" href="iso/">Télécharger CrazyFox</a></p>
+      </div>
+      <ol>
+        <li>Copiez l'image sur une clé USB de 4 Go ou plus avec <a href="https://etcher.balena.io/">balenaEtcher</a>, ou Rufus en mode <strong>DD</strong>.</li>
+        <li>Démarrez l'ordinateur sur la clé : CrazyFox s'essaie sans rien installer.</li>
+        <li>Pour l'installer, cliquez sur « Installer CrazyFox » sur le bureau de l'essai, ou choisissez « Start installer » au démarrage : seul le choix du disque est demandé. Votre nom et votre mot de passe se choisissent ensuite, au premier démarrage.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="what">
+    <h2 id="what">CrazyFox en bref</h2>
+    <ul class="features">
+      <li><strong>Pour les vieux PC</strong>Fonctionne avec 2 Go de mémoire, sur des ordinateurs d'une quinzaine d'années.</li>
+      <li><strong>Simple</strong>Un bureau clair, multilingue, pensé pour ceux qui n'aiment pas l'informatique.</li>
+      <li><strong>Accessible</strong>Lecteur d'écran, grands textes, contraste élevé, tout au clavier.</li>
+      <li><strong>Sans Internet aussi</strong>Wikipédia, dictionnaire et guides consultables hors ligne.</li>
+      <li><strong>Un assistant local</strong>Une IA qui tourne sur l'ordinateur, sans envoyer vos questions ailleurs.</li>
+      <li><strong>À jour</strong>Basé sur Debian 13 ; mises à jour de Debian et de CrazyFox en un clic.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="store">
+    <h2 id="store">Dans la logithèque</h2>
+    <p id="store-intro">Des applications vérifiées, installables en un clic.</p>
+    <ul id="store-apps"></ul>
+    <h3>Bibliothèque hors ligne</h3>
+    <ul id="library"></ul>
+    <h3>Modèles de l'assistant</h3>
+    <ul id="models"></ul>
+  </section>
+
+  <section aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibilité</h2>
+    <h3 id="a11y-status">RGAA</h3>
+    <p id="a11y-audit"></p>
+    <ul class="features" id="a11y-highlights"></ul>
+    <p id="a11y-remaining" class="meta"></p>
+    <h3>Multilingue</h3>
+    <ul id="languages"></ul>
+  </section>
+
+  <section aria-labelledby="news">
+    <h2 id="news">Nouveautés</h2>
+    <div id="releases"></div>
+  </section>
+
+  <footer>
+    <p><span id="footer-version">CrazyFox OS</span> - code sous licence GPL-3.0 ; illustrations du renard : tous droits réservés.
+    Les ordinateurs installés se mettent à jour depuis ce site (<code>apt/</code>, signé). Catalogues signés : <code>catalog/</code>.</p>
+  </footer>
+</main>
+<script type="module">
+// Page fixe : version, ISO, logithèque, accessibilité et nouveautés viennent de site.json (tools/site-index.mjs),
+// seul fichier régénéré à chaque publication. Textes insérés en texte, jamais en HTML.
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids.flat().filter((k) => k != null && k !== ''));
+  return e;
+};
+const fill = (id, ...kids) => document.getElementById(id).replaceChildren(...kids.flat());
+const titled = (title, text) => el('li', {}, el('strong', { textContent: title }), text ? ` - ${text}` : '');
+const day = (d) => (d ? new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+const size = (b) => `${(b / 1e9).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Go`;
+
+try {
+  const res = await fetch('site.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(res.status);
+  const s = await res.json();
+
+  fill('iso', s.iso ? [
+    el('p', {}, el('a', { className: 'btn', href: s.iso.url, download: '', textContent: `Télécharger CrazyFox ${s.iso.version} (${size(s.iso.size)})` })),
+    el('p', { className: 'meta' }, 'Fichier ', el('code', { textContent: s.iso.file }), ' - empreinte SHA-256 : ',
+      el('code', { textContent: s.iso.sha256 }), ' (', el('a', { href: s.iso.sums, textContent: 'SHA256SUMS' }), ')'),
+  ] : el('p', { textContent: `Version ${s.version} : l'image d'installation n'est pas encore publiée.` }));
+
+  fill('store-intro', `${s.store.count} applications vérifiées, installables en un clic (catalogue version ${s.store.catalog_version}) :`);
+  fill('store-apps', s.store.categories.map((c) => el('li', {}, el('strong', { textContent: c.name }), ` : ${c.apps.join(', ')}`)));
+  fill('library', s.library.map((l) => titled(l.name, l.summary)));
+  fill('models', s.models.map((m) => titled(m.name, m.summary)));
+
+  const a = s.accessibility;
+  fill('a11y-status', `${a.standard} : ${a.status.toLowerCase()}`);
+  fill('a11y-audit', `Audit du ${day(a.audit.date)} (versions ${a.audit.versions}).`);
+  fill('a11y-highlights', a.highlights.map((h) => el('li', {}, el('strong', { textContent: h.title }), h.text)));
+  fill('a11y-remaining', a.remaining ?? '');
+  fill('languages', s.languages.map((l) => el('li', {}, el('strong', { textContent: l.name }),
+    l.native !== l.name ? el('span', { lang: l.code, textContent: ` (${l.native})` }) : '')));
+
+  fill('releases', s.news.map((r, i) => el('article', { className: `release${i === 0 ? ' release--latest' : ''}` },
+    el('h3', {}, `Version ${r.version}`, r.date ? [' ', el('span', { className: 'date', textContent: day(r.date) })] : []),
+    el('ul', {}, r.items.map((it) => el('li', {}, it.text, it.list ? el('ul', {}, it.list.map((t) => el('li', { textContent: t }))) : ''))))));
+
+  fill('footer-version', `CrazyFox OS ${s.version}`);
+} catch {
+  // Sans site.json : le lien de téléchargement mène au dossier des images.
+  fill('releases', el('p', { textContent: 'Les nouveautés n\'ont pas pu être chargées.' }));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gestionnaire de fichiers Thunar
+GenericName=Gestionnaire de fichiers
+Exec=thunar
+Icon=thunar
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;

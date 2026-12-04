@@ -1,0 +1,20 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: piper-voices (es_ES-davefx-medium)
+Source: https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium
+
+Files: usr/share/crazyfox/piper/es_ES-davefx-medium.onnx*
+Copyright: corpus davefx (OHF-Voice voice-datasets), modèle Piper : Michael Hansen
+License: CC0-1.0
+ https://creativecommons.org/publicdomain/zero/1.0/ ; corpus : https://github.com/OHF-Voice/voice-datasets
+ Modèle affiné à partir de la voix anglaise lessac (piper-voices), comme la voix française upmc.
+
+Files: usr/lib/crazyfox/piper/espeak-ng-data/es_dict
+Copyright: 1995-2014 Jonathan Duddington, 2015-2023 Reece H. Dunn et les auteurs d'espeak-ng
+License: GPL-3+
+ Version modifiée pour Piper ; sources : https://github.com/rhasspy/espeak-ng
+ Voir /usr/share/common-licenses/GPL-3.
+
+Files: DEBIAN/* usr/share/doc/*
+Copyright: 2026 Équipe CrazyFox
+License: GPL-3+
+ Voir /usr/share/common-licenses/GPL-3.

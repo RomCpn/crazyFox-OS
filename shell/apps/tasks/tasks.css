@@ -1,0 +1,42 @@
+@layer apps {
+  .tm__gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-4); }
+  .tm__gauge { display: grid; gap: var(--space-1); align-content: start; }
+  .tm__gauge-label { font-weight: 650; }
+  .tm__gauge-value { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tm__meter { inline-size: 100%; block-size: .75rem; margin-block-start: var(--space-1); }
+  .tm__alert {
+    display: flex; gap: var(--space-2); align-items: flex-start; margin-block-start: var(--space-4);
+    padding: var(--space-3) var(--space-4); border: 1px solid var(--warning); border-radius: var(--radius-m); font-weight: 550;
+  }
+  .tm__alert[hidden] { display: none; }
+  .tm__alert .icon { flex: none; color: var(--warning); }
+
+  .tm__list { display: grid; gap: var(--space-2); }
+  .tm__list h2 { font-size: var(--text-l); outline: none; }
+  .tm__list h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .tm__table-wrap { overflow-x: auto; }
+  .tm__table thead th { padding-block: 0; }
+  .tm__table .tm__num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tm__table tbody tr:last-child > * { border-block-end: 0; }
+  .tm__sort {
+    min-block-size: var(--target); padding-inline: var(--space-2); margin-inline: calc(-1 * var(--space-2));
+    border: 0; border-radius: var(--radius-s); background: none; color: inherit; font: inherit; font-weight: 600;
+  }
+  .tm__sort:hover { background: var(--surface-2); }
+  th[aria-sort] .tm__sort { color: var(--text); text-decoration: underline; text-underline-offset: .25em; }
+  .tm__name { font-weight: 400; min-inline-size: 12rem; }
+  .tm__app { display: flex; align-items: center; gap: var(--space-3); }
+  .tm__app .app-icon { inline-size: 2rem; block-size: 2rem; flex: none; }
+  .tm__label { display: grid; min-inline-size: 0; }
+  .tm__app-name { font-weight: 600; overflow-wrap: anywhere; }
+  .tm__hint { overflow-wrap: anywhere; }
+  .tm__hint:empty { display: none; }
+  .tm__action { text-align: end; white-space: nowrap; }
+
+  /* Fenêtre étroite ou texte agrandi : colonnes resserrées, la liste défile sur le côté s'il le faut. */
+  @media (max-width: 34rem) {
+    .tm__name { min-inline-size: 9rem; }
+    .tm__table th, .tm__table td { padding-inline: var(--space-1); }
+    .tm__app .app-icon { display: none; }
+  }
+}

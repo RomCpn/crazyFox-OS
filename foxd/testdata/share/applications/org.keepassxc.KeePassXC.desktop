@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=KeePassXC
+GenericName=Gestionnaire de mots de passe
+Exec=org.keepassxc.KeePassXC
+Icon=org.keepassxc.KeePassXC
+Categories=Utility;Security;

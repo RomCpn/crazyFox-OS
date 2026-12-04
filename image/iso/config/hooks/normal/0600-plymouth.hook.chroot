@@ -1,0 +1,4 @@
+#!/bin/sh
+# Écran de démarrage CrazyFox dans l'initramfs du live (et donc du système installé).
+set -e
+plymouth-set-default-theme crazyfox

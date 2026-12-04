@@ -1,0 +1,23 @@
+@layer apps {
+  .osd {
+    display: flex; align-items: center; gap: var(--space-3);
+    inline-size: min(20rem, 100vw); padding: var(--space-3) var(--space-4);
+    background: var(--surface-glass); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-full); box-shadow: var(--shadow-2);
+  }
+  .osd__icon { display: grid; place-items: center; }
+  .osd--text { justify-content: center; font-weight: 650; }
+  .osd__icon .icon { inline-size: 1.5rem; block-size: 1.5rem; }
+  .osd__bar { flex: 1; block-size: .5rem; border-radius: var(--radius-full); background: var(--surface-2); overflow: hidden; }
+  /* Niveau par transform (scaleX), pas par la largeur : l'animation ne recalcule pas la mise en page. */
+  .osd__fill { display: block; inline-size: 100%; block-size: 100%; background: var(--accent); border-radius: inherit;
+    transform-origin: left; transition: transform var(--dur-fast) var(--ease); }
+  [dir="rtl"] .osd__fill { transform-origin: right; }
+  .osd__value { min-inline-size: 3ch; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Surface native : l'indicateur remplit toute sa surface (bloc, pas de grille qui le rétrécirait). */
+  html[data-surface="osd"] body { display: block; min-block-size: 100vh; }
+  html[data-surface="osd"] .osd { box-shadow: none; inline-size: 100%; min-block-size: 100vh; }
+  html[data-render="soft"][data-surface="osd"] body { background: var(--surface); }
+  html[data-render="soft"][data-surface="osd"] .osd { border-radius: 0; background: var(--surface); border-color: var(--border-strong); }
+}

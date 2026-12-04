@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Actions privilégiées de CrazyFox (exécutées par foxd-helper).
+     Comptes : mot de passe à chaque fois. Applications : mot de passe gardé 5 minutes (file d'attente de la
+     Logithèque). Réglages et mises à jour : sans mot de passe pour un administrateur (50-crazyfox.rules).
+     Administrateur sans mot de passe : rien n'est demandé (foxd-helper et agent de foxd).
+     Accessibilité, journal du diagnostic et recherche des mises à jour : sans mot de passe, depuis une
+     session locale et active. -->
+<policyconfig>
+  <vendor>CrazyFox</vendor>
+  <action id="org.crazyfox.helper.system">
+    <description>Modifier les réglages du système et installer les mises à jour</description>
+    <description xml:lang="en">Change system settings and install updates</description>
+    <message>Un mot de passe administrateur est nécessaire pour modifier les réglages du système.</message>
+    <message xml:lang="en">Administrator authentication is required to change system settings.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="org.crazyfox.helper.users">
+    <description>Gérer les comptes</description>
+    <description xml:lang="en">Manage user accounts</description>
+    <message>Un mot de passe administrateur est nécessaire pour gérer les comptes.</message>
+    <message xml:lang="en">Administrator authentication is required to manage user accounts.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.crazyfox.helper.packages">
+    <description>Installer ou désinstaller des applications</description>
+    <description xml:lang="en">Install or remove applications</description>
+    <message>Un mot de passe administrateur est nécessaire pour installer ou désinstaller des applications.</message>
+    <message xml:lang="en">Administrator authentication is required to install or remove applications.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="org.crazyfox.helper.session">
+    <description>Accessibilité, diagnostic et recherche des mises à jour</description>
+    <description xml:lang="en">Accessibility, diagnostics and update checks</description>
+    <message>Seule une session ouverte sur cet ordinateur peut modifier l'accessibilité ou lire le journal du système.</message>
+    <message xml:lang="en">Only a session open on this computer can change accessibility or read the system log.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+</policyconfig>

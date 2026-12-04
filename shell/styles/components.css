@@ -1,0 +1,298 @@
+@layer components {
+  /* Boutons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-block-size: var(--target); padding: 0 var(--space-4);
+    border: 1px solid var(--border); border-radius: var(--radius-full);
+    background: var(--surface); color: var(--text);
+    font-weight: 550; text-align: center; max-inline-size: 100%;
+    /* Passe à la ligne s'il manque de place (texte agrandi à 200 %, RGAA 10.4) plutôt que de déborder. */
+    transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { transform: scale(.97); }
+  .btn--accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn--accent:hover { background: var(--accent); filter: brightness(1.08); }
+  .btn--ghost { background: transparent; border-color: transparent; }
+  .btn--ghost:hover { background: var(--surface-2); }
+  .btn--icon { inline-size: var(--target); padding: 0; }
+  .btn--danger { color: var(--danger); }
+  .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  /* Cartes */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-l); padding: var(--space-5);
+  }
+  .card + .card { margin-block-start: var(--space-4); }
+
+  /* Lignes de réglage : libellé à gauche, contrôle à droite */
+  .row {
+    display: flex; align-items: center; gap: var(--space-4);
+    min-block-size: 3.5rem; padding-block: var(--space-2);
+  }
+  .row + .row { border-block-start: 1px solid var(--border); }
+  .row__label { flex: 1; display: grid; }
+  .row__hint { color: var(--text-muted); font-size: var(--text-s); }
+
+  /* Interrupteur : <input type="checkbox" role="switch" class="switch"> */
+  /* Indicateur de chargement (opération en cours) ; figé avec « Réduire les animations », le texte voisin
+     suffit alors. */
+  .spinner {
+    display: inline-block; flex: none; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%;
+    border: 2px solid var(--border-strong); border-block-start-color: var(--accent-strong);
+    animation: spinner 800ms linear infinite;
+  }
+  @keyframes spinner { to { transform: rotate(1turn); } }
+
+  .switch {
+    appearance: none; flex: none; position: relative; cursor: pointer;
+    inline-size: 3.25rem; block-size: 2rem; border-radius: var(--radius-full);
+    background: var(--surface-2); border: 2px solid var(--border-strong);
+    transition: background var(--dur) var(--ease);
+  }
+  .switch::after {
+    content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px;
+    inline-size: 1.375rem; block-size: 1.375rem; border-radius: 50%;
+    background: var(--border-strong);
+    transition: transform var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .switch:checked { background: var(--accent); border-color: var(--accent); }
+  .switch:checked::after { background: var(--on-accent); transform: translateX(1.25rem); }
+  [dir="rtl"] .switch:checked::after { transform: translateX(-1.25rem); }
+
+  /* Curseur natif stylé */
+  .range {
+    appearance: none; flex: 1; min-inline-size: 6rem; block-size: var(--target);
+    background: transparent; cursor: pointer; --fill: 50%;
+  }
+  .range::-webkit-slider-runnable-track {
+    block-size: .5rem; border-radius: var(--radius-full);
+    background: linear-gradient(to right, var(--accent) var(--fill), var(--surface-2) var(--fill));
+    border: 1px solid var(--border-strong);
+  }
+  .range::-moz-range-track {
+    block-size: .5rem; border-radius: var(--radius-full);
+    background: linear-gradient(to right, var(--accent) var(--fill), var(--surface-2) var(--fill));
+    border: 1px solid var(--border-strong);
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none; margin-block-start: -.6rem; inline-size: 1.5rem; block-size: 1.5rem;
+    border-radius: 50%; background: var(--surface); border: 3px solid var(--accent);
+    box-shadow: var(--shadow-1);
+  }
+  .range::-moz-range-thumb {
+    inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%;
+    background: var(--surface); border: 3px solid var(--accent); box-shadow: var(--shadow-1);
+  }
+
+  /* Choix segmenté : <fieldset class="segmented"> avec des radios */
+  .segmented {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-1);
+    padding: var(--space-1); border: 1px solid var(--border); border-radius: var(--radius-m);
+    background: var(--surface-2);
+  }
+  .segmented legend { padding: 0; }
+  .segmented label {
+    position: relative; display: grid; justify-items: center; gap: var(--space-1);
+    padding: var(--space-2); border-radius: var(--radius-s); cursor: pointer;
+    font-size: var(--text-s); font-weight: 550; text-align: center;
+  }
+  .segmented input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .segmented label:has(input:checked) { background: var(--surface); box-shadow: var(--shadow-1); color: var(--accent-strong); }
+  .segmented label:has(input:focus-visible) { outline: 3px solid var(--accent-strong); outline-offset: 1px; }
+
+  /* Pastilles de couleur d'accent */
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--space-3); border: 0; padding: 0; }
+  .swatch { position: relative; display: grid; place-items: center; inline-size: var(--target); block-size: var(--target); }
+  .swatch input {
+    appearance: none; margin: 0; inline-size: 100%; block-size: 100%; border-radius: 50%; cursor: pointer;
+    background: var(--swatch); border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--border);
+  }
+  .swatch input:checked { box-shadow: 0 0 0 3px var(--text); }
+  .swatch .icon { position: absolute; color: #fff; pointer-events: none; opacity: 0; }
+  .swatch input:checked + .icon { opacity: 1; }
+
+  /* Mascotte : image fixe, décorative (le texte autour porte le message) */
+  .fox { display: block; inline-size: var(--fox-size, 10rem); block-size: auto; flex: none; }
+
+  /* Page d'une application plein écran (Gestionnaire des tâches, Outils, Utilitaire torrent) : contenu
+     centré, défilant ; --page-max : largeur du contenu. */
+  .app-page { block-size: 100vh; background: var(--bg); }
+  .app-page__main {
+    block-size: 100%; overflow-y: auto; outline: none;
+    padding: var(--space-6) clamp(var(--space-4), 4vw, var(--space-8)) var(--space-8);
+  }
+  .app-page__main > * { max-inline-size: var(--page-max, 52rem); margin-inline: auto; }
+  .app-page__title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xl); margin-block-end: var(--space-4); }
+  .app-page__title .icon { inline-size: 1.75rem; block-size: 1.75rem; color: var(--accent-strong); }
+
+  /* Tableau de données : lignes séparées, en-têtes discrets. */
+  .data-table { inline-size: 100%; border-collapse: collapse; }
+  .data-table th, .data-table td { padding: var(--space-2) var(--space-3); text-align: start; border-block-end: 1px solid var(--border); }
+  .data-table thead th { font-size: var(--text-s); color: var(--text-muted); font-weight: 600; }
+
+  /* Message d'une rubrique ou d'une application (core/status.js), en mots et en couleur. */
+  .section-status { margin-block-end: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); font-weight: 550; }
+  .section-status:empty { display: none; }
+  .section-status--error { background: color-mix(in srgb, var(--danger) 12%, var(--surface)); color: var(--danger); border: 1px solid var(--danger); }
+  .section-status--ok { background: color-mix(in srgb, var(--success) 12%, var(--surface)); color: var(--success); border: 1px solid var(--success); }
+  /* Cartes, listes de choix (boutons radio), libellés de groupe, chargement, erreur d'une boîte de dialogue. */
+  .card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .card__head .btn { min-block-size: 2.25rem; }
+  .card[hidden] { display: none; }
+  .choice-list { border: 0; padding: 0; display: grid; gap: var(--space-1); margin-block-end: var(--space-2); }
+  .choice { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--target); padding-inline: var(--space-2); border-radius: var(--radius-m); cursor: pointer; }
+  .choice:hover { background: var(--surface-2); }
+  .choice input { inline-size: 1.25rem; block-size: 1.25rem; }
+  .settings__label { display: block; font-size: var(--text-m); font-weight: 650; margin-block-end: var(--space-3); padding: 0; }
+  .settings__loading { color: var(--text-muted); }
+  .dialog-error { color: var(--danger); font-weight: 550; }
+  .dialog-error:empty { display: none; }
+  kbd { font-family: inherit; font-size: var(--text-s); font-weight: 600; padding: .1em .45em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-s); background: var(--surface-2); }
+
+  /* Boîte de confirmation */
+  .confirm {
+    border: 1px solid var(--border); border-radius: var(--radius-l);
+    background: var(--surface); color: var(--text); padding: var(--space-6);
+    inline-size: min(26rem, calc(100vw - 2rem)); box-shadow: var(--shadow-2);
+    /* Centrée (la remise à zéro des marges de base.css retirait le centrage du navigateur). */
+    margin: auto; max-block-size: calc(100vh - 2rem); overflow-y: auto;
+  }
+  .confirm::backdrop { background: rgb(0 0 0 / .4); }
+  .confirm p { margin-block: var(--space-2) var(--space-6); color: var(--text-muted); }
+  .confirm__actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+  /* Champ de mot de passe et son bouton « Afficher » (core/reveal.js) : le bouton est dans le champ, à droite. */
+  .reveal { position: relative; display: flex; inline-size: 100%; min-inline-size: 0; }
+  .reveal > input { flex: 1; min-inline-size: 0; padding-inline-end: calc(var(--target) + var(--space-1)); }
+  .reveal__btn {
+    position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: var(--target); min-block-size: var(--target);
+    display: grid; place-items: center; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--text-muted);
+  }
+  .reveal__btn:hover { color: var(--text); background: var(--surface-2); }
+  .reveal__btn[aria-pressed="true"] { color: var(--accent-strong); }
+}
+
+@layer components {
+  /* Icône d'application (image, icône CrazyFox ou initiale) */
+  .app-icon {
+    display: grid; place-items: center; flex: none;
+    inline-size: 2rem; block-size: 2rem; object-fit: contain;
+  }
+  .app-icon--letter { border-radius: 28%; background-color: hsl(var(--hue) 45% 42%); background-size: 100% 100%; }
+  /* Apps CrazyFox : pictogramme couleur du texte, cerné d’une bordure légère (pas de fond d’accent). */
+  .app-icon--virtual {
+    border-radius: 28%; background: transparent; color: var(--text);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 28%, transparent);
+  }
+  .app-icon--virtual .icon { inline-size: 62%; block-size: 62%; }
+}
+
+@layer components {
+  /* Notification (bulle et historique) */
+  .notif {
+    display: grid; gap: var(--space-1); padding: var(--space-3);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m);
+  }
+  .notif--critical { border-color: var(--danger); border-inline-start-width: 4px; }
+  .notif__head { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-muted); }
+  .notif__app { display: flex; align-items: center; gap: var(--space-1); flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .notif__app .icon { inline-size: .875rem; block-size: .875rem; }
+  .notif__close { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; margin: -.375rem -.375rem -.375rem 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-muted); }
+  .notif__close:hover { background: var(--surface-2); color: var(--text); }
+  .notif__close .icon { inline-size: 1rem; block-size: 1rem; }
+  .notif__title { font-weight: 650; }
+  .notif__body { color: var(--text-muted); font-size: var(--text-s); overflow-wrap: anywhere; }
+  .notif__body--clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .notif__actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-block-start: var(--space-1); }
+  .notif__action { min-block-size: 2.25rem; font-size: var(--text-s); }
+}
+
+@layer components {
+  /* Initiale d'un compte (réglages, écran de connexion) */
+  .user__avatar { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--text-l); flex: none; }
+  .user__avatar--photo { object-fit: cover; background: var(--surface-2); }
+  .user__photo { position: relative; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; flex: none; }
+  /* Crayon sur la photo : montre qu'elle se change d'un clic. */
+  .user__photo-edit { position: absolute; inset-block-end: -2px; inset-inline-end: -2px; display: grid; place-items: center; inline-size: 1.375rem; block-size: 1.375rem; border-radius: 50%; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); }
+  .user__photo-edit .icon { inline-size: 0.875rem; block-size: 0.875rem; }
+  .users-form__photo { display: flex; align-items: center; gap: var(--space-3); }
+  .avatar-form { justify-items: center; }
+  .avatar-form__canvas { inline-size: min(16rem, 70vw); aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--border-strong); touch-action: none; cursor: grab; }
+  .avatar-form__canvas:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+}
+
+@layer components {
+  /* Pastilles d'état (mise à jour, installé, avertissement) */
+  .badge {
+    display: inline-flex; align-items: center; gap: var(--space-1); max-inline-size: 100%;
+    font-size: var(--text-xs); font-weight: 650; padding: 0 var(--space-2); border-radius: var(--radius-full);
+    background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text);
+  }
+  .badge .icon { inline-size: .875rem; block-size: .875rem; }
+  .badge--security { color: var(--danger); border-color: var(--danger); }
+  .badge--ok { color: var(--success); border-color: var(--success); }
+  .badge--warn { color: var(--warning); border-color: var(--warning); }
+
+  /* Barre de progression native */
+  progress { inline-size: 100%; block-size: .625rem; accent-color: var(--accent); }
+}
+
+@layer components {
+  /* Menu contextuel (shared/menu.js) */
+  .ctx-menu {
+    position: fixed; z-index: 1000; min-inline-size: 14rem; padding: var(--space-1);
+    background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-m); box-shadow: var(--shadow-2);
+  }
+  .ctx-menu ul { list-style: none; margin: 0; padding: 0; }
+  .ctx-menu button {
+    display: flex; align-items: center; gap: var(--space-2); inline-size: 100%;
+    padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-s);
+    background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+  }
+  .ctx-menu button:hover, .ctx-menu button:focus-visible { background: var(--surface-2); }
+  .ctx-menu button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+  .ctx-menu .icon { inline-size: 1.1rem; block-size: 1.1rem; color: var(--text-muted); }
+}
+
+@layer components {
+  /* Lien d'évitement (RGAA 12.7) : premier élément de la page, visible seulement au focus clavier. */
+  .skip-link {
+    position: absolute; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); z-index: 1000;
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+    background: var(--accent); color: var(--on-accent); font-weight: 650; text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+}
+
+@layer components {
+  /* Photo de compte : avatars proposés et images de l'utilisateur. */
+  .avatar-form__presets { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+  .avatar-form__presets[hidden] { display: none; }
+  .avatar-form__grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .avatar-form__choice { inline-size: var(--target, 3.5rem); block-size: var(--target, 3.5rem); min-inline-size: 3.5rem; min-block-size: 3.5rem;
+    padding: 0; border-radius: 50%; overflow: hidden; border: 2px solid var(--border); background: var(--surface-2); cursor: pointer; }
+  .avatar-form__choice img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .avatar-form__choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+  /* Barres du signal Wi-Fi (signalIcon) : barre des tâches et centre de contrôle. */
+  .wifi-bars path { opacity: .25; }
+  .wifi-bars[data-level="1"] .b1, .wifi-bars[data-level="2"] :is(.b1, .b2),
+  .wifi-bars[data-level="3"] :is(.b1, .b2, .b3), .wifi-bars[data-level="4"] path { opacity: 1; }
+
+  /* Champ de saisie, partout (Réglages, outils, écran de connexion, accueil…). Avant, seulement dans
+   * settings.css : l'écran de connexion, qui ne le charge pas, avait un champ mot de passe sans bordure,
+   * sans hauteur de 44 px ni focus renforcé. */
+  .field, .form-field :is(input, select) {
+    min-inline-size: 0; min-block-size: var(--target); padding-inline: var(--space-3);
+    border: 2px solid var(--border-strong); border-radius: var(--radius-m); background: var(--surface); color: var(--text);
+  }
+  .field { max-inline-size: 18rem; inline-size: 100%; }
+  /* Focus : bordure d'accent et contour de 3 px (RGAA 10.7 : le seul changement de couleur de bordure était peu visible). */
+  :is(.field, .form-field :is(input, select)):focus { border-color: var(--accent-strong); outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+  /* Libellé au-dessus de son champ (Wi-Fi, VPN, demande de mot de passe…). */
+  .form-field { display: grid; gap: var(--space-1); }
+  .form-field label { font-size: var(--text-s); font-weight: 550; }
+}

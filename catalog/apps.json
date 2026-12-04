@@ -1,0 +1,946 @@
+{
+  "version": 16,
+  "updated": "2026-10-30",
+  "apps": [
+    {
+      "id": "firefox",
+      "name": {
+        "fr": "Firefox",
+        "en": "Firefox",
+        "es": "Firefox"
+      },
+      "summary": {
+        "fr": "Navigateur web rapide et respectueux de la vie privée",
+        "en": "Fast, privacy-respecting web browser",
+        "es": "Navegador web rápido y respetuoso con la privacidad"
+      },
+      "category": "internet",
+      "method": "apt",
+      "packages": [
+        "firefox"
+      ],
+      "l10n_packages": {
+        "fr": [
+          "firefox-l10n-fr"
+        ],
+        "es": [
+          "firefox-l10n-es-es"
+        ]
+      },
+      "desktop": "firefox",
+      "size_mb": 260,
+      "min_ram_mb": 1024,
+      "preinstalled": true,
+      "website": "https://www.mozilla.org/firefox/",
+      "license": "MPL-2.0"
+    },
+    {
+      "id": "chromium",
+      "name": {
+        "fr": "Chromium",
+        "en": "Chromium",
+        "es": "Chromium"
+      },
+      "summary": {
+        "fr": "Navigateur web libre à la base de Chrome",
+        "en": "Open-source web browser behind Chrome",
+        "es": "Navegador web libre en el que se basa Chrome"
+      },
+      "category": "internet",
+      "method": "apt",
+      "packages": [
+        "chromium"
+      ],
+      "l10n_packages": {
+        "fr": [
+          "chromium-l10n"
+        ],
+        "es": [
+          "chromium-l10n"
+        ]
+      },
+      "desktop": "chromium",
+      "size_mb": 420,
+      "min_ram_mb": 2048,
+      "website": "https://www.chromium.org/",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "thunderbird",
+      "name": {
+        "fr": "Thunderbird",
+        "en": "Thunderbird",
+        "es": "Thunderbird"
+      },
+      "summary": {
+        "fr": "Courriel, agenda et contacts",
+        "en": "Email, calendar and contacts",
+        "es": "Correo, calendario y contactos"
+      },
+      "category": "internet",
+      "method": "apt",
+      "packages": [
+        "thunderbird"
+      ],
+      "l10n_packages": {
+        "fr": [
+          "thunderbird-l10n-fr"
+        ],
+        "es": [
+          "thunderbird-l10n-es-es"
+        ]
+      },
+      "desktop": "thunderbird",
+      "size_mb": 290,
+      "min_ram_mb": 1024,
+      "website": "https://www.thunderbird.net/",
+      "license": "MPL-2.0"
+    },
+    {
+      "id": "libreoffice",
+      "name": {
+        "fr": "LibreOffice",
+        "en": "LibreOffice",
+        "es": "LibreOffice"
+      },
+      "summary": {
+        "fr": "Suite bureautique : texte, tableur, présentations",
+        "en": "Office suite: documents, spreadsheets, slides",
+        "es": "Paquete ofimático: textos, hojas de cálculo, presentaciones"
+      },
+      "category": "office",
+      "method": "apt",
+      "packages": [
+        "libreoffice-writer",
+        "libreoffice-calc",
+        "libreoffice-impress",
+        "libreoffice-gtk3"
+      ],
+      "l10n_packages": {
+        "fr": [
+          "libreoffice-l10n-fr",
+          "hunspell-fr"
+        ],
+        "en": [
+          "hunspell-en-us"
+        ],
+        "es": [
+          "libreoffice-l10n-es",
+          "hunspell-es"
+        ]
+      },
+      "desktop": "libreoffice-startcenter",
+      "size_mb": 350,
+      "min_ram_mb": 1024,
+      "website": "https://www.libreoffice.org/",
+      "license": "MPL-2.0"
+    },
+    {
+      "id": "evince",
+      "name": {
+        "fr": "Visionneuse de documents",
+        "en": "Document Viewer",
+        "es": "Visor de documentos"
+      },
+      "summary": {
+        "fr": "Lire les PDF et documents numérisés",
+        "en": "Read PDFs and scanned documents",
+        "es": "Leer PDF y documentos escaneados"
+      },
+      "category": "office",
+      "method": "apt",
+      "packages": [
+        "evince"
+      ],
+      "desktop": "org.gnome.Evince",
+      "size_mb": 15,
+      "website": "https://apps.gnome.org/Evince/",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "calibre",
+      "name": {
+        "fr": "Calibre",
+        "en": "Calibre",
+        "es": "Calibre"
+      },
+      "summary": {
+        "fr": "Bibliothèque de livres numériques",
+        "en": "E-book library manager",
+        "es": "Biblioteca de libros electrónicos"
+      },
+      "category": "office",
+      "method": "apt",
+      "packages": [
+        "calibre"
+      ],
+      "desktop": "calibre-gui",
+      "size_mb": 250,
+      "min_ram_mb": 2048,
+      "website": "https://calibre-ebook.com/",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "vlc",
+      "name": {
+        "fr": "VLC",
+        "en": "VLC",
+        "es": "VLC"
+      },
+      "summary": {
+        "fr": "Lit toutes les vidéos et musiques",
+        "en": "Plays all your videos and music",
+        "es": "Reproduce todos los vídeos y la música"
+      },
+      "category": "media",
+      "method": "apt",
+      "packages": [
+        "vlc"
+      ],
+      "recommends": true,
+      "desktop": "vlc",
+      "size_mb": 90,
+      "website": "https://www.videolan.org/vlc/",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "wf-recorder",
+      "name": {
+        "fr": "Enregistreur d'écran",
+        "en": "Screen recorder",
+        "es": "Grabador de pantalla"
+      },
+      "summary": {
+        "fr": "Super+C filme tout l'écran, Super+Maj+C une zone tracée à la souris ; de nouveau Super+C pour arrêter",
+        "en": "Super+C records the whole screen, Super+Shift+C an area drawn with the mouse; Super+C again to stop",
+        "es": "Super+C graba toda la pantalla, Super+Mayús+C una zona trazada con el ratón; Super+C de nuevo para parar"
+      },
+      "category": "media",
+      "method": "apt",
+      "packages": [
+        "wf-recorder"
+      ],
+      "size_mb": 33,
+      "website": "https://github.com/ammen99/wf-recorder",
+      "license": "MIT"
+    },
+    {
+      "id": "audacity",
+      "name": {
+        "fr": "Audacity",
+        "en": "Audacity",
+        "es": "Audacity"
+      },
+      "summary": {
+        "fr": "Enregistrer et monter du son",
+        "en": "Record and edit audio",
+        "es": "Grabar y editar sonido"
+      },
+      "category": "media",
+      "method": "apt",
+      "packages": [
+        "audacity"
+      ],
+      "desktop": "audacity",
+      "size_mb": 60,
+      "website": "https://www.audacityteam.org/",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "shotwell",
+      "name": {
+        "fr": "Shotwell",
+        "en": "Shotwell",
+        "es": "Shotwell"
+      },
+      "summary": {
+        "fr": "Classer et retoucher ses photos",
+        "en": "Organize and touch up photos",
+        "es": "Ordenar y retocar sus fotos"
+      },
+      "category": "media",
+      "method": "apt",
+      "packages": [
+        "shotwell"
+      ],
+      "desktop": "org.gnome.Shotwell",
+      "size_mb": 40,
+      "website": "https://wiki.gnome.org/Apps/Shotwell",
+      "license": "LGPL-2.1-or-later"
+    },
+    {
+      "id": "gimp",
+      "name": {
+        "fr": "GIMP",
+        "en": "GIMP",
+        "es": "GIMP"
+      },
+      "summary": {
+        "fr": "Retouche d'images et dessin",
+        "en": "Image editing and painting",
+        "es": "Retoque de imágenes y dibujo"
+      },
+      "category": "graphics",
+      "method": "apt",
+      "packages": [
+        "gimp"
+      ],
+      "desktop": "gimp",
+      "size_mb": 180,
+      "min_ram_mb": 2048,
+      "website": "https://www.gimp.org/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "inkscape",
+      "name": {
+        "fr": "Inkscape",
+        "en": "Inkscape",
+        "es": "Inkscape"
+      },
+      "summary": {
+        "fr": "Dessin vectoriel : logos, affiches, schémas",
+        "en": "Vector drawing: logos, posters, diagrams",
+        "es": "Dibujo vectorial: logotipos, carteles, esquemas"
+      },
+      "category": "graphics",
+      "method": "apt",
+      "packages": [
+        "inkscape"
+      ],
+      "desktop": "org.inkscape.Inkscape",
+      "size_mb": 230,
+      "min_ram_mb": 2048,
+      "website": "https://inkscape.org/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "krita",
+      "name": {
+        "fr": "Krita",
+        "en": "Krita",
+        "es": "Krita"
+      },
+      "summary": {
+        "fr": "Peinture numérique et illustration",
+        "en": "Digital painting and illustration",
+        "es": "Pintura digital e ilustración"
+      },
+      "category": "graphics",
+      "method": "apt",
+      "packages": [
+        "krita"
+      ],
+      "l10n_packages": {
+        "fr": [
+          "krita-l10n"
+        ],
+        "es": [
+          "krita-l10n"
+        ]
+      },
+      "desktop": "org.kde.krita",
+      "size_mb": 420,
+      "min_ram_mb": 3072,
+      "website": "https://krita.org/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "keepassxc",
+      "name": {
+        "fr": "KeePassXC",
+        "en": "KeePassXC",
+        "es": "KeePassXC"
+      },
+      "summary": {
+        "fr": "Coffre-fort de mots de passe",
+        "en": "Password manager",
+        "es": "Caja fuerte de contraseñas"
+      },
+      "category": "security",
+      "method": "apt",
+      "packages": [
+        "keepassxc"
+      ],
+      "desktop": "org.keepassxc.KeePassXC",
+      "size_mb": 30,
+      "website": "https://keepassxc.org/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "veracrypt",
+      "name": {
+        "fr": "VeraCrypt",
+        "en": "VeraCrypt",
+        "es": "VeraCrypt"
+      },
+      "summary": {
+        "fr": "Coffres et clés USB chiffrés",
+        "en": "Encrypted volumes and USB drives",
+        "es": "Volúmenes y memorias USB cifrados"
+      },
+      "category": "security",
+      "method": "deb-url",
+      "packages": [
+        "veracrypt"
+      ],
+      "url": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.29/veracrypt-1.26.29-Debian-13-amd64.deb",
+      "sha256": "dffb5fcaa4878511b6ccf2d0b04b7debe07c3f94684be324b54daa608e3a44ad",
+      "desktop": "veracrypt",
+      "size_mb": 45,
+      "website": "https://veracrypt.fr/",
+      "license": "Apache-2.0 + TrueCrypt-3.0"
+    },
+    {
+      "id": "organicmaps",
+      "name": {
+        "fr": "Organic Maps",
+        "en": "Organic Maps",
+        "es": "Organic Maps"
+      },
+      "summary": {
+        "fr": "Cartes hors ligne pour randonnée et voyage",
+        "en": "Offline maps for hiking and travel",
+        "es": "Mapas sin conexión para senderismo y viajes"
+      },
+      "category": "maps",
+      "method": "flatpak",
+      "remote": "flathub",
+      "remote_url": "https://dl.flathub.org/repo/flathub.flatpakrepo",
+      "ref": "app.organicmaps.desktop",
+      "desktop": "app.organicmaps.desktop",
+      "size_mb": 180,
+      "website": "https://organicmaps.app/",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "gcompris",
+      "name": {
+        "fr": "GCompris",
+        "en": "GCompris",
+        "es": "GCompris"
+      },
+      "summary": {
+        "fr": "Plus de 180 activités éducatives pour les 2–10 ans",
+        "en": "180+ educational activities for ages 2–10",
+        "es": "Más de 180 actividades educativas para niños de 2 a 10 años"
+      },
+      "category": "education",
+      "method": "apt",
+      "packages": [
+        "gcompris-qt"
+      ],
+      "desktop": "org.kde.gcompris",
+      "size_mb": 200,
+      "website": "https://gcompris.net/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "tuxpaint",
+      "name": {
+        "fr": "Tux Paint",
+        "en": "Tux Paint",
+        "es": "Tux Paint"
+      },
+      "summary": {
+        "fr": "Dessin pour les enfants",
+        "en": "Drawing program for children",
+        "es": "Dibujo para niños"
+      },
+      "category": "education",
+      "method": "apt",
+      "packages": [
+        "tuxpaint"
+      ],
+      "desktop": "tuxpaint",
+      "size_mb": 60,
+      "website": "https://tuxpaint.org/",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "kolibri",
+      "name": {
+        "fr": "Kolibri",
+        "en": "Kolibri",
+        "es": "Kolibri"
+      },
+      "summary": {
+        "fr": "Cours hors ligne avec exercices et suivi des progrès (Khan Academy et d'autres), dans la Bibliothèque",
+        "en": "Offline courses with exercises and progress tracking (Khan Academy and more), in the Library",
+        "es": "Cursos sin conexión con ejercicios y seguimiento del progreso (Khan Academy y otros), en la Biblioteca"
+      },
+      "category": "education",
+      "method": "apt",
+      "packages": [
+        "kolibri"
+      ],
+      "apt_repo": {
+        "name": "kolibri",
+        "url": "https://learningequality.github.io/kolibri-installer-debian/",
+        "suite": "stable",
+        "components": [
+          "main"
+        ],
+        "key": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nmQINBGmuIT0BEACvIHcHqnNNuF82TRcbEcH8f3r/70Hyz0dLnlAo6KrqK20kxGjv\nbYWG0uzR0MJCIIxwsu6gM5bTeLBmmeR/A7Zs2SntWAvUsE4gLHsrObxm3U/y4boi\nF5MLVmm67dHVuuHD2hBD5MYcS4i3iqR0A7owUhk8LnO3wTQxOEfP6bc9nL1FQtbi\nVtPGn8pv8FC3BZlgRu8TW29S9EvAX6HWYKdwbdmLQhH74ZNJ9VM97EMuBZayTqha\nZ2nplGBjEgmhSMFf+pVaIrIfqUKLBemQGA1rAqarmWPdYEUSdb5dL+lAAwFPeqzj\nY/ZTzJXe+ATLuJ8BtTRWUeF6dKF3LU5YUYOQuSHJqk6dHPzYYd7p3yoH+iSE+0jv\nTa+WKJSFXo0emj1v5G0YYPpeqQ9jqF7MoVB+8zuFkaw25G5xJay5/9kXPp62K29Y\n7HcYBaCP9GCpXf7SIy6jbErQb1TizU56YeeO+p52vG70mx2FzwQWtYcCQM3OLmeb\n/y3EjZ1ju1tAPYnaaZZ0/htgnzJ0BOo1aQFLR5uYc6tgEi4M+GeenJedTtmMlson\nM3biwnLHYBYR5qC4q/QhPOjNhJaNp1BdH0yeq0maCVdyC7H63iyp3Y9MsNI1cDQL\nFOSQbwKajQ2wssLdbXWq+rsGXYecczVvUN15oIB84BrS/djDRNRot18D+wARAQAB\ntD9MZWFybmluZyBFcXVhbGl0eSBEZWJpYW4gUmVwb3NpdG9yeSA8aW5mb0BsZWFy\nbmluZ2VxdWFsaXR5Lm9yZz6JAlEEEwEKADsWIQQJ8dOfjO2QIUnsgT0YrSe+jNMp\nogUCaa4hPQIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCRAYrSe+jNMp\nok+nD/wIfnIYfXAc4ufsysRAri+NVI2yTVgyZOk52XmnNttwUO2/f7dYA3nPicpL\nvXVNS+RFfWfY6+RfDGE27+myOFpTeV3y/ZNlyKkNHV08z3Cp/SQkS8Wi/NcKjsCP\nu8w/X1SflC7jRhYxqZ3PTkJGgummy8s3fxxOIAmMk0DkH3b0zjotJBpmr0rPgj++\nqwHzCOWr0FGuRStmYXv8ynbElAQ/VmICQEe6lZPigI6XbhbJikMoKWnvQPsLQ0nM\nONcktYRMeM75QIzoU2tDIkm4OOEl6TXWGTYrvaD8CtQp8IZ9gqGY8v5uBTfJEcjk\nfeyJ8HDtLke070Tkcp5gocTtGmXWWChpGMP0qfuU/RRelQB8tzqKV/nzShuDNt4z\ni4idpV+4e2VMtF1lnlCSVWtfi4lJ1nDjAgG+QRINv+aFJdxwU4jV7IopvEiQwoj4\nLSdHciAqesUjAWyou9uczt0INPrnz3loXlGVi/5ZJlp09QnBBwUwXhYrHc3yOzBp\ncwRJEsdIo8mmjr36ODiIw3S/JrItP13goeLlJipgzaO/SWwMwCgTYgDU0puDPTxX\nJixwZi8k7kHuQLg/DpTTHQs7dGUDSrwLS/+shg6ycoXFh7Iue+6l9IiEIub4HziR\ngg4edfHnQJAoyQRPGBWLpmAs7jSKgUxiptRi0nNoR0XObMI9Bw==\n=CbQM\n-----END PGP PUBLIC KEY BLOCK-----"
+      },
+      "disable_services": [
+        "kolibri"
+      ],
+      "size_mb": 250,
+      "min_ram_mb": 1536,
+      "website": "https://learningequality.org/kolibri/",
+      "license": "MIT"
+    },
+    {
+      "id": "doom",
+      "name": {
+        "fr": "Doom",
+        "en": "Doom",
+        "es": "Doom"
+      },
+      "summary": {
+        "fr": "Le jeu de tir de 1993 : premier épisode d'origine et Freedoom, version libre complète",
+        "en": "The 1993 shooter: original first episode, plus Freedoom, a complete free version",
+        "es": "El juego de disparos de 1993: primer episodio original y Freedoom, versión libre completa"
+      },
+      "category": "games",
+      "method": "apt",
+      "packages": [
+        "chocolate-doom",
+        "doom-wad-shareware",
+        "freedoom"
+      ],
+      "desktop": "org.chocolate_doom.Doom",
+      "size_mb": 83,
+      "website": "https://www.chocolate-doom.org/",
+      "license": "GPL-2.0-or-later AND BSD-3-Clause AND LicenseRef-Doom-Shareware"
+    },
+    {
+      "id": "hedgewars",
+      "name": {
+        "fr": "Hedgewars",
+        "en": "Hedgewars",
+        "es": "Hedgewars"
+      },
+      "summary": {
+        "fr": "Batailles tour par tour entre équipes de hérissons, dans le style de Worms",
+        "en": "Turn-based battles between hedgehog teams, in the style of Worms",
+        "es": "Batallas por turnos entre equipos de erizos, al estilo de Worms"
+      },
+      "category": "games",
+      "method": "apt",
+      "packages": [
+        "hedgewars"
+      ],
+      "desktop": "hedgewars",
+      "size_mb": 259,
+      "min_ram_mb": 1024,
+      "website": "https://www.hedgewars.org/",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "id": "steam",
+      "name": {
+        "fr": "Steam",
+        "en": "Steam",
+        "es": "Steam"
+      },
+      "summary": {
+        "fr": "Boutique et bibliothèque de jeux de Valve (compte nécessaire, jeux récents exigeants)",
+        "en": "Valve's game store and library (account required, recent games are demanding)",
+        "es": "Tienda y biblioteca de juegos de Valve (se necesita una cuenta; juegos recientes exigentes)"
+      },
+      "category": "games",
+      "method": "flatpak",
+      "remote": "flathub",
+      "remote_url": "https://dl.flathub.org/repo/flathub.flatpakrepo",
+      "ref": "com.valvesoftware.Steam",
+      "desktop": "com.valvesoftware.Steam",
+      "size_mb": 2100,
+      "min_ram_mb": 4096,
+      "website": "https://store.steampowered.com/",
+      "license": "LicenseRef-Proprietary"
+    },
+    {
+      "id": "epic-games",
+      "name": {
+        "fr": "Epic Games Launcher",
+        "en": "Epic Games Launcher",
+        "es": "Epic Games Launcher"
+      },
+      "summary": {
+        "fr": "Boutique et bibliothèque de jeux d'Epic, version d'essai (compte nécessaire ; la plupart des jeux sont faits pour Windows et passent par une couche de compatibilité)",
+        "en": "Epic's game store and library, preview version (account required; most games are made for Windows and run through a compatibility layer)",
+        "es": "Tienda y biblioteca de juegos de Epic, versión de prueba (se necesita una cuenta; la mayoría de los juegos están hechos para Windows y pasan por una capa de compatibilidad)"
+      },
+      "category": "games",
+      "method": "deb-url",
+      "packages": [
+        "epic-games-launcher"
+      ],
+      "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.96.1%2Bge3e236d/Linux/EpicGamesLauncher-x86_64.deb",
+      "sha256": "fbbefd0d3589a5dee6ec3d22a0f1ed36f0bc19bf8bca78bfe69f859135acd6cf",
+      "requires": [
+        "mesa-vulkan-drivers"
+      ],
+      "desktop": "epic-games-launcher",
+      "size_mb": 450,
+      "min_ram_mb": 4096,
+      "website": "https://launcher.epicgames.com/",
+      "license": "LicenseRef-Proprietary"
+    },
+    {
+      "id": "wifi-aic8800",
+      "name": {
+        "fr": "Pilote Wi-Fi AIC8800",
+        "en": "AIC8800 Wi-Fi driver",
+        "es": "Controlador Wi-Fi AIC8800"
+      },
+      "summary": {
+        "fr": "Pour les clés Wi-Fi 6 à puce AIC8800 : BrosTrend AX900 (AX7L/AX7LP), AX300 (AX5L), Tenda U2/U11…",
+        "en": "For AIC8800 Wi-Fi 6 USB adapters: BrosTrend AX900 (AX7L/AX7LP), AX300 (AX5L), Tenda U2/U11…",
+        "es": "Para memorias Wi-Fi 6 con chip AIC8800: BrosTrend AX900 (AX7L/AX7LP), AX300 (AX5L), Tenda U2/U11…"
+      },
+      "category": "drivers",
+      "method": "deb-url",
+      "packages": [
+        "aic8800-dkms"
+      ],
+      "url": "https://linux.brostrend.com/aic8800-dkms.deb",
+      "sha256": "5abe730ee9edec292a894f5cdf407c205491b8c57fd39b87886aae3785cd5fac",
+      "requires": [
+        "dkms",
+        "@kernel-headers"
+      ],
+      "size_mb": 250,
+      "website": "https://linux.brostrend.com/",
+      "license": "GPL-2.0",
+      "hardware": {
+        "usb_vendors": [
+          "a69c",
+          "368b"
+        ],
+        "usb_ids": [
+          "2604:0013",
+          "2604:0014",
+          "2604:001f",
+          "2604:0020"
+        ],
+        "module": "aic8800_fdrv"
+      }
+    },
+    {
+      "id": "printer-hp",
+      "name": {
+        "fr": "Pilotes d'imprimantes HP",
+        "en": "HP printer drivers",
+        "es": "Controladores de impresoras HP"
+      },
+      "summary": {
+        "fr": "Toutes les imprimantes et multifonctions HP (HPLIP), y compris la numérisation.",
+        "en": "All HP printers and multifunction devices (HPLIP), including scanning.",
+        "es": "Todas las impresoras y multifunción HP (HPLIP), escáner incluido."
+      },
+      "category": "drivers",
+      "method": "apt",
+      "packages": [
+        "hplip"
+      ],
+      "size_mb": 40,
+      "website": "https://developers.hp.com/hp-linux-imaging-and-printing",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "printer-gutenprint",
+      "name": {
+        "fr": "Pilotes Gutenprint (Canon, Epson…)",
+        "en": "Gutenprint drivers (Canon, Epson…)",
+        "es": "Controladores Gutenprint (Canon, Epson…)"
+      },
+      "summary": {
+        "fr": "Pour de nombreuses imprimantes jet d'encre et photo, surtout Canon et Epson anciennes.",
+        "en": "For many inkjet and photo printers, especially older Canon and Epson models.",
+        "es": "Para muchas impresoras de inyección de tinta y fotográficas, sobre todo Canon y Epson antiguas."
+      },
+      "category": "drivers",
+      "method": "apt",
+      "packages": [
+        "printer-driver-gutenprint"
+      ],
+      "size_mb": 10,
+      "website": "https://gimp-print.sourceforge.io/",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "printer-epson",
+      "name": {
+        "fr": "Pilote Epson jet d'encre (ESC/P-R)",
+        "en": "Epson inkjet driver (ESC/P-R)",
+        "es": "Controlador Epson de inyección de tinta (ESC/P-R)"
+      },
+      "summary": {
+        "fr": "Pour les imprimantes jet d'encre Epson récentes.",
+        "en": "For recent Epson inkjet printers.",
+        "es": "Para las impresoras de inyección de tinta Epson recientes."
+      },
+      "category": "drivers",
+      "method": "apt",
+      "packages": [
+        "printer-driver-escpr"
+      ],
+      "size_mb": 3,
+      "website": "https://download.ebz.epson.net/",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "printer-brother",
+      "name": {
+        "fr": "Pilote Brother laser",
+        "en": "Brother laser driver",
+        "es": "Controlador Brother láser"
+      },
+      "summary": {
+        "fr": "Pour les imprimantes laser monochromes Brother (HL, DCP, MFC).",
+        "en": "For Brother monochrome laser printers (HL, DCP, MFC).",
+        "es": "Para las impresoras láser monocromo Brother (HL, DCP, MFC)."
+      },
+      "category": "drivers",
+      "method": "apt",
+      "packages": [
+        "printer-driver-brlaser"
+      ],
+      "size_mb": 1,
+      "website": "https://github.com/pdewacht/brlaser",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "printer-samsung",
+      "name": {
+        "fr": "Pilote Samsung et Xerox laser",
+        "en": "Samsung and Xerox laser driver",
+        "es": "Controlador Samsung y Xerox láser"
+      },
+      "summary": {
+        "fr": "Pour les imprimantes laser Samsung et Xerox (SpliX).",
+        "en": "For Samsung and Xerox laser printers (SpliX).",
+        "es": "Para las impresoras láser Samsung y Xerox (SpliX)."
+      },
+      "category": "drivers",
+      "method": "apt",
+      "packages": [
+        "printer-driver-splix"
+      ],
+      "size_mb": 2,
+      "website": "https://github.com/OpenPrinting/splix",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "printer-foo2zjs",
+      "name": {
+        "fr": "Pilotes laser « GDI » (HP, Konica Minolta, Oki…)",
+        "en": "“GDI” laser drivers (HP, Konica Minolta, Oki…)",
+        "es": "Controladores láser «GDI» (HP, Konica Minolta, Oki…)"
+      },
+      "summary": {
+        "fr": "Pour les imprimantes laser bon marché qui ne comprennent que le langage du fabricant.",
+        "en": "For low-cost laser printers that only understand the maker's language.",
+        "es": "Para las impresoras láser económicas que solo entienden el lenguaje del fabricante."
+      },
+      "category": "drivers",
+      "method": "apt",
+      "packages": [
+        "printer-driver-foo2zjs"
+      ],
+      "size_mb": 3,
+      "website": "http://foo2zjs.linkevich.net/",
+      "license": "GPL-2.0"
+    },
+    {
+      "id": "qbittorrent",
+      "name": {
+        "fr": "qBittorrent",
+        "en": "qBittorrent",
+        "es": "qBittorrent"
+      },
+      "summary": {
+        "fr": "Télécharge des fichiers en pair à pair (BitTorrent)",
+        "en": "Downloads files peer-to-peer (BitTorrent)",
+        "es": "Descarga archivos entre pares (BitTorrent)"
+      },
+      "category": "internet",
+      "method": "apt",
+      "packages": [
+        "qbittorrent",
+        "qt6-gtk-platformtheme",
+        "rsync",
+        "openssh-client"
+      ],
+      "tags": [
+        "torrent"
+      ],
+      "desktop": "org.qbittorrent.qBittorrent",
+      "size_mb": 45,
+      "website": "https://www.qbittorrent.org/",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "transmission",
+      "name": {
+        "fr": "Transmission",
+        "en": "Transmission",
+        "es": "Transmission"
+      },
+      "summary": {
+        "fr": "Client BitTorrent simple et léger",
+        "en": "Simple, lightweight BitTorrent client",
+        "es": "Cliente BitTorrent sencillo y ligero"
+      },
+      "category": "internet",
+      "method": "apt",
+      "packages": [
+        "transmission-gtk",
+        "rsync",
+        "openssh-client"
+      ],
+      "tags": [
+        "torrent"
+      ],
+      "desktop": "transmission-gtk",
+      "size_mb": 12,
+      "website": "https://transmissionbt.com/",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "lang-es",
+      "name": {
+        "fr": "Espagnol",
+        "en": "Spanish",
+        "es": "Español"
+      },
+      "summary": {
+        "fr": "CrazyFox et ses applications en espagnol, dates et nombres d'Espagne",
+        "en": "CrazyFox and its applications in Spanish, Spanish dates and numbers",
+        "es": "CrazyFox y sus aplicaciones en español, fechas y números de España"
+      },
+      "category": "languages",
+      "method": "apt",
+      "packages": [
+        "crazyfox-l10n-es"
+      ],
+      "size_mb": 5,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "voice-es",
+      "name": {
+        "fr": "Voix espagnole",
+        "en": "Spanish voice",
+        "es": "Voz española"
+      },
+      "summary": {
+        "fr": "Voix naturelle du lecteur d'écran pour les textes en espagnol (Piper, hors ligne)",
+        "en": "Natural screen reader voice for Spanish text (Piper, offline)",
+        "es": "Voz natural del lector de pantalla para los textos en español (Piper, sin conexión)"
+      },
+      "category": "languages",
+      "method": "apt",
+      "packages": [
+        "crazyfox-voice-es"
+      ],
+      "size_mb": 64,
+      "license": "CC0-1.0"
+    }
+  ],
+  "packs": [
+    {
+      "id": "essential",
+      "name": {
+        "fr": "Essentiel",
+        "en": "Essentials",
+        "es": "Esencial"
+      },
+      "summary": {
+        "fr": "Navigateur, bureautique, vidéos et PDF",
+        "en": "Browser, office, videos and PDFs",
+        "es": "Navegador, ofimática, vídeos y PDF"
+      },
+      "apps": [
+        "firefox",
+        "libreoffice",
+        "vlc",
+        "evince"
+      ]
+    },
+    {
+      "id": "creative",
+      "name": {
+        "fr": "Créatif",
+        "en": "Creative",
+        "es": "Creativo"
+      },
+      "summary": {
+        "fr": "Images, dessin, son et photos",
+        "en": "Images, drawing, audio and photos",
+        "es": "Imágenes, dibujo, sonido y fotos"
+      },
+      "apps": [
+        "gimp",
+        "inkscape",
+        "audacity",
+        "shotwell"
+      ]
+    },
+    {
+      "id": "security",
+      "name": {
+        "fr": "Sécurité",
+        "en": "Security",
+        "es": "Seguridad"
+      },
+      "summary": {
+        "fr": "Mots de passe et données chiffrées",
+        "en": "Passwords and encrypted data",
+        "es": "Contraseñas y datos cifrados"
+      },
+      "apps": [
+        "keepassxc",
+        "veracrypt"
+      ]
+    },
+    {
+      "id": "school",
+      "name": {
+        "fr": "École",
+        "en": "School",
+        "es": "Escuela"
+      },
+      "summary": {
+        "fr": "Activités éducatives, dessin et bureautique",
+        "en": "Educational activities, drawing and office",
+        "es": "Actividades educativas, dibujo y ofimática"
+      },
+      "apps": [
+        "gcompris",
+        "tuxpaint",
+        "libreoffice"
+      ]
+    },
+    {
+      "id": "games",
+      "name": {
+        "fr": "Jeux",
+        "en": "Games",
+        "es": "Juegos"
+      },
+      "summary": {
+        "fr": "Doom et Hedgewars, deux classiques légers",
+        "en": "Doom and Hedgewars, two light classics",
+        "es": "Doom y Hedgewars, dos clásicos ligeros"
+      },
+      "apps": [
+        "doom",
+        "hedgewars"
+      ]
+    }
+  ]
+}

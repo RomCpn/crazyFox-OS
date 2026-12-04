@@ -1,0 +1,36 @@
+# Traduction française de gtklock, pour l'écran de verrouillage de CrazyFox (disposition crazyfox.ui).
+# Licence : GPL-3.0-or-later (comme gtklock).
+msgid ""
+msgstr ""
+"Project-Id-Version: gtklock (CrazyFox)\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Password:"
+msgstr "Mot de passe :"
+
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+msgid "Login failed"
+msgstr "Mot de passe incorrect"
+
+msgid "Caps Lock is on"
+msgstr "Verrouillage des majuscules activé"
+
+msgid "Switch user"
+msgstr "Changer d'utilisateur"
+
+msgid "Closes this session to open another account"
+msgstr "Ferme cette session pour ouvrir un autre compte"
+
+msgid "Close the session? Click again"
+msgstr "Fermer la session ? Cliquez de nouveau"

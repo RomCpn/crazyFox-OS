@@ -1,0 +1,31 @@
+#cloud-config
+# Premier démarrage de la VM de test : installe CrazyFox puis redémarre dans la session.
+hostname: crazyfox-vm
+timezone: Europe/Paris
+# Langue et clavier : gérés par CrazyFox (session labwc), pas par cloud-init
+# (ses modules échouent sur l'image Debian minimale).
+
+users:
+  - name: crazyfox
+    gecos: CrazyFox
+    groups: [sudo, video, audio, input]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: false
+    plain_text_passwd: crazyfox
+    ssh_authorized_keys:
+      - "@SSH_KEY@"
+
+package_update: true
+packages: [rsync, grim, make]
+
+runcmd:
+  - mkdir -p /mnt/crazyfox
+  - mount -t 9p -o trans=virtio,version=9p2000.L,ro crazyfox /mnt/crazyfox
+  - rsync -a --delete --exclude _DEV --exclude /keys --exclude /build --exclude .vm --exclude .idea --exclude node_modules --exclude foxd/bin --exclude foxshell/build /mnt/crazyfox/ /home/crazyfox/crazyfox/
+  - chown -R crazyfox:crazyfox /home/crazyfox/crazyfox
+  - sh /home/crazyfox/crazyfox/image/dev-vm/setup.sh crazyfox > /var/log/crazyfox-setup.log 2>&1 && touch /var/lib/crazyfox-ready
+
+power_state:
+  mode: reboot
+  condition: test -f /var/lib/crazyfox-ready

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GIMP
+GenericName=Éditeur d'images
+Exec=gimp
+Icon=gimp
+Categories=Graphics;2DGraphics;
+MimeType=image/png;image/jpeg;image/gif;image/webp;

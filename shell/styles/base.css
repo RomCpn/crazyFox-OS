@@ -1,0 +1,67 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg { display: block; max-inline-size: 100%; }
+  input, button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :where(ul, ol):is([role="list"], [role="none"]), :where(ul, ol).plain { list-style: none; padding: 0; }
+}
+
+@layer base {
+  html {
+    font-size: calc(100% * var(--text-scale));
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    accent-color: var(--accent);
+  }
+  body { min-block-size: 100vh; }
+  /* Une image ne se glisse jamais seule (seuls les éléments draggable du shell se glissent). */
+  img { -webkit-user-drag: none; }
+  /* Surfaces transparentes (dock, panneaux) : seul leur contenu est dessiné. */
+  html:is([data-surface="dock"], [data-surface="control-center"], [data-surface="calendar"]),
+  html:is([data-surface="dock"], [data-surface="control-center"], [data-surface="calendar"]) body { background: transparent; }
+  /* Menu des applications, bulles, centre de notifications, OSD : surfaces transparentes hors mode léger (sinon le fond du thème
+     déborde autour du contenu et dans ses coins arrondis). */
+  html:not([data-render="soft"]):is([data-surface="launcher"], [data-surface="notifications"], [data-surface="notification-center"], [data-surface="osd"]),
+  html:not([data-render="soft"]):is([data-surface="launcher"], [data-surface="notifications"], [data-surface="notification-center"], [data-surface="osd"]) body {
+    background: transparent;
+  }
+
+  h1, h2, h3 { line-height: 1.2; font-weight: 650; text-wrap: balance; }
+  h1 { font-size: var(--text-xl); }
+  h2 { font-size: var(--text-l); }
+  h3 { font-size: var(--text-m); }
+  p { text-wrap: pretty; }
+  a { color: var(--accent-strong); }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 2px;
+    border-radius: var(--radius-s);
+  }
+
+  /* hidden l'emporte toujours sur les display des composants (.btn, .card…). */
+  [hidden] { display: none !important; }
+  .visually-hidden {
+    position: absolute !important; inline-size: 1px; block-size: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .icon {
+    inline-size: 1.25rem; block-size: 1.25rem; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Mode léger : pas de transitions (sans GPU, elles n'avancent qu'à la prochaine interaction). */
+  [data-render="soft"] *, [data-render="soft"] *::before, [data-render="soft"] *::after { transition: none !important; }
+
+  /* Réduire les animations : réglage CrazyFox ou préférence du système */
+  [data-reduce-motion] *, [data-reduce-motion] *::before, [data-reduce-motion] *::after {
+    animation-duration: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: 0s !important; scroll-behavior: auto !important;
+  }
+}

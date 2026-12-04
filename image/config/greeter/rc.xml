@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- labwc de l'écran de connexion : aucune décoration ; seul raccourci, le lecteur d'écran (comme en session). -->
+<labwc_config>
+  <core><decoration>client</decoration></core>
+  <keyboard>
+    <keybind key="W-A-s"><action name="Execute" command="crazyfox-greeter-reader toggle"/></keybind>
+  </keyboard>
+</labwc_config>

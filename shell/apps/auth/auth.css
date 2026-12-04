@@ -1,0 +1,11 @@
+@layer apps {
+  html[data-surface="auth"] body { background: rgb(0 0 0 / .55); }
+  html[data-render="soft"][data-surface="auth"] body { background: var(--bg); }
+  .auth__card { text-align: start; justify-items: stretch; }
+  .auth__form { display: contents; } /* le formulaire garde la grille de la carte */
+  .auth__form > .power__icon, .auth__form > h1, .auth__form > #au-text { justify-self: center; text-align: center; }
+  .auth__who { font-weight: 600; color: var(--text); }
+  .auth__form .power__main { justify-content: flex-end; }
+  .auth__card .section-status:empty { display: none; }
+  .auth__field > label{margin-bottom:6px}
+}

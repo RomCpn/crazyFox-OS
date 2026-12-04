@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+# Langue du système es_ES.UTF-8 : générée une fois (la traduction de l'interface est dans crazyfox-shell).
+L="es_ES.UTF-8 UTF-8"
+if [ "$1" = configure ] && ! locale -a 2>/dev/null | grep -qx "es_ES.utf8"; then
+  if grep -q "^# *$L" /etc/locale.gen; then
+    sed -i "s/^# *$L/$L/" /etc/locale.gen
+  elif ! grep -q "^$L" /etc/locale.gen; then
+    echo "$L" >> /etc/locale.gen
+  fi
+  locale-gen
+fi
+#DEBHELPER#
+exit 0

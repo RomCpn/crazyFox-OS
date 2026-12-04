@@ -1,0 +1,13 @@
+#!/bin/sh
+# live-config : connexion automatique de la session live CrazyFox (au démarrage du live uniquement ;
+# le système installé, lui, présente l'écran de connexion).
+# Le compte live est celui créé par live-config (UID 1000) : LIVE_USERNAME n'est pas fiable ici
+# (l'option username= n'est lue que par le script qui crée le compte).
+USER_NAME="$(getent passwd 1000 | cut -d: -f1)"
+[ -n "$USER_NAME" ] || exit 0
+CONF=/etc/greetd/config.toml
+[ -f "$CONF" ] || exit 0
+grep -q '^\[initial_session\]' "$CONF" && exit 0
+printf '\n[initial_session]\ncommand = "crazyfox-session"\nuser = "%s"\n' "$USER_NAME" >> "$CONF"
+# Imprimantes et bibliothèque partagée pour le compte live.
+usermod -aG lpadmin,users "$USER_NAME" 2>/dev/null || true

@@ -1,0 +1,8 @@
+// CrazyFox : les correctifs automatiques (Réglages > Mises à jour) n'installent que les correctifs de
+// sécurité de Debian. Les mises à jour de version mineure de Debian, de Firefox et de CrazyFox attendent
+// « Tout installer ». #clear remplace la liste de Debian (50unattended-upgrades) au lieu de la compléter.
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${distro_codename},label=Debian-Security";
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};

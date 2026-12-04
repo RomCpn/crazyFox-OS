@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox ESR
+GenericName=Navigateur web
+Exec=firefox-esr
+Icon=firefox-esr
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;application/pdf;image/png;image/jpeg;video/webm;

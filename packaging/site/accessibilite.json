@@ -1,0 +1,14 @@
+{
+  "standard": "RGAA 4.1.2, complété par les critères WCAG 2.2 niveau AA",
+  "status": "Partiellement conforme",
+  "audit": { "date": "2026-10-10", "versions": "0.2.10 à 0.2.12", "details": "dev/audit-rgaa.md" },
+  "highlights": [
+    { "title": "Lecteur d'écran", "text": "Orca lit l'installeur, l'écran de connexion, le bureau et toutes les fenêtres de CrazyFox, dès la clé USB." },
+    { "title": "Tout au clavier", "text": "Chaque écran s'utilise sans souris, avec un focus toujours bien visible." },
+    { "title": "Contrastes", "text": "Vérifiés dans tous les thèmes et toutes les couleurs d'accent, et un thème à contraste élevé." },
+    { "title": "Texte agrandi", "text": "Jusqu'à 200 %, sans texte coupé ni fenêtre qui déborde." },
+    { "title": "Aides", "text": "Loupe, touches rémanentes et lentes, clavier visuel, grand curseur, animations réduites." },
+    { "title": "Mesuré", "text": "Aucune erreur WCAG relevée par axe-core sur 25 écrans dans 3 thèmes, journal d'Orca à l'appui." }
+  ],
+  "remaining": "Restent à corriger : le déplacement des raccourcis du bureau à la souris seulement, et le délai de 5 minutes de la demande de mot de passe administrateur."
+}

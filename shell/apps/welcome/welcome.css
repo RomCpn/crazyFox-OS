@@ -1,0 +1,31 @@
+@layer apps {
+  .welcome {
+    position: fixed; inset: 0; display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr);
+    align-items: center; gap: var(--space-8); padding: var(--space-8);
+    background: var(--wallpaper); background-color: var(--bg); color: var(--text); overflow-y: auto;
+  }
+  .welcome__fox { display: grid; place-items: center; --fox-size: clamp(9rem, 22vw, 16rem); }
+  .welcome__card {
+    display: grid; gap: var(--space-4); max-inline-size: 40rem; padding: var(--space-8);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-l); box-shadow: var(--shadow-2);
+  }
+  .welcome__card h1 { font-size: var(--text-xl); outline: none; }
+  .welcome__lead { color: var(--text-muted); font-size: var(--text-l); }
+  .welcome__steps { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; font-size: var(--text-s); }
+  .welcome__steps li { padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: var(--surface-2); color: var(--text-muted); }
+  .welcome__steps li[aria-current="step"] { background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .welcome__steps li.is-done { color: var(--text); }
+  .welcome__body { display: grid; gap: var(--space-4); min-block-size: 16rem; align-content: start; }
+  .welcome__body .field { max-inline-size: none; }
+  .welcome__body .cc-page { inline-size: 100%; background: transparent; border: 0; box-shadow: none; padding: 0 var(--space-1); max-block-size: 20rem; }
+  .welcome__nav { display: flex; align-items: center; gap: var(--space-2); }
+  .welcome__nav .btn[hidden] { display: none; }
+  .welcome__spacer { flex: 1; }
+  .welcome__tips { display: grid; gap: var(--space-2); padding: 0; list-style: none; }
+  @media (max-width: 50rem) {
+    .welcome { grid-template-columns: 1fr; }
+    .welcome__fox { --fox-size: 8rem; }
+  }
+  .welcome__apps .choice { align-items: flex-start; padding-block: var(--space-2); }
+  .welcome__apps .choice input { margin-block-start: .2rem; flex: none; }
+}

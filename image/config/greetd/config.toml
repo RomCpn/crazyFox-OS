@@ -1,0 +1,7 @@
+# greetd : écran de connexion CrazyFox. La section initial_session (connexion automatique) est gérée par Réglages > Comptes.
+[terminal]
+vt = 7
+
+[default_session]
+command = "crazyfox-greeter"
+user = "_greetd"

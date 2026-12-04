@@ -1,0 +1,40 @@
+@layer apps {
+  .greeter {
+    position: fixed; inset: 0; display: grid; grid-template-rows: 1fr; place-items: center;
+    padding: var(--space-8); background: var(--wallpaper); background-color: var(--bg); color: var(--text);
+  }
+  /* Heure et date à la place et aux tailles de celles du bureau (apps/desktop/desktop.css), en haut à gauche ;
+     l'écran de verrouillage (gtklock, généré par foxd) suit les mêmes valeurs. */
+  .greeter__clock { position: absolute; inset-block-start: var(--space-12); inset-inline-start: var(--space-12); text-align: start; }
+  .greeter__time {
+    font-size: var(--text-3xl); font-weight: 250; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .greeter__date { font-size: var(--text-l); font-weight: 500; margin-block-start: var(--space-2); }
+  .greeter__date::first-letter { text-transform: uppercase; }
+  .greeter__box {
+    display: grid; justify-items: center; gap: var(--space-4); inline-size: min(26rem, 100%);
+    padding: var(--space-6); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-l); box-shadow: var(--shadow-2);
+  }
+  .greeter__title { font-size: var(--text-l); }
+  .greeter__users { display: grid; gap: var(--space-2); inline-size: 100%; }
+  .greeter__users[hidden] { display: none; }
+  .greeter__user {
+    display: flex; align-items: center; gap: var(--space-3); inline-size: 100%; padding: var(--space-3);
+    border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); font-size: var(--text-m); font-weight: 600; text-align: start;
+  }
+  .greeter__user:hover { background: var(--surface-2); }
+  .greeter__login { inline-size: 100%; }
+  .greeter__login[hidden] { display: none; }
+  .greeter__form { display: grid; gap: var(--space-3); inline-size: 100%; justify-items: center; }
+  .greeter__form[hidden] { display: none; }
+  .greeter__logo { display: block; inline-size: 7.5rem; block-size: auto; margin-inline: auto; }
+  .greeter__who { font-size: var(--text-l); font-weight: 650; }
+  .greeter__pass { display: flex; gap: var(--space-2); inline-size: 100%; }
+  .greeter__pass .field { max-inline-size: none; flex: 1; }
+  .greeter__msg { color: var(--danger); font-weight: 550; min-block-size: 1.5em; text-align: center; }
+  /* Carte centrée sur tout l'écran, comme celle de l'écran de verrouillage ; boutons d'alimentation en bas. */
+  .greeter__power {
+    position: absolute; inset-block-end: var(--space-8); inset-inline: 0;
+    display: flex; justify-content: center; gap: var(--space-2);
+  }
+}

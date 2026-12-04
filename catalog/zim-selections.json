@@ -1,0 +1,252 @@
+{
+  "version": 2,
+  "updated": "2026-10-09",
+  "selections": [
+    {
+      "id": "meilleur-wikipedia",
+      "lang": "fra",
+      "name": {
+        "fr": "Le meilleur de Wikipédia",
+        "en": "The best of Wikipedia"
+      },
+      "summary": {
+        "fr": "Les articles les plus lus de Wikipédia en français, sans images",
+        "en": "The most read articles of French Wikipedia, without images"
+      },
+      "books": [
+        {
+          "name": "wikipedia_fr_top",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "voyage",
+      "lang": "fra",
+      "name": {
+        "fr": "Voyage",
+        "en": "Travel"
+      },
+      "summary": {
+        "fr": "Wikivoyage, le guide de voyage libre",
+        "en": "Wikivoyage, the free travel guide"
+      },
+      "books": [
+        {
+          "name": "wikivoyage_fr_all",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "wikimed",
+      "lang": "fra",
+      "name": {
+        "fr": "Santé : WikiMed",
+        "en": "Health: WikiMed"
+      },
+      "summary": {
+        "fr": "L'encyclopédie médicale WikiMed, tirée de Wikipédia",
+        "en": "The WikiMed medical encyclopedia, from Wikipedia"
+      },
+      "books": [
+        {
+          "name": "wikipedia_fr_medicine",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "jeunesse",
+      "lang": "fra",
+      "name": {
+        "fr": "Jeunesse",
+        "en": "Kids"
+      },
+      "summary": {
+        "fr": "Vikidia, l'encyclopédie des 8–13 ans",
+        "en": "Vikidia, the encyclopedia for ages 8–13"
+      },
+      "books": [
+        {
+          "name": "vikidia_fr_all",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "sciences",
+      "lang": "fra",
+      "name": {
+        "fr": "Sciences",
+        "en": "Science"
+      },
+      "summary": {
+        "fr": "Mathématiques, physique et chimie",
+        "en": "Mathematics, physics and chemistry"
+      },
+      "books": [
+        {
+          "name": "wikipedia_fr_mathematics",
+          "flavour": "nopic"
+        },
+        {
+          "name": "wikipedia_fr_physics",
+          "flavour": "nopic"
+        },
+        {
+          "name": "wikipedia_fr_chemistry",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "dictionnaire",
+      "lang": "fra",
+      "name": {
+        "fr": "Dictionnaire",
+        "en": "Dictionary"
+      },
+      "summary": {
+        "fr": "Le Wiktionnaire complet",
+        "en": "The complete Wiktionary"
+      },
+      "books": [
+        {
+          "name": "wiktionary_fr_all",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "encyclopedie",
+      "lang": "fra",
+      "name": {
+        "fr": "Encyclopédie complète",
+        "en": "Full encyclopedia"
+      },
+      "summary": {
+        "fr": "Toute Wikipédia en français, sans images",
+        "en": "All of French Wikipedia, without images"
+      },
+      "books": [
+        {
+          "name": "wikipedia_fr_all",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "encyclopedie-illustree",
+      "lang": "fra",
+      "name": {
+        "fr": "Encyclopédie illustrée",
+        "en": "Illustrated encyclopedia"
+      },
+      "summary": {
+        "fr": "Toute Wikipédia en français, avec images",
+        "en": "All of French Wikipedia, with images"
+      },
+      "books": [
+        {
+          "name": "wikipedia_fr_all",
+          "flavour": "maxi"
+        }
+      ]
+    },
+    {
+      "id": "best-of-wikipedia",
+      "lang": "eng",
+      "name": {
+        "fr": "Le meilleur de Wikipédia",
+        "en": "The best of Wikipedia"
+      },
+      "summary": {
+        "fr": "Les articles les plus lus de Wikipédia en anglais, sans images",
+        "en": "The most read articles of English Wikipedia, without images"
+      },
+      "books": [
+        {
+          "name": "wikipedia_en_top",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "lang": "eng",
+      "name": {
+        "fr": "Voyage",
+        "en": "Travel"
+      },
+      "summary": {
+        "fr": "Wikivoyage, le guide de voyage libre",
+        "en": "Wikivoyage, the free travel guide"
+      },
+      "books": [
+        {
+          "name": "wikivoyage_en_all",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "wikimed-en",
+      "lang": "eng",
+      "name": {
+        "fr": "Santé : WikiMed",
+        "en": "Health: WikiMed"
+      },
+      "summary": {
+        "fr": "L'encyclopédie médicale WikiMed, tirée de Wikipédia",
+        "en": "The WikiMed medical encyclopedia, from Wikipedia"
+      },
+      "books": [
+        {
+          "name": "wikipedia_en_medicine",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "lang": "eng",
+      "name": {
+        "fr": "Jeunesse",
+        "en": "Kids"
+      },
+      "summary": {
+        "fr": "Wikipédia en anglais simplifié et Vikidia",
+        "en": "Simple English Wikipedia and Vikidia"
+      },
+      "books": [
+        {
+          "name": "wikipedia_en-simple_all",
+          "flavour": "nopic"
+        },
+        {
+          "name": "vikidia_en_all",
+          "flavour": "nopic"
+        }
+      ]
+    },
+    {
+      "id": "encyclopedia",
+      "lang": "eng",
+      "name": {
+        "fr": "Encyclopédie complète",
+        "en": "Full encyclopedia"
+      },
+      "summary": {
+        "fr": "Toute Wikipédia en anglais, sans images",
+        "en": "All of English Wikipedia, without images"
+      },
+      "books": [
+        {
+          "name": "wikipedia_en_all",
+          "flavour": "nopic"
+        }
+      ]
+    }
+  ]
+}

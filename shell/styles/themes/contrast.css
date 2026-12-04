@@ -1,0 +1,24 @@
+/* Contraste élevé : noir et blanc, accent jaune, bordures partout. */
+@layer tokens {
+  [data-theme="contrast"] {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #000000;
+    --surface-2: #1a1a1a;
+    --surface-glass: #000000;
+    --text: #ffffff;
+    --text-muted: #e6e6e6;
+    --border: #ffffff;
+    --border-strong: #ffffff;
+    --success: #7dffa8;
+    --danger: #ff9e9e;
+    --warning: #ffd27f;
+    --accent: #ffd400;
+    --accent-strong: #ffe14d;
+    --on-accent: #000000;
+    --wallpaper-default: #000000;
+    --wallpaper: var(--wallpaper-default);
+    --shadow-1: none;
+    --shadow-2: none;
+  }
+}

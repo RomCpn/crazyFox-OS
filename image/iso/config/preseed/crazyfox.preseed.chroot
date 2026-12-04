@@ -1,0 +1,2 @@
+# kexec-tools ne remplace pas les redémarrages ordinaires (seulement « Installer CrazyFox » en live).
+kexec-tools kexec-tools/load_kexec boolean false

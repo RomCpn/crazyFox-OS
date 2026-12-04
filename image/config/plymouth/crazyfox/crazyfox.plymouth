@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=CrazyFox
+Description=Écran de démarrage de CrazyFox : le renard et trois points qui pulsent.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/crazyfox
+ScriptFile=/usr/share/plymouth/themes/crazyfox/crazyfox.script

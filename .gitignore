@@ -1,0 +1,31 @@
+# Sources privées (mascotte .ai / PNG pleine résolution)
+_DEV/
+
+# IDE
+.idea/
+
+# Builds
+/build/
+foxshell/build/
+foxd/bin/
+node_modules/
+*.o
+
+# VM de test (disques, clés, captures)
+.vm/
+
+# Construction des paquets
+/debian/.gocache/
+/debian/.home/
+/debian/tmp/
+/debian/crazyfox-*/
+/debian/files
+/debian/*.substvars
+/debian/*.debhelper*
+/debian/debhelper-build-stamp
+/build/
+
+# Clé privée de signature du dépôt (jamais dans Git)
+/keys/
+TRANSFERT.md
+EN-COURS.md

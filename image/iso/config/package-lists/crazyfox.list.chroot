@@ -1,0 +1,45 @@
+# CrazyFox : le méta-paquet tire tout le bureau (les .deb sont fournis dans packages.chroot).
+crazyfox-desktop
+# Installation et matériel
+locales
+keyboard-configuration
+console-setup
+user-setup
+sudo
+network-manager
+# Autorités de certification : sans cette ligne, live-build les classe « réservées au live » et l'installeur
+# les retire (filesystem.packages-remove) : apt ne pouvait plus joindre les dépôts HTTPS (CrazyFox, Mozilla).
+ca-certificates
+# Session live : « Installer CrazyFox » démarre l'installeur de la clé sans redémarrer le PC (foxd-helper).
+kexec-tools
+# Installeur de CrazyFox (session live) : formatage de la partition EFI.
+dosfstools
+firmware-linux-free
+# Firmwares choisis pour les PC grand public des années 2008–2020 (et non tous ceux de Debian :
+# cartes de serveurs, commutateurs ou GPU de calcul pesaient ~370 Mo pour rien).
+# Wi-Fi et Bluetooth : Intel, Atheros/Qualcomm, Realtek, Broadcom, MediaTek (clés USB), Marvell (anciens portables), divers
+firmware-iwlwifi
+firmware-atheros
+firmware-realtek
+firmware-brcm80211
+firmware-libertas
+firmware-mediatek
+firmware-misc-nonfree
+bluez-firmware
+# Cartes graphiques AMD/Radeon et Intel, son des portables récents (Intel SOF), microcode du processeur
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+# Recommandés de crazyfox-desktop (l'image est construite sans les paquets recommandés)
+cups
+cups-browsed
+ipp-usb
+orca
+speech-dispatcher
+# Voix d'Orca : sans ce module, speech-dispatcher n'a que sd_dummy (message enregistré en anglais).
+speech-dispatcher-espeak-ng
+espeak-ng
+crazyfox-llama

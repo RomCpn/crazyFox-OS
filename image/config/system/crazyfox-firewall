@@ -1,0 +1,65 @@
+#!/bin/sh
+# Pare-feu de CrazyFox (nftables, table « inet crazyfox ») : tout ce qui entre est bloqué, sauf les réponses
+# aux connexions de l'ordinateur, le trafic local, ICMP (indispensable en IPv6), les réponses DHCP, mDNS
+# (découverte des imprimantes réseau par Avahi), SSH quand la connexion à distance est activée
+# (Réglages > Comptes) et le port des clients torrent installés ; foxd-helper relance ce script après
+# ces changements. Ce qui sort n'est pas filtré (VPN OpenVPN et WireGuard compris : leurs réponses passent).
+#   crazyfox-firewall start   charge (ou recharge) les règles, d'un seul coup
+#   crazyfox-firewall stop    retire la table
+set -e
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+if [ "${1:-start}" = stop ]; then
+  nft delete table inet crazyfox 2>/dev/null || true
+  exit 0
+fi
+
+SSH=""
+if systemctl is-enabled --quiet ssh.service 2>/dev/null; then
+  SSH='tcp dport 22 accept comment "SSH, Réglages > Comptes"'
+fi
+# Clients torrent de la logithèque (Transmission, qBittorrent) : port des pairs 51413 (celui de Transmission
+# par défaut ; foxd règle qBittorrent dessus avant son premier lancement) et découverte des pairs du réseau
+# local (6771). Ouverts seulement si l'un des deux est installé ; la logithèque recharge le pare-feu.
+TORRENT=""
+for b in transmission-gtk transmission-daemon qbittorrent qbittorrent-nox; do
+  if [ -x "/usr/bin/$b" ]; then
+    TORRENT='meta l4proto { tcp, udp } th dport 51413 accept comment "torrents : pairs"
+		udp dport 6771 accept comment "torrents : réseau local"'
+    break
+  fi
+done
+
+# Services locaux propres à chaque compte (sur 127.0.0.1) : relais de la Bibliothèque (20000 + uid) et
+# Kolibri (30000 + uid). Seul le compte propriétaire peut s'y connecter : un autre compte de l'ordinateur ne
+# lit pas ses cours et ne peut pas faire à sa place la première configuration de Kolibri (en devenir
+# l'administrateur). foxd-helper recharge le pare-feu à la création et à la suppression d'un compte.
+OWNED=""
+for uid in $(getent passwd | awk -F: '$3 >= 1000 && $3 < 35000 {print $3}'); do
+  OWNED="$OWNED
+		oif lo tcp dport { $((20000 + uid)), $((30000 + uid)) } meta skuid != $uid ct state new reject with tcp reset comment \"réservé au compte $uid\""
+done
+
+# « table … ; delete table … » : la table est remplacée d'un bloc, sans instant où tout passe.
+nft -f - <<RULES
+table inet crazyfox
+delete table inet crazyfox
+table inet crazyfox {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		ct state invalid drop
+		iif lo accept
+		meta l4proto { icmp, ipv6-icmp } accept
+		udp dport 68 accept comment "DHCPv4"
+		udp dport 546 accept comment "DHCPv6"
+		udp dport 5353 accept comment "mDNS : imprimantes réseau (Avahi)"
+		$SSH
+		$TORRENT
+	}
+	chain output {
+		type filter hook output priority filter; policy accept;
+		$OWNED
+	}
+}
+RULES

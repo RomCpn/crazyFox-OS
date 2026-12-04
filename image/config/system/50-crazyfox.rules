@@ -1,0 +1,10 @@
+// CrazyFox : les administrateurs (groupe sudo) d'une session locale active modifient les réglages du
+// système et installent les mises à jour sans nouvelle saisie du mot de passe. Les comptes et les
+// applications restent protégés par le mot de passe (org.crazyfox.helper.policy) : un programme lancé
+// dans la session ne peut pas, à lui seul, créer un compte administrateur ou installer un paquet.
+polkit.addRule(function (action, subject) {
+  if (action.id === "org.crazyfox.helper.system" &&
+      subject.local && subject.active && subject.isInGroup("sudo")) {
+    return polkit.Result.YES;
+  }
+});

@@ -1,0 +1,42 @@
+@layer apps {
+  .session__dock {
+    position: fixed; inset-inline: 0; inset-block-end: var(--space-3);
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  .session__dock > * { pointer-events: auto; }
+
+  .session__panel {
+    inset: auto auto calc(var(--space-3) + 4.25rem) auto;
+    margin: 0; padding: 0; border: 0; background: transparent; overflow: visible;
+  }
+  .session__panel--end { inset-inline-end: var(--space-3); }
+  .session__panel > * { max-block-size: calc(100vh - 6rem); }
+  .session__panel--start { inset-inline-start: var(--space-3); }
+  /* Centre de notifications : toute la hauteur à droite, au-dessus de la barre. */
+  .session__panel--side { inset: var(--space-3) var(--space-3) calc(var(--space-3) + 4.25rem) auto; }
+  .session__panel--side > .nc { block-size: 100%; }
+
+  .session__toasts { position: fixed; inset-block-start: var(--space-3); inset-inline-end: var(--space-3); z-index: 10; }
+  .session__toasts[hidden] { display: none; }
+  .session__osd { position: fixed; inset-block-end: 6rem; inset-inline: 0; display: grid; place-items: center; z-index: 10; pointer-events: none; }
+  .session__osd[hidden] { display: none; }
+
+  .session__window {
+    inline-size: min(60rem, calc(100vw - 2rem)); block-size: min(40rem, calc(100vh - 7rem));
+    margin: auto; margin-block-start: var(--space-8);
+    padding: 0; border: 1px solid var(--border); border-radius: var(--radius-l);
+    background: var(--bg); color: var(--text); box-shadow: var(--shadow-2); overflow: hidden;
+  }
+  .session__window::backdrop { background: rgb(0 0 0 / .25); }
+  .session__window-body { block-size: 100%; overflow: auto; }
+  .session__window .settings { min-block-size: 100%; }
+  .session__close { position: absolute; inset-block-start: var(--space-3); inset-inline-end: var(--space-3); z-index: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-reduce-motion]) .session__panel:popover-open { animation: panel-in var(--dur) var(--ease); }
+    :root:not([data-reduce-motion]) .session__window[open] { animation: panel-in var(--dur) var(--ease); }
+  }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(.5rem) scale(.98); } }
+  .session__capture { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+  .session__capture[hidden] { display: none; }
+}

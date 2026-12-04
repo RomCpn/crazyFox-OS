@@ -1,0 +1,15 @@
+{
+  "name": "crazyfox-tools",
+  "private": true,
+  "type": "module",
+  "description": "Outils de développement CrazyFox (non livrés dans l'OS)",
+  "scripts": {
+    "fox-image": "node fox-image.mjs",
+    "a11y": "node a11y/axe-audit.mjs light,dark,contrast && node a11y/structure-audit.mjs 1 && node a11y/structure-audit.mjs 2"
+  },
+  "devDependencies": {
+    "sharp": "0.34.3",
+    "playwright": "1.55.0",
+    "axe-core": "4.10.2"
+  }
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Writer
+GenericName=Traitement de texte
+Exec=libreoffice-writer
+Icon=libreoffice-writer
+Categories=Office;WordProcessor;
+MimeType=application/vnd.oasis.opendocument.text;text/plain;

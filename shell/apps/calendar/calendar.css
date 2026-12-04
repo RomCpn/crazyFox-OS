@@ -1,0 +1,67 @@
+@layer apps {
+  /* Panneau de l'heure, au-dessus de la barre (même cadre que le centre de contrôle). */
+  .calp {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start;
+    inline-size: min(24rem, 100vw); max-block-size: 100vh; overflow-y: auto; padding: var(--space-4);
+    background: var(--surface-glass); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-l); box-shadow: var(--shadow-2);
+  }
+  .calp:focus, .calp__title:focus { outline: none; }
+  .calp__title:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; border-radius: var(--radius-s); }
+  .calp__head { display: grid; gap: 0; }
+  .calp__time { font-size: var(--text-xl); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .calp__title { font-size: var(--text-m); font-weight: 550; color: var(--text-muted); }
+  .calp__title::first-letter, .calp__day-title::first-letter, .calp__month::first-letter { text-transform: uppercase; }
+  .calp__nav { display: flex; align-items: center; gap: var(--space-1); }
+  .calp__month { flex: 1; text-align: center; font-size: var(--text-m); font-weight: 650; }
+  .calp__day { display: grid; gap: var(--space-2); padding-block-start: var(--space-3); border-block-start: 1px solid var(--border); }
+  .calp__day-title { font-size: var(--text-m); font-weight: 650; }
+  .calp__holiday { color: var(--accent-strong); font-weight: 600; font-size: var(--text-s); }
+  .calp__empty { color: var(--text-muted); font-size: var(--text-s); }
+  .calp__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .calp__actions .btn { flex: 1 1 auto; white-space: nowrap; }
+
+  /* Grille d'un mois (panneau et appli Agenda, apps/shared/month.js). */
+  .month { inline-size: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+  .month th { font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); padding-block: var(--space-1); text-transform: capitalize; }
+  .month__day {
+    position: relative; block-size: var(--target); padding: 0; text-align: center; vertical-align: middle;
+    border-radius: var(--radius-m); cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  .month__day:hover { background: var(--surface-2); }
+  .month__day:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: -1px; }
+  .month__day.is-outside .month__num { color: var(--text-muted); }
+  .month__day.is-holiday .month__num { color: var(--accent-strong); font-weight: 700; }
+  .month__day[aria-current="date"] .month__num {
+    display: inline-grid; place-items: center; min-inline-size: 1.9em; block-size: 1.9em; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent); font-weight: 700;
+  }
+  .month__day[aria-selected="true"] { background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent-strong); }
+  .month__dots { position: absolute; inset-inline: 0; inset-block-end: 3px; display: flex; justify-content: center; gap: 2px; }
+  .month__dots i { inline-size: 4px; block-size: 4px; border-radius: 50%; background: var(--accent-strong); }
+
+  /* Liste des rendez-vous d'un jour. */
+  .ev-list { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
+  .ev {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; inline-size: 100%; min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-m); background: var(--surface); color: var(--text); text-align: start;
+  }
+  button.ev:hover { background: var(--surface-2); }
+  .ev__when { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ev__title { font-weight: 600; overflow-wrap: anywhere; }
+  .ev__place { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--text-muted); }
+  .ev .icon { inline-size: 1rem; block-size: 1rem; flex: none; }
+
+  /* Surface native : contenu collé en bas de la surface (seule cette zone capte les clics, voir fitSurface). */
+  html[data-surface="calendar"] body { display: grid; align-content: end; }
+  html[data-surface="calendar"] .calp { inline-size: 100%; box-shadow: none; }
+
+  /* Mode léger : panneau opaque qui remplit sa surface, accroché à la barre. */
+  html[data-render="soft"][data-surface="calendar"] body { display: block; background: var(--surface); }
+  html[data-render="soft"][data-surface="calendar"] .calp {
+    min-block-size: 100vh; border-radius: 0;
+    border: 0; border-inline-start: 1px solid var(--border); border-block-start: 1px solid var(--border);
+    background: var(--surface);
+  }
+}

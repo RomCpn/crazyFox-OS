@@ -1,0 +1,6 @@
+# Session CrazyFox (labwc lance ce fichier au démarrage).
+# CRAZYFOX_RENDER (gpu | soft) est choisi par crazyfox-session et transmis à foxd et foxshell.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE CRAZYFOX_RENDER
+# Redémarré à chaque session : foxd reprend le nouvel affichage (WAYLAND_DISPLAY).
+systemctl --user restart foxd.service
+foxshell &

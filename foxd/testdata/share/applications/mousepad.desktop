@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mousepad
+GenericName=Éditeur de texte
+Exec=mousepad %F
+Icon=org.xfce.mousepad
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;text/csv;

@@ -1,0 +1,12 @@
+Package: crazyfox-voice-es
+Version: @VERSION@
+Architecture: all
+Maintainer: Équipe CrazyFox <paquets@crazyfox.invalid>
+Section: sound
+Priority: optional
+Installed-Size: @SIZE@
+Depends: crazyfox-piper (>= 2023.11.14.2-1)
+Homepage: https://huggingface.co/rhasspy/piper-voices
+Description: CrazyFox - voix espagnole du lecteur d'écran (Piper)
+ Voix naturelle davefx (espagnol d'Espagne) pour Orca, par le module
+ crazyfox de speech-dispatcher, et prononciation espagnole d'espeak-ng.

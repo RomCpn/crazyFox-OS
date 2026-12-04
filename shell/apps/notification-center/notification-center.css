@@ -1,0 +1,26 @@
+@layer apps {
+  .nc {
+    display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--space-3);
+    inline-size: min(24rem, 100vw); block-size: 100vh; padding: var(--space-4);
+    background: var(--surface-glass); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-l);
+  }
+  /* Focus donné par programme à l'ouverture (pour le lecteur d'écran) : ni l'un ni l'autre n'est une commande. */
+  .nc:focus, .nc__title:focus { outline: none; }
+  .nc__head { display: flex; align-items: center; gap: var(--space-2); }
+  .nc__title { flex: 1; font-size: var(--text-l); }
+  .nc__head .btn { white-space: nowrap; }
+  .nc__head .btn[hidden] { display: none; }
+  .nc__empty { color: var(--text-muted); text-align: center; padding-block: var(--space-6); }
+  .nc__empty[hidden] { display: none; }
+  .nc__list { display: grid; align-content: start; gap: var(--space-2); overflow-y: auto; }
+
+  /* Surface native : le panneau remplit sa surface (toute la hauteur, au-dessus de la barre). */
+  html[data-surface="notification-center"] .nc { inline-size: 100%; }
+
+  /* Mode léger : panneau opaque accroché au bord droit. */
+  html[data-render="soft"][data-surface="notification-center"] body { background: var(--surface); }
+  html[data-render="soft"][data-surface="notification-center"] .nc {
+    border: 0; border-inline-start: 1px solid var(--border); border-radius: 0; background: var(--surface);
+  }
+}

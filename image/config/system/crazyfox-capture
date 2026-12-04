@@ -1,0 +1,33 @@
+#!/bin/sh
+# Captures d'image de l'écran (raccourcis de labwc, voir foxd/internal/modules/settings/labwc.go) :
+#   crazyfox-capture image        Impr. écran          image de tout l'écran (grim)
+#   crazyfox-capture image-zone   Maj+Impr. écran      image d'une zone tracée à la souris (slurp)
+# Images dans Images/Captures d'écran. Les vidéos (Super+C, Super+Maj+C) passent par la surface
+# « capture » du shell et foxd (module capture).
+
+case "${LANG:-}" in
+  en*) T_SHOT="Screenshot saved"; SHOTS="Screenshots"; P_SHOT="Screenshot" ;;
+  *)   T_SHOT="Capture d'écran enregistrée"; SHOTS="Captures d'écran"; P_SHOT="Capture" ;;
+esac
+
+# notify TITRE TEXTE : notification affichée par foxd.
+notify() {
+  gdbus call --session -d org.freedesktop.Notifications -o /org/freedesktop/Notifications \
+    -m org.freedesktop.Notifications.Notify CrazyFox 0 "" "$1" "$2" '[]' '{}' 6000 >/dev/null 2>&1
+}
+
+case "$1" in
+  image|image-zone)
+    dir="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME")/$SHOTS"
+    mkdir -p "$dir"
+    out="$dir/$P_SHOT $(date +"%Y-%m-%d %H-%M-%S").png"
+    if [ "$1" = image-zone ]; then
+      g=$(slurp 2>/dev/null)
+      [ -n "$g" ] || exit 0 # sélection annulée (Échap)
+      grim -g "$g" "$out" || exit 1
+    else
+      grim "$out" || exit 1
+    fi
+    notify "$T_SHOT" "${out#"$HOME"/}" ;;
+  *) sed -n '2,4p' "$0"; exit 2 ;;
+esac

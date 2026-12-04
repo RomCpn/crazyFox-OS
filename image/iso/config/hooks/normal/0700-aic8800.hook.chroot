@@ -1,0 +1,39 @@
+#!/bin/sh
+# Pilote Wi-Fi AIC8800 (BrosTrend AX900/AX300, Tenda U2/U11…) compilé pour le noyau de l'image :
+# la clé fonctionne dès le live et juste après l'installation. Les outils de compilation sont ensuite
+# retirés ; après une mise à jour du noyau, la logithèque propose la version DKMS (recompilée seule).
+set -e
+DEB=/root/aic8800-dkms.deb
+[ -f "$DEB" ] || { echo "aic8800 : paquet absent, pilote non inclus"; exit 0; }
+KVER=$(ls /lib/modules | sort -V | tail -1)
+apt-get install -y --no-install-recommends eject
+# Paquets présents avant la compilation : tout ce qui est ajouté ensuite sera retiré.
+BEFORE=$(mktemp)
+dpkg-query -W -f '${Package}\n' | sort > "$BEFORE"
+apt-get install -y --no-install-recommends dkms "linux-headers-$KVER"
+apt-get install -y --no-install-recommends "$DEB"
+# La construction tourne sous un autre noyau (celui de la machine) : compilation explicite pour l'image.
+VER=$(ls /usr/src | sed -n 's/^aic8800-//p' | head -1)
+dkms install "aic8800/$VER" -k "$KVER" >/dev/null 2>&1 || true
+ls /lib/modules/"$KVER"/updates/dkms/aic8800_fdrv.ko* >/dev/null
+
+KEEP=$(mktemp -d)
+cp /lib/modules/"$KVER"/updates/dkms/aic*.ko* "$KEEP"/
+cp -a /lib/firmware/aic8800* "$KEEP"/
+cp /lib/udev/rules.d/aic.rules "$KEEP"/aic.rules
+dpkg --purge aic8800-dkms
+ADDED=$(dpkg-query -W -f '${Package}\n' | sort | comm -13 "$BEFORE" -)
+apt-get purge -y $ADDED
+rm -f "$BEFORE"
+# Clé de signature générée par DKMS : jamais dans une image publique.
+rm -rf /var/lib/dkms
+
+install -d /lib/modules/"$KVER"/extra/aic8800
+cp "$KEEP"/aic*.ko* /lib/modules/"$KVER"/extra/aic8800/
+cp -a "$KEEP"/aic8800D* /lib/firmware/
+# Bascule de la clé du mode « stockage » au mode Wi-Fi (éjection du faux disque).
+install -m644 "$KEEP"/aic.rules /etc/udev/rules.d/60-crazyfox-aic8800.rules
+depmod -a "$KVER"
+rm -rf "$KEEP" "$DEB"
+apt-get clean
+echo "aic8800 : pilote inclus pour $KVER"

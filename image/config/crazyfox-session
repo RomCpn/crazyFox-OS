@@ -1,0 +1,42 @@
+#!/bin/sh
+# Démarre la session CrazyFox (lancé par greetd).
+# Choisit le mode de rendu avant labwc (render.sh) ; le réglage « Mode léger » (Réglages > Apparence)
+# peut forcer l'un ou l'autre.
+
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
+SETTINGS="$CONF/crazyfox/settings.json"
+
+# Première session : configuration de labwc par défaut (raccourcis, démarrage du shell).
+if [ ! -f "$CONF/labwc/autostart" ]; then
+  mkdir -p "$CONF/labwc"
+  cp -n /usr/share/crazyfox/labwc/* "$CONF/labwc/"
+  # Clavier du système (Réglages > Clavier, ou choisi à l'installation ; plusieurs dispositions possibles).
+  . /usr/share/crazyfox/xkb.sh
+  sed -i "s/^XKB_DEFAULT_LAYOUT=.*/XKB_DEFAULT_LAYOUT=$XKBLAYOUT/" "$CONF/labwc/environment"
+  [ -n "$XKBVARIANT" ] && echo "XKB_DEFAULT_VARIANT=$XKBVARIANT" >> "$CONF/labwc/environment"
+  [ -n "$XKBOPTIONS" ] && echo "XKB_DEFAULT_OPTIONS=$XKBOPTIONS" >> "$CONF/labwc/environment"
+fi
+# Dossiers personnels (Images, Téléchargements, Documents…) dans la langue du compte : à la première session
+# ou après un changement de langue seulement (user-dirs.locale garde la langue de leur création).
+U="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [ ! -f "$U/user-dirs.dirs" ] || [ "$(cat "$U/user-dirs.locale" 2>/dev/null)" != "${LANG%%.*}" ]; then
+  command -v xdg-user-dirs-update >/dev/null && xdg-user-dirs-update
+fi
+
+# Jeux de Debian (/usr/games) : aussi pour ce que labwc lance directement (terminal…) ; les applications
+# lancées par foxd l'ont par /usr/lib/environment.d/60-crazyfox-games.conf.
+case ":$PATH:" in *:/usr/games:*) ;; *) PATH="$PATH:/usr/local/games:/usr/games"; export PATH ;; esac
+
+RENDER_CHOICE=$(sed -n 's/.*"render": *"\([a-z]*\)".*/\1/p' "$SETTINGS" 2>/dev/null)
+. /usr/share/crazyfox/render.sh
+
+# Messages de labwc, Xwayland et des applications dans le journal (journalctl --user -t labwc), pas sur la
+# console de la session : elle réapparaît un instant à l'extinction, et on y voyait défiler leurs
+# avertissements (en rouge pour les erreurs de wlroots), d'autant plus nombreux que la session avait servi.
+# Fond uni (celui de l'écran de démarrage et de foxshell) dès que labwc démarre : sans lui, l'écran restait
+# noir environ 1,5 s, le temps que foxshell affiche le bureau. Une couleur ne coûte qu'environ 1 Mo.
+set -- -s "swaybg -c '#1c1c1c'" "$@"
+if command -v systemd-cat >/dev/null; then
+  exec systemd-cat --identifier=labwc --stderr-priority=warning labwc "$@"
+fi
+exec labwc "$@"

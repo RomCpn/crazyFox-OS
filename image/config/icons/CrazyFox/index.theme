@@ -1,0 +1,19 @@
+[Icon Theme]
+Name=CrazyFox
+Comment=Adwaita, avec des icônes d'emplacements lisibles en thème clair comme sombre (Thunar : dossier personnel, Récent, Ordinateur, Corbeille), et Thunar en dossier jaune
+Inherits=Adwaita,hicolor
+Directories=scalable/places,scalable/apps
+
+[scalable/places]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[scalable/apps]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications

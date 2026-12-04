@@ -1,0 +1,17 @@
+Origin: CrazyFox
+Label: CrazyFox
+Suite: stable
+Codename: trixie
+Architectures: amd64
+Components: main
+Description: Dépôt CrazyFox - canal stable
+SignWith: default
+
+Origin: CrazyFox
+Label: CrazyFox
+Suite: beta
+Codename: trixie-beta
+Architectures: amd64
+Components: main
+Description: Dépôt CrazyFox - canal bêta
+SignWith: default

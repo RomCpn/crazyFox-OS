@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lecteur multimédia VLC
+GenericName=Lecteur multimédia
+Exec=vlc
+Icon=vlc
+Categories=AudioVideo;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;audio/mpeg;audio/flac;audio/ogg;

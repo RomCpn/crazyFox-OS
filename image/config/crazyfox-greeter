@@ -1,0 +1,37 @@
+#!/bin/sh
+# Écran de connexion CrazyFox, lancé par greetd sous l'utilisateur _greetd.
+# labwc sert de compositeur minimal et s'arrête quand foxshell se ferme (session ouverte).
+
+# Dans labwc : lecteur d'écran si un compte l'a activé (foxd-helper), puis foxshell, relancé quand il le
+# demande (code 75 : lecteur d'écran activé par Super+Alt+S).
+if [ "$1" = --shell ]; then
+  [ -e /var/lib/crazyfox/screen-reader ] && crazyfox-greeter-reader start
+  while :; do
+    foxshell --greeter
+    [ $? = 75 ] || break
+  done
+  crazyfox-greeter-reader stop
+  exit 0
+fi
+
+# Langue du système (voix d'Orca).
+. /etc/default/locale 2>/dev/null
+export LANG="${LANG:-fr_FR.UTF-8}"
+
+# Disposition du clavier du système (Réglages > Clavier ; plusieurs dispositions : Super+Espace).
+. /usr/share/crazyfox/xkb.sh
+export XKB_DEFAULT_LAYOUT="$XKBLAYOUT" XKB_DEFAULT_VARIANT="$XKBVARIANT" XKB_DEFAULT_OPTIONS="$XKBOPTIONS"
+
+# Même choix de rendu que la session (mode léger sans GPU).
+. /usr/share/crazyfox/render.sh
+
+# WebKit a besoin de dossiers inscriptibles pour _greetd.
+export XDG_CACHE_HOME=/var/lib/greetd/.cache XDG_DATA_HOME=/var/lib/greetd/.local/share XDG_CONFIG_HOME=/var/lib/greetd/.config
+
+# Messages dans le journal (journalctl -t crazyfox-greeter), pas sur la console, et fond uni (swaybg) dès le
+# démarrage de labwc, avant foxshell : voir crazyfox-session.
+if command -v systemd-cat >/dev/null; then
+  exec systemd-cat --identifier=crazyfox-greeter --stderr-priority=warning labwc -C /usr/share/crazyfox/greeter \
+    -s "swaybg -c '#1c1c1c'" -S "crazyfox-greeter --shell"
+fi
+exec labwc -C /usr/share/crazyfox/greeter -s "swaybg -c '#1c1c1c'" -S "crazyfox-greeter --shell"

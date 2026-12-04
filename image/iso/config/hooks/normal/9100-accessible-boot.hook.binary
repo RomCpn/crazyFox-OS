@@ -1,0 +1,39 @@
+#!/bin/sh
+# Menu de démarrage accessible (lancé dans binary/, après la génération des menus grub et isolinux) :
+#  - « r » : session live avec lecteur d'écran (option crazyfox.screen-reader, lue par foxd) ;
+#  - « s » (installeur avec synthèse vocale) : entrée ajoutée par live-build lui-même, avec l'initrd graphique
+#    (--debian-installer-gui true), seul à contenir speakup et espeakup ;
+#  - bip à l'affichage du menu grub (UEFI), comme chez Debian : une personne aveugle sait que le menu attend.
+set -e
+
+# grub : copie de l'entrée live, avec l'option du lecteur d'écran.
+if [ -f boot/grub/grub.cfg ]; then
+  awk '
+    !done && index($0, "menuentry \"Live system (amd64)\"") == 1 { grab = 1; block = "" }
+    { print }
+    grab {
+      block = block $0 "\n"
+      if ($0 ~ /^}/) {
+        grab = 0; done = 1
+        sub(/"Live system \(amd64\)" --hotkey=l/, "\"Live system with screen reader (amd64)\" --hotkey=r", block)
+        sub(/ findiso=/, " crazyfox.screen-reader findiso=", block)
+        printf "%s", block
+      }
+    }
+  ' boot/grub/grub.cfg > grub.cfg.new
+  mv grub.cfg.new boot/grub/grub.cfg
+  sed -i '1i insmod play\nplay 960 440 1 0 4 440 1' boot/grub/grub.cfg
+fi
+# isolinux (BIOS)
+if [ -f isolinux/live.cfg ]; then
+  append=$(awk '/^label live-amd64$/ { f = 1 } f && /append/ { sub(/^[ \t]*append /, ""); print; exit }' isolinux/live.cfg)
+  cat >> isolinux/live.cfg <<EOF
+
+label live-amd64-reader
+	menu label Live system with screen ^reader (amd64)
+	linux /live/vmlinuz
+	initrd /live/initrd.img
+	append $append crazyfox.screen-reader
+EOF
+fi
+true

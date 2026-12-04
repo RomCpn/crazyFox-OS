@@ -1,0 +1,25 @@
+#!/bin/sh
+# Firefox depuis le dépôt officiel de Mozilla (version à jour, plutôt que firefox-esr de Debian).
+set -e
+apt-get install -y --no-install-recommends ca-certificates
+cat > /etc/apt/sources.list.d/mozilla.sources <<SRC
+Types: deb
+URIs: https://packages.mozilla.org/apt
+Suites: mozilla
+Components: main
+Signed-By: /usr/share/keyrings/mozilla-archive-keyring.gpg
+SRC
+# Le dépôt de Mozilla prime pour Firefox seulement ; tout autre paquet qu'il publierait reste derrière
+# celui de Debian (priorité 100).
+cat > /etc/apt/preferences.d/mozilla <<PIN
+Package: *
+Pin: origin packages.mozilla.org
+Pin-Priority: 100
+
+Package: firefox firefox-l10n-*
+Pin: origin packages.mozilla.org
+Pin-Priority: 1000
+PIN
+apt-get update
+apt-get install -y --no-install-recommends firefox firefox-l10n-fr
+apt-get clean

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lancé par qBittorrent ou Transmission à la fin d'un torrent (réglé par l'utilitaire torrent) : foxd copie
+# le dossier des torrents terminés vers l'autre PC si l'option « à la fin de chaque torrent » est cochée.
+exec foxd --copy-torrents-done

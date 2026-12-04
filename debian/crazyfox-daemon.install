@@ -1,0 +1,20 @@
+usr/bin/foxd
+usr/libexec/crazyfox/foxd-helper
+usr/libexec/crazyfox/crazyfox-accessx
+usr/lib/speech-dispatcher-modules/sd_crazyfox
+etc/speech-dispatcher/modules/crazyfox.conf
+etc/speech-dispatcher/clients/crazyfox.conf
+usr/lib/systemd/system/crazyfox-accessx.service
+usr/lib/systemd/user/foxd.service
+usr/lib/systemd/system/crazyfox-helper.service
+usr/share/polkit-1/actions/org.crazyfox.helper.policy
+usr/share/polkit-1/rules.d/50-crazyfox.rules
+usr/share/dbus-1/system.d/org.crazyfox.Helper.conf
+usr/share/dbus-1/system-services/org.crazyfox.Helper.service
+usr/share/crazyfox/catalog
+usr/lib/tmpfiles.d/crazyfox.conf
+usr/lib/sysctl.d/60-crazyfox.conf
+usr/share/crazyfox/ai
+usr/share/crazyfox/gtklock
+# Traduction française de gtklock (absente du paquet Debian), pour l'écran de verrouillage.
+usr/share/locale/fr/LC_MESSAGES/gtklock.mo

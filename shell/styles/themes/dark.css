@@ -1,0 +1,24 @@
+@layer tokens {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #16130f;
+    --surface: #221e19;
+    --surface-2: #2d2721;
+    --surface-glass: rgb(34 30 25 / .94);
+    --text: #f3eee8;
+    --text-muted: #b8aea3;
+    --border: #3d352d;
+    --border-strong: #8f8478;
+    --success: #6fd49a;
+    --danger: #ff8a80;
+    --warning: #ffc266;
+    --wallpaper-default: center / cover no-repeat url("/assets/fox/wallpaper-dark.webp") #1c1c1c; /* tools/branding.mjs */
+    --wallpaper: var(--wallpaper-default);
+  }
+  [data-theme="dark"][data-accent="fox"]    { --accent: #f28a1e; --accent-strong: #ffa654; --on-accent: #1a1009; }
+  [data-theme="dark"][data-accent="forest"] { --accent: #4cb57a; --accent-strong: #74d39c; --on-accent: #0b1a11; }
+  [data-theme="dark"][data-accent="ocean"]  { --accent: #4aa8e8; --accent-strong: #7cc4f5; --on-accent: #06131d; }
+  [data-theme="dark"][data-accent="berry"]  { --accent: #e86aa2; --accent-strong: #f49cc3; --on-accent: #1d0712; }
+  [data-theme="dark"][data-accent="slate"]  { --accent: #9fb0c3; --accent-strong: #bccad8; --on-accent: #10161c; }
+  [data-theme="dark"][data-accent="violet"] { --accent: #b393f0; --accent-strong: #ccb5f7; --on-accent: #170c2b; }
+}

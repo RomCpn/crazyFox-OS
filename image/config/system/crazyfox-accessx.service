@@ -1,0 +1,12 @@
+[Unit]
+Description=CrazyFox - aides au clavier (touches rémanentes, touches lentes, anti-rebond)
+# Démarré et rechargé par foxd-helper selon les réglages d'accessibilité ; s'arrête seul si rien n'est activé.
+
+[Service]
+ExecStart=/usr/libexec/crazyfox/crazyfox-accessx
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes

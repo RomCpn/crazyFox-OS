@@ -1,0 +1,62 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # Gestion des imprimantes (CUPS, groupe lpadmin) : administrateurs seulement (0.2.28 ; avant, tous les
+  # comptes). Les autres impriment et choisissent leur imprimante par défaut sans ce groupe.
+  if getent group lpadmin >/dev/null; then
+    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $1}' | while read -r u; do
+      if id -nG "$u" | tr ' ' '\n' | grep -qx sudo; then usermod -aG lpadmin "$u" || true
+      else gpasswd -d "$u" lpadmin >/dev/null 2>&1 || true; fi
+    done
+  fi
+  # 0.2.28 : dossier « Partagé » (/home/Partage, groupe users) : tous les comptes humains dans le groupe
+  # users (le compte créé à l'installation n'y était pas).
+  getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $1}' | while read -r u; do usermod -aG users "$u" || true; done
+  # 0.2.28 : réglage du noyau pour le dossier Partagé (voir /usr/lib/sysctl.d/60-crazyfox.conf), tout de suite.
+  /usr/lib/systemd/systemd-sysctl /usr/lib/sysctl.d/60-crazyfox.conf 2>/dev/null || true
+  # 0.2.28 : livres et modèles partagés lisibles par tous mais modifiables par leur seul propriétaire
+  # (avant : 0664, un autre compte pouvait les modifier sur place). Le bit sticky des dossiers vient de tmpfiles.
+  for d in /var/lib/crazyfox/zim /var/lib/crazyfox/models; do
+    [ -d "$d" ] && find "$d" -maxdepth 1 -type f -perm -g+w -exec chmod g-w {} + 2>/dev/null || true
+  done
+  # 0.2.28 : le dépôt de Mozilla ne prime plus que pour Firefox (avant : tous ses paquets en priorité 1000).
+  if [ -f /etc/apt/preferences.d/mozilla ] && grep -qx 'Package: \*' /etc/apt/preferences.d/mozilla \
+     && grep -qx 'Pin-Priority: 1000' /etc/apt/preferences.d/mozilla && ! grep -q '^Package: firefox' /etc/apt/preferences.d/mozilla; then
+    printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 100\n\nPackage: firefox firefox-l10n-*\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' > /etc/apt/preferences.d/mozilla
+  fi
+  # 0.2.29 : module PAM de fscrypt (écrit en Go, 90 Mo gardés par greetd toute la session) actif seulement
+  # s'il existe un compte chiffré ; foxd-helper l'active à la création d'un compte chiffré et le désactive à
+  # la suppression du dernier. Choix enregistré par pam-auth-update : gardé aux mises à jour de libpam-fscrypt.
+  if command -v pam-auth-update >/dev/null && [ -f /usr/share/pam-configs/fscrypt ]; then
+    op=--disable
+    if [ -f /etc/fscrypt.conf ] && command -v fscrypt >/dev/null; then
+      for h in $(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $6}'); do
+        if fscrypt status "$h" 2>/dev/null | grep -q 'is encrypted with fscrypt'; then op=--enable; fi
+      done
+    fi
+    DEBIAN_FRONTEND=noninteractive pam-auth-update --package $op fscrypt >/dev/null 2>&1 || true
+  fi
+  # Avant 0.2.14, chaque compte recevait le groupe input (lecture des frappes de toutes les sessions) :
+  # il leur est retiré, une fois. L'accessibilité du clavier passe par le service crazyfox-accessx.
+  if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.2.14 && getent group input >/dev/null; then
+    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $1}' | while read -r u; do gpasswd -d "$u" input >/dev/null 2>&1 || true; done
+  fi
+  # 0.2.15 : initramfs réduit aux pilotes de l'ordinateur (MODULES=dep, démarrage plus rapide), une fois,
+  # sur un système installé seulement (crazyfox.sources est posé par l'installation) : jamais dans le live
+  # ni pendant sa construction, qui doivent garder tous les pilotes. Régénéré en fin de mise à jour.
+  if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.2.15 && [ -f /etc/apt/sources.list.d/crazyfox.sources ] \
+     && [ ! -d /run/live ] && [ ! -e /etc/initramfs-tools/conf.d/crazyfox.conf ]; then
+    mkdir -p /etc/initramfs-tools/conf.d
+    printf '# CrazyFox : pilotes de cet ordinateur seulement (démarrage plus rapide).\nMODULES=dep\n' > /etc/initramfs-tools/conf.d/crazyfox.conf
+    command -v update-initramfs >/dev/null && update-initramfs -u -k all >/dev/null 2>&1 || true
+  fi
+  # Mise à jour (et non première installation) : foxd et l'interface tournent encore avec l'ancienne
+  # version jusqu'à la prochaine session ; Réglages > Mises à jour propose alors de redémarrer.
+  if [ -n "${2:-}" ]; then
+    touch /run/reboot-required 2>/dev/null || true
+    echo crazyfox-daemon >> /run/reboot-required.pkgs 2>/dev/null || true
+  fi
+  # Surtout ne pas arrêter crazyfox-helper ici : c'est peut-être lui qui exécute cette mise à jour.
+  # Il s'arrête de lui-même une fois son travail fini quand son binaire a été remplacé.
+fi
+#DEBHELPER#
