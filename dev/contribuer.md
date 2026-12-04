@@ -108,21 +108,28 @@ La clé de signature du dépôt (GPG) et celle des catalogues (`keys/catalog-ed2
 
 ## Publier le code source (dépôt public)
 
-L'historique de `main` reste privé (adresses et noms de machines personnels) : le dépôt public ne reçoit que la
-branche locale `public`, où chaque publication est **un** commit, signé `RomCpn` avec l'adresse noreply de GitHub.
+L'historique de `main` reste privé (adresses et noms de machines personnels) : les dépôts publics (GitHub, Codeberg)
+ne reçoivent que la branche locale `public`, où chaque publication est **un** commit, signé `RomCpn` avec l'adresse
+noreply de GitHub. Chaque remote est déclaré une fois dans la config Git locale :
+
+```sh
+git config --add crazyfox.public-remote github           # dépôt public de référence (le premier déclaré)
+git config --add crazyfox.public-remote codeberg-public  # autre dépôt public, même branche
+git config --add crazyfox.private-remote codeberg        # dépôt privé : main et tout son historique
+```
 
 ```sh
 sh packaging/release-public.sh --dry-run   # vérifie l'arbre de HEAD, ne crée rien
-sh packaging/release-public.sh             # pose le commit sur la branche public (rien n'est poussé)
-git push public public:main                # GitHub ; Codeberg : git push public-codeberg public:main
+sh packaging/release-public.sh             # pose le commit sur la branche public, sans pousser
+sh packaging/release-public.sh --push      # puis pousse public vers chaque dépôt public
 ```
 
-Le script part du dernier commit (pas des modifications en cours), lit `public/main` sur le dépôt pour en faire le
-parent, et refuse si une publication précédente n'a pas été poussée. Il refuse aussi un arbre qui contient des
-fichiers privés (`_DEV/`, `keys/`, `EN-COURS.md`…) ou une information de la liste privée
+Le script part du dernier commit (pas des modifications en cours), lit `main` du premier dépôt public pour en faire
+le parent, et refuse d'écraser une publication pas encore poussée (`--push` la pousse telle quelle). Il refuse aussi
+un arbre qui contient des fichiers privés (`_DEV/`, `keys/`, `EN-COURS.md`…) ou une information de la liste privée
 `_DEV/depot-public-interdits.txt` (une expression par ligne ; hors Git, car elle les révélerait). Il active
-`packaging/git-hooks/pre-push` : vers un remote `public…` ou sur GitHub, seule la branche `public` part, avec
-l'identité publique ; `git push public main` est refusé.
+`packaging/git-hooks/pre-push` : vers un dépôt public, seule la branche `public` part, avec l'identité publique ;
+un remote GitHub ou Codeberg déclaré ni public ni privé est refusé.
 
 ## Identité visuelle
 

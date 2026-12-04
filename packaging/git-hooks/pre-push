@@ -1,21 +1,30 @@
 #!/bin/sh
 # Garde-fou du dépôt public (activé par packaging/release-public.sh : core.hooksPath).
-# Tout remote est public (nom ou adresse contenant « public », « github » ou « codeberg », alias SSH
-# compris), sauf le dépôt privé de main, crazyfox-os sur Codeberg. Vers lui, seule la branche `public`
-# peut partir, et chaque commit envoyé doit porter l'identité publique : l'historique de main
-# (adresses, noms de machines) ne doit jamais y arriver.
+# Remotes déclarés dans la config Git locale : crazyfox.public-remote et crazyfox.private-remote.
+#   privé  : tout passe (main et son historique) ;
+#   public : seule la branche `public` part, et chaque commit doit porter l'identité publique ;
+#   ni l'un ni l'autre, sur GitHub ou Codeberg : refusé, à déclarer d'abord.
+# L'historique de main (adresses, noms de machines) ne doit jamais arriver sur un dépôt public.
 set -eu
 EMAIL=58253933+RomCpn@users.noreply.github.com
 ZERO=0000000000000000000000000000000000000000
 
-case "$2" in */RomCpn/crazyfox-os.git) exit 0 ;; esac
-case "$1 $2" in *[Pp]ublic*|*[Gg]it[Hh]ub*|*[Cc]odeberg*) ;; *) exit 0 ;; esac
+listed() { git config --get-all "crazyfox.$1-remote" 2>/dev/null | grep -qxF "$2"; }
+
+if listed private "$1"; then exit 0; fi
+if ! listed public "$1"; then
+  case "$1 $2" in *[Gg]it[Hh]ub*|*[Cc]odeberg*) ;; *) exit 0 ;; esac
+  echo "Refus : « $1 » ($2) n'est déclaré ni public ni privé. L'un ou l'autre :" >&2
+  echo "  git config --add crazyfox.private-remote $1   (reçoit main et son historique)" >&2
+  echo "  git config --add crazyfox.public-remote $1    (ne reçoit que la branche public)" >&2
+  exit 1
+fi
 
 while read -r LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA; do
   [ "$LOCAL_SHA" = "$ZERO" ] && continue   # suppression d'une branche distante
   if [ "$LOCAL_REF" != refs/heads/public ]; then
     echo "Refus : vers le dépôt public « $1 », seule la branche public part (pas $LOCAL_REF)." >&2
-    echo "La préparer : sh packaging/release-public.sh" >&2
+    echo "Publier : sh packaging/release-public.sh --push" >&2
     exit 1
   fi
   if [ "$REMOTE_SHA" = "$ZERO" ]; then RANGE=$LOCAL_SHA; else RANGE="$REMOTE_SHA..$LOCAL_SHA"; fi

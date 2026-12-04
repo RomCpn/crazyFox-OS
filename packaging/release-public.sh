@@ -1,27 +1,29 @@
 #!/bin/sh
 # Prépare la version publique (open source) du dépôt : le contenu du commit courant posé en UN commit
-# sur la branche locale `public`, signé RomCpn avec l'adresse noreply de GitHub. Cette branche est
-# destinée au dépôt public (remote `public`, GitHub) : il ne reçoit jamais l'historique de main, qui
-# contient des adresses et des noms de machines personnels.
+# sur la branche locale `public`, signé RomCpn avec l'adresse noreply de GitHub. Cette branche va aux
+# dépôts publics (GitHub, Codeberg) : ils ne reçoivent jamais l'historique de main, qui contient des
+# adresses et des noms de machines personnels.
 #
-# Le parent du commit est `public/main`, relu sur le dépôt à chaque appel (aucun parent tant que le
-# dépôt public est vide : premier commit). Une version posée mais pas encore poussée n'est jamais
-# écrasée : le script refuse.
+# Remotes déclarés dans la config Git locale (hors du dépôt), lus aussi par packaging/git-hooks/pre-push :
+#   git config --add crazyfox.public-remote <nom>    dépôts publics ; le premier sert de référence
+#   git config --add crazyfox.private-remote <nom>   dépôts privés, qui reçoivent main et son historique
+# Un remote GitHub ou Codeberg qui n'est dans aucune des deux listes est refusé au push.
 #
-# Le script ne touche ni à la copie de travail ni à la branche courante (index temporaire,
-# `commit-tree`), et ne pousse rien. Il active aussi packaging/git-hooks (pre-push : vers un dépôt
-# public, seule la branche `public` part, et seulement avec l'identité publique).
+# Le parent du commit est `main` du premier dépôt public, relu à chaque appel (aucun parent tant que
+# ce dépôt est vide : premier commit). Une version posée mais pas encore poussée n'est jamais
+# écrasée : le script refuse. Ni la copie de travail ni la branche courante ne changent (index
+# temporaire, `commit-tree`).
 #
-# Usage : sh packaging/release-public.sh [--dry-run]
+# Usage : sh packaging/release-public.sh [--dry-run | --push]
 #   --dry-run : vérifie l'arbre (fichiers retirés, informations personnelles) sans rien créer.
-# Ensuite : git push public public:main   (et vers Codeberg : git push public-codeberg public:main)
+#   --push    : pousse ensuite la branche `public` vers chaque dépôt public (sinon, rien n'est poussé).
 set -eu
 
 BRANCH=public
-REMOTE=public
 REMOTE_BRANCH=main
 NAME=RomCpn
 EMAIL=58253933+RomCpn@users.noreply.github.com
+MODE=${1:-}
 
 # Fichiers du dépôt privé qui n'ont pas leur place dans le dépôt public (chemins, séparés par des espaces).
 EXCLUDE=""
@@ -70,15 +72,17 @@ if [ -n "$FOUND" ]; then
   exit 1
 fi
 
-if [ "${1:-}" = "--dry-run" ]; then
+if [ "$MODE" = "--dry-run" ]; then
   echo "Arbre de $SHORT vérifié : $(git ls-tree -r --name-only "$TREE" | wc -l) fichiers, rien de personnel."
   [ -z "$EXCLUDE" ] || echo "Retirés : $EXCLUDE"
   exit 0
 fi
 
-# Le dernier état publié, lu sur le dépôt public (et non sur ce poste).
-if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
-  echo "Refus : pas de remote \`$REMOTE\`. L'ajouter : git remote add $REMOTE git@github.com:RomCpn/<dépôt>.git" >&2
+# Dépôts publics déclarés ; le premier donne l'état publié (lu sur le dépôt, non sur ce poste).
+REMOTES=$(git config --get-all crazyfox.public-remote || true)
+REMOTE=$(echo "$REMOTES" | head -1)
+if [ -z "$REMOTE" ] || ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
+  echo "Refus : aucun dépôt public déclaré. Exemple : git config --add crazyfox.public-remote github" >&2
   exit 1
 fi
 set +e
@@ -95,34 +99,39 @@ esac
 # Garde-fou : une version posée ici mais pas encore poussée ne s'écrase pas.
 LOCAL=$(git rev-parse -q --verify "refs/heads/$BRANCH" || true)
 if [ -n "$LOCAL" ] && { [ -z "$PARENT" ] || ! git merge-base --is-ancestor "$LOCAL" "$PARENT"; }; then
-  echo "Refus : $BRANCH ($(git rev-parse --short "$LOCAL")) contient une version absente de $REMOTE/$REMOTE_BRANCH." >&2
-  echo "La pousser (git push $REMOTE $BRANCH:$REMOTE_BRANCH) ou, si elle est abandonnée : git branch -D $BRANCH" >&2
-  exit 1
+  if [ "$MODE" != "--push" ]; then
+    echo "Refus : $BRANCH ($(git rev-parse --short "$LOCAL")) contient une version absente de $REMOTE/$REMOTE_BRANCH." >&2
+    echo "La pousser (sh packaging/release-public.sh --push) ou, si elle est abandonnée : git branch -D $BRANCH" >&2
+    exit 1
+  fi
+  echo "Version en attente ($(git rev-parse --short "$LOCAL")) poussée telle quelle ; relancer ensuite pour publier main $SHORT." >&2
+  PARENT=$LOCAL TREE=$(git rev-parse "$LOCAL^{tree}") SHORT="la version en attente"
 fi
-
-track() {
-  git config "branch.$BRANCH.remote" "$REMOTE"
-  git config "branch.$BRANCH.merge" "refs/heads/$REMOTE_BRANCH"
-}
 
 if [ -n "$PARENT" ] && [ "$(git rev-parse "$PARENT^{tree}")" = "$TREE" ]; then
   git update-ref "refs/heads/$BRANCH" "$PARENT"
-  track
-  echo "Rien à publier : $REMOTE/$REMOTE_BRANCH contient déjà le contenu de $SHORT."
+  echo "Rien de nouveau : $BRANCH contient déjà le contenu de $SHORT."
+else
+  if [ -n "$PARENT" ]; then
+    MESSAGE="CrazyFox $VERSION"
+    set -- -p "$PARENT"
+  else
+    MESSAGE="Première version publique (CrazyFox $VERSION)"
+    set --
+  fi
+  COMMIT=$(GIT_AUTHOR_NAME=$NAME GIT_AUTHOR_EMAIL=$EMAIL GIT_COMMITTER_NAME=$NAME GIT_COMMITTER_EMAIL=$EMAIL \
+    git commit-tree "$TREE" "$@" -m "$MESSAGE")
+  git update-ref "refs/heads/$BRANCH" "$COMMIT"
+  echo "$BRANCH -> $(git rev-parse --short "$COMMIT") « $MESSAGE » : $(git ls-tree -r --name-only "$TREE" | wc -l) fichiers (main $SHORT)."
+fi
+git config "branch.$BRANCH.remote" "$REMOTE"
+git config "branch.$BRANCH.merge" "refs/heads/$REMOTE_BRANCH"
+
+if [ "$MODE" != "--push" ]; then
+  echo "À pousser : sh packaging/release-public.sh --push   (dépôts : $(echo $REMOTES))"
   exit 0
 fi
-
-if [ -n "$PARENT" ]; then
-  MESSAGE="CrazyFox $VERSION"
-  set -- -p "$PARENT"
-else
-  MESSAGE="Première version publique (CrazyFox $VERSION)"
-  set --
-fi
-COMMIT=$(GIT_AUTHOR_NAME=$NAME GIT_AUTHOR_EMAIL=$EMAIL GIT_COMMITTER_NAME=$NAME GIT_COMMITTER_EMAIL=$EMAIL \
-  git commit-tree "$TREE" "$@" -m "$MESSAGE")
-git update-ref "refs/heads/$BRANCH" "$COMMIT"
-track
-
-echo "$BRANCH -> $(git rev-parse --short "$COMMIT") « $MESSAGE » : $(git ls-tree -r --name-only "$TREE" | wc -l) fichiers (main $SHORT)."
-echo "À pousser : git push $REMOTE $BRANCH:$REMOTE_BRANCH"
+for R in $REMOTES; do
+  echo "→ $R"
+  git push "$R" "$BRANCH:$REMOTE_BRANCH"
+done
